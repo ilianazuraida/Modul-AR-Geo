@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ms"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Larian Rimba Geometri</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@700&family=Jua&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head><body>
+<div id="stage">
+<canvas id="c"></canvas>
+<div id="hud" class="hid">
+ <div id="hk"><button class="ib" id="bJeda" aria-label="Jeda">❚❚</button><button class="ib" id="bBunyi" aria-label="Bunyi">♪</button></div>
+ <div id="ht"><div class="pn sm"><b id="hG">Gerbang Geometri: 0/5</b><span id="hH"></span></div>
+  <div class="pn sm br"><span>Beruang</span><div class="bar"><i id="bB"></i></div></div>
+  <div class="bar pg"><i id="bP"></i></div><div id="hL" class="hid">Mod Latihan</div></div>
+ <div id="hr"><div id="hS">000000</div><div class="co"><img id="hCi" alt=""><b id="hC">0</b></div></div>
+ <div id="hb"><span>Kuasa Pecutan</span><div class="bar bo"><i id="bK"></i></div></div>
+ <div id="pad"><button data-a="L">◀<small>Kiri</small></button><button data-a="D">▼<small>Gelongsor</small></button><button data-a="J">▲<small>Lompat</small></button><button data-a="R">▶<small>Kanan</small></button></div>
+</div>
+<div id="toast"></div>
+
+<div id="menu" class="skrin on"><div class="kn">
+ <h1>Larian Rimba Geometri</h1><p class="sub">Lari, elak halangan dan takluki cabaran geometri!</p>
+ <button class="btn p" id="mMula">Mula Berlari</button>
+ <button class="btn" id="mAv">Pilih Avatar</button>
+ <button class="btn" id="mCara">Cara Bermain</button>
+ <button class="btn" id="mGuru">Mod Guru</button>
+ <button class="btn" id="mCapai">Pencapaian</button>
+ <button class="btn" id="mDunia">Kembali ke Dunia Permainan</button>
+ <div class="tag">Matematik Tahun 3 | Ruang</div></div></div>
+
+<div id="avatar" class="skrin"><div class="pn big"><h2>Pilih Avatar</h2>
+ <div class="row"><div class="kad" data-av="lelaki"><img src="assets/img/watak/lelaki.png" alt=""><b>Peneroka Lelaki</b></div>
+ <div class="kad" data-av="perempuan"><img src="assets/img/watak/perempuan.png" alt=""><b>Peneroka Perempuan</b></div></div>
+ <label class="nm">Nama panggilan: <input id="nama" maxlength="14" placeholder="Peneroka"></label>
+ <button class="btn p" data-ke="menu">Simpan</button></div></div>
+
+<div id="cara" class="skrin"><div class="pn big"><h2>Cara Bermain</h2>
+ <ul><li>Peneroka Cilik berlari sendiri. Elak halangan dan kutip syiling geometri.</li>
+ <li>Komputer: ← → atau A D untuk tukar lorong, ↑ W Space untuk lompat, ↓ S untuk gelongsor.</li>
+ <li>Telefon dan tablet: leret ke kiri, kanan, atas atau bawah. Butang skrin juga disediakan.</li>
+ <li>Batang kayu, lopak, akar dan haiwan boleh dilompat. Dahan rendah perlu digelongsor. Batu dan semak perlu dielak dengan tukar lorong.</li>
+ <li>Lima gerbang kayu akan muncul. Jawab soalan geometri di setiap gerbang.</li>
+ <li>Jawapan betul mengaktifkan Kuasa Pecutan dan menjauhkan Beruang Rimba. Beruang tidak menyerang, ia hanya penunjuk jarak.</li>
+ <li>Selesaikan kelima-lima gerbang untuk membuka garisan penamat!</li></ul>
+ <button class="btn p" data-ke="menu">Faham</button></div></div>
+
+<div id="guru" class="skrin"><div class="pn big"><h2>Mod Guru</h2><div class="gr">
+ <label>Tahap kesukaran <select id="gKes"><option value="mudah">Mudah</option><option value="sederhana">Sederhana</option><option value="mencabar">Mencabar</option></select></label>
+ <label>Kelajuan larian <input type="range" id="gV" min=".7" max="1.4" step=".05"></label>
+ <label>Bilangan halangan <input type="range" id="gD" min=".5" max="1.5" step=".1"></label>
+ <label>Jarak antara gerbang <input type="range" id="gG" min=".8" max="1.5" step=".1"></label>
+ <label>Bunyi <select id="gS"><option value="1">Hidup</option><option value="0">Senyap</option></select></label>
+ <label>Kawalan sentuhan <select id="gT"><option value="auto">Automatik</option><option value="1">Papar</option><option value="0">Sembunyi</option></select></label>
+ <label>Mod Latihan <select id="gL"><option value="0">Tutup</option><option value="1">Buka (tiada kehilangan hati)</option></select></label></div>
+ <div class="row"><button class="btn" id="gPadam">Padam Semua Rekod</button><button class="btn p" data-ke="menu">Selesai</button></div></div></div>
+
+<div id="capai" class="skrin"><div class="pn big"><h2>Pencapaian Top 10</h2>
+ <div class="row"><button class="btn sm2" id="tB">Permainan Biasa</button><button class="btn sm2" id="tL">Mod Latihan</button></div>
+ <div id="jadual"></div><button class="btn p" data-ke="menu">Kembali</button></div></div>
+
+<div id="jeda" class="skrin"><div class="pn big"><h2>Permainan Dijeda</h2>
+ <button class="btn p" id="jSam">Sambung</button><button class="btn" id="jMain">Main Semula</button>
+ <button class="btn" id="jBunyi">Bunyi</button><button class="btn" id="jMenu">Kembali ke Menu</button></div></div>
+
+<div id="kuiz" class="skrin"><div class="pn kz"><div id="kJ" class="kj"></div><p id="kS" class="soal"></p><img id="kI" alt="" style="display:none"><canvas id="kC" width="420" height="220"></canvas>
+ <div id="kO"></div><p id="kM" class="mesej"></p><p id="kE" class="pen"></p><button class="btn p hid" id="kT">Teruskan Larian</button></div></div>
+
+<div id="tamat" class="skrin"><div class="pn big"><h2>Rehat Sebentar, Peneroka Cilik!</h2><p class="mesej">Rehat sebentar, Peneroka Cilik. Cuba lagi!</p>
+ <div id="tSt" class="st"></div><div class="row"><button class="btn p" id="tCuba">Cuba Lagi</button><button class="btn" id="tSemak">Semak Jawapan</button><button class="btn" id="tMenu">Kembali ke Menu</button></div></div></div>
+
+<div id="menang" class="skrin"><div class="pn big"><h2>Tahniah! Rimba Geometri Berjaya Ditakluki!</h2>
+ <div class="row top"><img id="mLen" class="len" alt=""><div id="mSt" class="st"></div></div>
+ <div class="row"><button class="btn p" id="mMain">Main Semula</button><button class="btn" id="mSemak">Semak Jawapan</button><button class="btn" id="mSimpan">Simpan Pencapaian</button><button class="btn" id="mKembali">Kembali ke Dunia Permainan</button></div></div></div>
+
+<div id="semak" class="skrin"><div class="pn big"><h2>Semak Jawapan</h2><div id="sL"></div><button class="btn p" id="sTutup">Tutup</button></div></div>
+</div>
+<script src="js/soalan.js"></script>
+<script src="js/game.js"></script>
+</body></html>

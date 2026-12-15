@@ -33,7 +33,7 @@ const CAM={vx:745,vy:14,ry:1087,lw:725},SP=.62,Z0=10,LS=1.12,UNIT=395;
 let W=1,H=1,K=1;const cv=$('c'),cx=cv.getContext('2d');
 const sOf=d=>SP*Z0/Math.max(1.5,Z0+d),Y=s=>(CAM.vy+s*(CAM.ry-CAM.vy))*K,X=(l,s)=>(CAM.vx+l*LS*CAM.lw*s)*K,LW=s=>CAM.lw*s*K;
 function resize(){const sw=Math.min(innerWidth,innerHeight*16/9),st=$('stage');st.style.width=sw+'px';st.style.height=sw*9/16+'px';st.style.fontSize=sw/64+'px';
- const dpr=Math.min(window.devicePixelRatio||1,1.5);cv.width=W=Math.round(sw*dpr);cv.height=H=Math.round(sw*9/16*dpr);K=W/1446}
+ const dpr=Math.min(window.devicePixelRatio||1,1.5);cv.width=W=Math.round(sw*dpr);cv.height=H=Math.round(sw*(innerHeight>innerWidth&&document.documentElement.classList.contains("mobileGeo")?950/1446:9/16)*dpr);K=W/1446}
 /* ---------- Keadaan permainan ---------- */
 let G=null;
 const base=()=>14*KES[SET.kes].v*SET.v*(1+.02*(G?G.gates:0));

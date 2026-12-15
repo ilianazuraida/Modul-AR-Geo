@@ -1,0 +1,355 @@
+.geoFull,.geoTip{display:none!important}
+@font-face{font-family:GeoTitle;src:url(Jua.woff2);font-display:swap}
+@font-face{font-family:GeoText;src:url(Gaegu.woff2);font-weight:700;font-display:swap}
+@media screen{
+html.mobileGeo{
+ --vh:100vh;--t:env(safe-area-inset-top,0px);--l:env(safe-area-inset-left,0px);--r:env(safe-area-inset-right,0px);--b:env(safe-area-inset-bottom,0px);
+ -webkit-text-size-adjust:100%;text-size-adjust:100%
+}
+@supports(height:100dvh){html.mobileGeo{--vh:100dvh}}
+.mobileGeo body{box-sizing:border-box;padding-left:var(--l);padding-right:var(--r);padding-top:var(--t);padding-bottom:var(--b)}
+.mobileGeo :is(main,.layout,.grid,.layout>*,.grid>*,.controls>*,.panel,.explore){min-width:0}
+.mobileGeo :is(.panel,.explore,.layout) :is(img,svg,select,input,iframe){max-width:100%}
+.mobileGeo :is(.controls,.panel,.actions) :is(button,select,a.btn):not(.spot,.hotspot,.hit),.mobileGeo .wooden-back,.mobileGeo .argeo-home-nav,.mobileGeo .menubtn{min-height:44px;max-width:100%;white-space:normal}
+.mobileGeo :is(.menubtn,.argeo-home-nav,.pill,.button){font-size:max(15px,1rem)!important}
+.mobileGeo :is(button,a,input,select){touch-action:manipulation}
+.mobileGeo :is(input[type=text],select){font-size:18px}
+.mobileGeo :is(h1,h2,h3,.button,.btn,.menubtn,.argeo-home-nav,button,select){font-family:GeoTitle,Jua,sans-serif}
+.mobileGeo :is(p,li,.guide,.status,.note,.feedback){font-family:GeoText,Gaegu,sans-serif;font-weight:700}
+.mobileGeo .geoFull,.mobileGeo .geoTip button{display:block!important;font:16px GeoTitle;color:#315d50;background:#fff6df;border:2px solid #ac8757;border-radius:22px;padding:6px 12px;min-height:44px;min-width:44px;cursor:pointer;margin:3px auto}
+.mobileGeo .geoFloat{position:fixed;top:var(--t);right:var(--r);z-index:16}
+.mobileGeo .geoTip{display:flex!important;align-items:center;gap:8px;box-sizing:border-box;background:#fff9e9;color:#315d50;border:2px solid #ac8757;box-shadow:0 3px 14px #38261344;border-radius:20px;position:fixed;top:calc(var(--t) + 5px);left:3%;width:94%;padding:6px 10px;font:700 18px/1.05 GeoText;z-index:10000}
+.mobileGeo .geoTip button{background:#315d50;color:white}
+.mobileGeo[data-page=cetak-kad] .print-card{max-width:100%;height:auto;padding:10px;min-height:0}
+.mobileGeo[data-page=cetak-kad] :is(.marker,.full-art,img){max-width:100%;height:auto}
+.mobileGeo[data-page=cetak-kad] .marker{aspect-ratio:1}
+.mobileGeo[data-page=v40-misi5-aktiviti1] .layout{grid-template-columns:minmax(0,1fr)}
+.mobileGeo[data-page=v40-misi5-aktiviti1] .explore>*{max-width:100%}
+.mobileGeo[data-mission="1"] :is(.gamepanel,.modal-content,.dialog){max-height:calc(var(--vh) - 16px - var(--t) - var(--b));overflow:auto}
+.mobileGeo #camera:has(iframe){padding:var(--t) var(--r) var(--b) var(--l);box-sizing:border-box}
+.mobileGeo #camera #close{right:calc(6px + var(--r));top:calc(6px + var(--t));min-height:44px}
+.mobileGeo #open + a{display:inline-flex;align-items:center;min-height:44px;vertical-align:middle}
+.mobileGeo :is(#factsAR,#message){margin-inline:var(--l) var(--r);margin-block:var(--t) var(--b)}
+.mobileGeo:is([data-page=pemburu-prisma],[data-page=penjaga-geometri]) main{height:calc(var(--vh) - var(--t) - var(--b));width:100%;display:flex;flex-direction:column;gap:4px;padding:3px;margin:0;max-width:none}
+.mobileGeo .frame:has(iframe){flex:1;min-height:0;margin:0;width:100%}
+.mobileGeo .frame iframe{height:100%;min-height:0;width:100%;display:block}
+.mobileGeo :is(.head:has(#full),.head .actions){display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:3px;margin:0}
+.mobileGeo .head:has(#full) :is(a,button){min-height:44px;padding:6px 8px;display:grid;place-items:center;font:15px GeoTitle}
+.mobileGeo .head:has(#full) h1{font-size:19px;margin:0}
+.mobileGeo .frame+.note{font:700 16px/1.05 GeoText;margin:3px}
+.mobileGeo:is(.geoMax,:fullscreen) .head:has(#full) h1,.mobileGeo:is(.geoMax,:fullscreen) .frame+.note{display:none}
+.mobileGeo[data-page=sentuhan-ajaib-geometri] #app{height:calc(var(--vh) - var(--t) - var(--b))}
+.mobileGeo #app header{flex-wrap:wrap;padding:2px;gap:3px;justify-content:space-evenly}
+.mobileGeo #app header :is(a,button){min-height:44px;font-size:15px;padding:4px 6px}
+.mobileGeo #app header strong{order:-1;width:100%;text-align:center;font-size:18px}
+.mobileGeo #app .home{display:block;overflow:auto}
+.mobileGeo #app .hero{margin:auto;max-height:none}
+.mobileGeo #app .tools{gap:3px;justify-content:center}
+.mobileGeo #app .tools button{padding:3px 6px;min-height:44px;font-size:14px}
+.mobileGeo #app #play footer{max-height:32%;overflow:auto}
+.mobileGeo #app:has(#play:not([hidden])) header strong{display:none}
+.mobileGeo[data-page=treasure-hunt] header{top:calc(5px + var(--t));left:calc(2% + var(--l));right:calc(2% + var(--r))}
+.mobileGeo[data-page=treasure-hunt] nav .geoFull,.mobileGeo .geoFloat{font-size:0!important;width:44px;height:44px;padding:0;margin:0}
+.mobileGeo :is(nav .geoFull,.geoFloat)::after{content:'⛶';font:26px sans-serif}
+.mobileGeo[data-page=treasure-hunt] nav{align-items:center}
+.mobileGeo[data-page=treasure-hunt] :is(#intro,#controls,#stick,#status,#bag){margin-bottom:var(--b)}
+.mobileGeo[data-page=treasure-hunt] :is(#stick,#play,#bag){margin-left:var(--l)}
+.mobileGeo[data-page=treasure-hunt] #controls{margin-right:var(--r)}
+.mobileGeo[data-page=treasure-hunt] #play{margin-top:var(--t)}
+.mobileGeo[data-page=larian-rimba] #stage{width:100%!important;height:calc(var(--vh) - var(--t) - var(--b))!important;background:#375c37;font-size:clamp(12px,1.65vw,16px)!important}
+.mobileGeo #stage #c{object-fit:contain}
+.mobileGeo #stage .btn{min-height:44px;font-size:17px;flex-shrink:0}
+.mobileGeo #stage .big,.mobileGeo #stage .kz{max-width:96%;padding:.65em;display:block;overscroll-behavior:contain;touch-action:pan-y;font-size:17px}
+.mobileGeo #stage .row{flex-wrap:wrap;justify-content:center}
+.mobileGeo #stage .ib{min-width:44px;min-height:44px}
+.mobileGeo #stage #menu .kn{overflow:auto;touch-action:pan-y;justify-content:flex-start;padding:5px 2px;gap:7px}
+.mobileGeo #stage #menu .btn{min-width:0;width:96%}
+.mobileGeo #stage #menu h1{font-size:26px}
+.mobileGeo #stage #menu .sub{font-size:18px}
+.mobileGeo #stage #pad button{min-width:44px;min-height:44px}
+.mobileGeo #stage #pad button small{font-size:13px}
+.mobileGeo[data-page=balloon-pop] .controls{grid-template-columns:repeat(4,minmax(0,1fr));left:1%;right:1%;bottom:1%}
+.mobileGeo[data-page=balloon-pop] .controls button{font-size:14px;padding:2px;min-width:0;overflow-wrap:anywhere}
+.mobileGeo[data-page=balloon-pop] .header{right:48px}
+}
+@media screen and (orientation:portrait){
+.mobileGeo[data-page=cover]{--art:url(front-cover-v39.png)}
+.mobileGeo[data-page=makmal-ar][data-mission="0"]{--art:url(makmal-ar-v39.png)}
+.mobileGeo[data-page=galeri-interaktif]{--art:url(galeri-v40-art.webp)}
+.mobileGeo:is([data-page=cover],[data-page=galeri-interaktif],[data-page=makmal-ar][data-mission="0"]) body{margin:0;display:flex;flex-direction:column;min-height:var(--vh);height:auto;overflow:auto;background:#fff2d6;position:relative;isolation:isolate}
+.mobileGeo:is([data-page=cover],[data-page=galeri-interaktif],[data-page=makmal-ar][data-mission="0"]) body:before{content:"";position:fixed;inset:0;background:var(--art) center/cover;filter:blur(12px);opacity:.38;z-index:-1;pointer-events:none}
+.mobileGeo:is([data-page=cover],[data-page=galeri-interaktif],[data-page=makmal-ar][data-mission="0"]) main{margin:auto;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;gap:clamp(8px,1.6vh,16px);padding:12px 0;aspect-ratio:auto;background:none;min-height:calc(var(--vh) - var(--t) - var(--b));height:auto}
+.mobileGeo .stage>.art{display:none}
+.mobileGeo .stage>.hit,.mobileGeo[data-page=galeri-interaktif] main>*{position:static!important;margin:0;display:block;background:var(--art) no-repeat;width:var(--w)!important;height:auto!important;aspect-ratio:var(--ratio);background-size:var(--size) auto;background-position:var(--pos);border-radius:var(--radius,18px);box-shadow:0 3px 6px #693b172a;flex:none}
+.mobileGeo[data-page=cover] .stage:before,.mobileGeo[data-page=makmal-ar] .stage:before{content:'';display:block;width:100%;background:var(--art) center top/100% auto no-repeat;aspect-ratio:1.775/.708;flex:none}
+.mobileGeo[data-page=cover] .hit{--w:min(79%,36vh);--size:327%;--ratio:2.26;--radius:18% / 32%}
+.mobileGeo[data-page=cover] .ar{--pos:5.9% 93.3%}
+.mobileGeo[data-page=cover] .misi{--pos:49.9% 93.3%}
+.mobileGeo[data-page=cover] .galeri{--pos:94.1% 93.3%}
+.mobileGeo[data-page=makmal-ar] .stage:before{aspect-ratio:1.775/.424}
+.mobileGeo[data-page=makmal-ar] .hit{--w:min(96%,58vh);--size:221%;--ratio:3.4;--radius:12% / 38%}
+.mobileGeo[data-page=makmal-ar] .hit:nth-of-type(1){--pos:8.2% 55.2%}
+.mobileGeo[data-page=makmal-ar] .hit:nth-of-type(2){--pos:90.7% 55.2%;--size:216%}
+.mobileGeo[data-page=makmal-ar] .hit:nth-of-type(3){--pos:8.2% 86%}
+.mobileGeo[data-page=makmal-ar] .hit:nth-of-type(4){--pos:90.7% 86%;--size:216%}
+.mobileGeo[data-page=makmal-ar] .hit:last-child{--w:60%;--ratio:5.25;--size:385%;--pos:1.15% 100%;--radius:40px}
+.mobileGeo[data-page=galeri-interaktif] main>*{color:transparent;overflow:hidden;font-size:0}
+.mobileGeo[data-page=galeri-interaktif] main span{position:static;font-size:0;background:none}
+.mobileGeo[data-page=galeri-interaktif] h1{--w:91%;--size:211%;--ratio:4.7;--pos:49% 9%}
+.mobileGeo[data-page=galeri-interaktif] .games{--w:min(94%,51vh);--size:215%;--ratio:1.67;--pos:15.8% 52.1%}
+.mobileGeo[data-page=galeri-interaktif] .quiz{--w:min(86%,45vh);--size:272%;--ratio:1.52;--pos:87% 54%}
+.mobileGeo[data-page=galeri-interaktif] .home{--w:65%;--size:370%;--ratio:4.25;--pos:50% 89.1%}
+.mobileGeo #stage #menu{background:#f8ebce url(larian-rimba/assets/img/bg/menu.jpg) left top/155% auto no-repeat;overflow:auto;touch-action:pan-y;display:none}
+.mobileGeo #stage #menu.on{display:block}
+.mobileGeo #stage #menu .kn{position:static;width:100%;margin-top:72vw;background:#fff5dcf5;padding:12px 7px 24px;overflow:visible}
+.mobileGeo #stage #menu .btn{width:min(93%,345px)}
+.mobileGeo #stage #pad{grid-template-areas:"L D J R";grid-template-columns:repeat(4,1fr);grid-template-rows:64px;inset:auto 8px 12px}
+.mobileGeo #stage #ht{top:65px;font-size:14px}
+.mobileGeo #stage #hb{bottom:94px}
+.mobileGeo[data-page=balloon-pop] main{aspect-ratio:auto;width:100%;height:calc(var(--vh) - var(--t) - var(--b))}
+.mobileGeo[data-page=balloon-pop] .dialog{width:96%;max-height:70%;font-size:18px}
+.mobileGeo[data-page=balloon-pop] :is(.dialog button,.header a,.stats,.question){font-size:16px}
+.mobileGeo[data-page=balloon-pop] .header{grid-template-columns:1fr 1fr;top:1%}
+.mobileGeo[data-page=balloon-pop] .sign{display:none}
+.mobileGeo[data-page=balloon-pop] .question{left:2%;right:2%}
+}
+@media screen and (orientation:landscape){
+.mobileGeo :is(.stage:has(.art),body:has(.games+.quiz) main){width:min(100%,calc((var(--vh) - var(--t) - var(--b)) * 1.775));margin:auto}
+.mobileGeo[data-page=galeri-interaktif] body{min-height:var(--vh)}
+.mobileGeo[data-page=makmal-ar] .stage .hit:last-child{top:auto!important;bottom:0;min-height:34px}
+.mobileGeo .head:has(#full) h1,.mobileGeo .frame+.note{display:none}
+.mobileGeo .head:has(#full){flex-wrap:nowrap}
+.mobileGeo #app header strong{width:auto;order:0}
+.mobileGeo #app #play footer{display:flex;gap:3px;padding:2px}
+.mobileGeo #app #play .guide{font-size:15px;flex:1}
+.mobileGeo #app #play .tools{flex:2}
+.mobileGeo #stage #menu .kn{width:49%;right:1%;top:1%;bottom:1%;display:grid;grid-template-columns:1fr 1fr;align-content:center;align-content:safe center;gap:5px}
+.mobileGeo #stage #menu :is(h1,.sub,.geoFull){grid-column:1/-1}
+.mobileGeo #stage #menu .btn{font-size:15px;padding:2px}
+.mobileGeo #stage #pad{grid-template-rows:repeat(2,46px);grid-template-columns:repeat(3,52px)}
+}
+@media screen {
+.mobileGeo .geoTip button{flex:none;white-space:nowrap;width:auto;max-width:none}
+.mobileGeo .geoTip span{min-width:0}
+.mobileGeo .geoTip{top:50%;transform:translateY(-50%);box-shadow:0 0 0 100vmax #17372e44}
+.mobileGeo #stage #menu .kn .tag{display:none}
+.mobileGeo #stage #menu .kn .geoFull{margin:0 auto}
+.mobileGeo #stage #menu .kn .sub{line-height:1.04}
+.mobileGeo #stage .skrin:not(#menu){touch-action:pan-y}
+.mobileGeo #stage .skrin .btn{touch-action:pan-y}
+.mobileGeo .layout>.livepanel{position:relative!important;inset:auto!important;width:100%!important;height:auto!important;max-height:none!important;padding:12px!important;font:700 20px/1.2 GeoText!important;margin-top:10px}
+.mobileGeo .layout>.livepanel :is(h2,h3,button){font:18px GeoTitle!important;min-height:44px}
+.mobileGeo .layout>.livepanel :is(p,.feedback,.deskstatus){font:700 19px/1.2 GeoText!important}
+.mobileGeo .layout>.livepanel .modelbox canvas{height:155px}
+.mobileGeo .layout>.menuoverlay{position:static!important;width:auto!important;padding:5px 14px;min-height:44px;margin-bottom:4px;font-size:16px}
+.mobileGeo .workscene .menuoverlay,.mobileGeo .layout>.menuoverlay{touch-action:manipulation}
+.mobileGeo[data-page=detektif-cabaran-5] header{padding:0 4px;gap:4px;font:14px GeoTitle;height:auto;min-height:44px}
+.mobileGeo[data-page=detektif-cabaran-5] header a{font:14px GeoTitle;min-width:75px}
+.mobileGeo[data-page=detektif-cabaran-5] .geoFull{font-size:0;flex:none;margin:0;min-width:44px}
+.mobileGeo[data-page=detektif-cabaran-5] .geoFull:after{content:"⛶";font:22px sans-serif}
+.mobileGeo[data-page=detektif-cabaran-5] main{width:min(100%,calc((var(--vh) - 46px - var(--t) - var(--b))*1.7777))}
+.mobileGeo[data-page=balloon-pop] .stats{right:0;width:54%}
+.mobileGeo[data-page=balloon-pop] .overlay{padding:10% 3%}
+.mobileGeo[data-page=balloon-pop] main{background-size:contain;background-position:center}
+.mobileGeo.geoMax{--vh:100vh}
+.mobileGeo.geoMax :is(main,.head){max-width:100%;margin-block:0}
+.mobileGeo.geoMax #app header strong,.mobileGeo.geoMax #stage #menu .sub{display:none}
+.mobileGeo.geoMax .geoFull{position:fixed;top:var(--t);right:var(--r);z-index:200}
+.mobileGeo.geoMax #camera:not([hidden]) #close{right:auto;left:var(--l)}
+.mobileGeo.geoMax #stage #menu .geoFull,.mobileGeo.geoMax nav .geoFull{position:static}
+.mobileGeo[data-page=treasure-hunt] nav button{min-height:40px;min-width:40px}
+.mobileGeo[data-page=treasure-hunt] nav .geoFull{font-size:0!important}
+.mobileGeo[data-page=treasure-hunt] #start{min-height:44px}
+}
+@media screen and (orientation:portrait){
+.mobileGeo[data-page=treasure-hunt] header nav{gap:2px}
+.mobileGeo[data-page=treasure-hunt] header nav button{padding:3px 5px;font-size:14px}
+.mobileGeo[data-page=treasure-hunt] header nav #map svg,.mobileGeo[data-page=treasure-hunt] header nav #gallery svg{display:none}
+.mobileGeo #stage #c{background:linear-gradient(#517b40,#91b968 29%,#ad7b48 70%,#664427)}
+.mobileGeo[data-page=balloon-pop] main{background-size:auto 50%;background-position:left center}
+}
+@media screen and (orientation:landscape){
+.mobileGeo #stage #menu{background-size:contain;background-repeat:no-repeat;background-color:#e7edcc}
+.mobileGeo #stage #menu .kn{background:#fff6dcbe;border-radius:16px}
+.mobileGeo #stage #menu .kn h1{font-size:23px}
+.mobileGeo[data-page=treasure-hunt] header nav button{padding:4px 6px}
+.mobileGeo[data-page=treasure-hunt] header nav #map svg,.mobileGeo[data-page=treasure-hunt] header nav #gallery svg{display:none}
+.mobileGeo[data-page=treasure-hunt] header nav{gap:3px}
+}
+@media screen{
+.mobileGeo[data-page=makmal-marker-ar] #guide{top:calc(54px + var(--t));left:calc(6px + var(--l));right:calc(6px + var(--r));padding:6px;max-height:38vh;max-height:38dvh;overflow:auto;font:700 18px/1.05 GeoText}
+.mobileGeo #guide #controls :is(select,button){min-height:44px;margin:2px;max-width:100%;font:16px GeoTitle;padding:4px}
+.mobileGeo #guide #status{margin:5px}
+.mobileGeo #arLayer #closeAR{right:calc(var(--r) + 5px);top:calc(var(--t) + 5px);min-height:44px}
+.mobileGeo #arLayer iframe{display:block}
+.mobileGeo:has(a-scene) body{padding:0}
+.mobileGeo a-scene[embedded]{position:fixed;inset:0;width:100%;height:var(--vh)}
+.mobileGeo .head .actions{min-width:0}
+.mobileGeo #stage #menu .kn{overscroll-behavior:contain}
+.mobileGeo #stage #menu .kn .btn{touch-action:pan-y}
+.mobileGeo #stage .skrin .big :is(img,select,input,table){max-width:100%}
+.mobileGeo #stage #menu .kn h1,.mobileGeo #stage #menu .kn p{margin:0}
+.mobileGeo[data-page=treasure-hunt] dialog{max-height:calc(var(--vh) - var(--t) - var(--b) - 10px);max-width:calc(100% - var(--l) - var(--r) - 8px);overflow:auto}
+.mobileGeo :is(.panel,.controls) select{min-width:0}
+}
+@media screen and (orientation:landscape){
+.mobileGeo #guide b{display:none}
+.mobileGeo #guide #status{font-size:16px}
+.mobileGeo #app #play footer .tools{flex:3}
+.mobileGeo #app #play footer .guide{min-width:0}
+}
+@media screen and (orientation:portrait) {
+.mobileGeo[data-page=treasure-hunt] header{gap:4px;justify-content:space-between}
+.mobileGeo[data-page=treasure-hunt] #progress{font-size:14px;min-height:36px;padding:3px 6px;gap:3px}
+.mobileGeo[data-page=treasure-hunt] #progress svg{display:none}
+.mobileGeo[data-page=treasure-hunt] header nav{flex:none}
+.mobileGeo[data-page=treasure-hunt] #play{top:99px;flex-wrap:wrap;max-width:96%}
+.mobileGeo[data-page=treasure-hunt] #nick{max-width:32vw;text-overflow:ellipsis;overflow:hidden}
+.mobileGeo[data-page=galeri-interaktif] .games{--ratio:1.60;--pos:15.8% 51%}
+}
+@media screen and (orientation:landscape){
+.mobileGeo[data-page=treasure-hunt] #progress{position:static;transform:none;font-size:15px;padding:3px 6px}
+.mobileGeo[data-page=treasure-hunt] header{gap:4px;flex-wrap:nowrap}
+.mobileGeo[data-page=treasure-hunt] header h1{min-width:0;width:auto;font-size:clamp(15px,2vw,20px)}
+.mobileGeo[data-page=treasure-hunt] header nav{flex:none}
+.mobileGeo[data-page=treasure-hunt] #play{top:64px}
+.mobileGeo[data-page=galeri-interaktif] a{font-family:GeoTitle}
+}
+.geoDirect{display:none!important}
+@media screen{
+.mobileGeo :is(.head:has(#full) .actions a,#frame iframe[data-canva],#frame+.note){display:none}
+.mobileGeo #frame:has(.geoDirect){border:0;background:transparent;box-shadow:none}
+.mobileGeo #frame .geoDirect{display:flex!important;height:100%;width:100%;min-height:0;flex-direction:column;align-items:center;justify-content:center;background:transparent;border:0;box-shadow:none;gap:8px;padding:4px}
+.mobileGeo .geoDirect img{object-fit:contain;min-height:0;max-width:100%;width:auto;flex:0 1 auto}
+.mobileGeo .geoDirect span{flex:none;font:19px GeoTitle;display:grid;align-items:center;min-height:46px;background:#fff6df;border:2px solid #b39569;padding:4px 18px;border-radius:24px;color:#315540}
+.mobileGeo[data-page=pemburu-prisma] main,.mobileGeo[data-page=penjaga-geometri] main{min-height:0}
+}
+/* Local Latin font files are shipped alongside the module. */
+@font-face{font-family:Jua;src:url('./Jua.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:Gaegu;src:url('./Gaegu.woff2') format('woff2');font-weight:700;font-display:swap}
+@media screen{
+html[data-page] body,html[data-page] body :is(p,li,small,figcaption,.note,.guide,.feedback,.status,.instructions,.sub,.hint,.question,.desc,.prompt,.info,.instruction,#prompt,#question,#status,#guide,#feedback){
+ font-family:Gaegu,GeoText,sans-serif!important;font-weight:700!important
+}
+html[data-page] body :is(h1,h2,h3,h4,h5,h6,button,select,.btn,.button,.pill,.tag,a,.title,.heading,.titlebar,summary),html[data-page] body :is(button,h1,h2,h3,a.btn,a.button) :is(span,b,strong){
+ font-family:Jua,GeoTitle,sans-serif!important;font-weight:400!important
+}
+html[data-page] body :is(a,button) :is(p,small,.note,.desc){font-family:Gaegu,sans-serif!important;font-weight:700!important}
+.padGeo{--vh:100vh;--t:env(safe-area-inset-top,0px);--b:env(safe-area-inset-bottom,0px);--l:env(safe-area-inset-left,0px);--r:env(safe-area-inset-right,0px)}
+@supports(height:100dvh){.padGeo{--vh:100dvh}}
+.padGeo .geoFull{display:block!important;font:18px Jua;color:#315d50;background:#fff6df;border:2px solid #ac8757;border-radius:24px;padding:6px 14px;min-height:44px;min-width:44px;cursor:pointer;margin:3px auto}
+.padGeo :is(.padMenu,.geoFloat){position:fixed;z-index:20;right:calc(10px + var(--r));top:calc(6px + var(--t));box-shadow:0 2px 6px #38261330}
+.padGeo[data-page=cover]{--paper:url(front-cover-v39.png)}
+.padGeo[data-page=galeri-interaktif]{--paper:url(galeri-v40-art.webp)}
+.padGeo[data-page=makmal-ar][data-mission="0"]{--paper:url(makmal-ar-v39.png)}
+.padGeo:is([data-page=cover],[data-page=galeri-interaktif],[data-page=makmal-ar][data-mission="0"]) body{position:relative;isolation:isolate;overflow:hidden;min-height:0;height:var(--vh);display:grid;place-items:center}
+.padGeo:is([data-page=cover],[data-page=galeri-interaktif],[data-page=makmal-ar][data-mission="0"]) body:before{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;background:var(--paper) center/cover;filter:blur(22px);opacity:.68}
+.padGeo:is([data-page=cover],[data-page=galeri-interaktif],[data-page=makmal-ar][data-mission="0"]) main{width:min(100%,calc(var(--vh)*1.775));box-shadow:0 0 25px #42290730}
+.padGeo[data-page=larian-rimba] #stage{width:100vw!important;height:var(--vh)!important;background:#375c37 url(larian-rimba/assets/img/bg/menu.jpg) center/cover}
+.padGeo #stage #c{object-fit:contain;backdrop-filter:blur(16px)}
+.padGeo #stage #menu{background-size:contain;background-repeat:no-repeat;background-color:transparent}
+.padGeo #stage #menu .kn{top:50%;bottom:auto;transform:translateY(-50%);max-height:min(98%,55vw);gap:.3em;overflow:auto;justify-content:safe center;touch-action:pan-y}
+.padGeo #stage #menu .geoFull{font-size:max(16px,1em);margin:0}
+.padGeo #stage #menu .btn{min-height:44px;flex-shrink:0}
+.padGeo #stage #pad button{min-height:44px}
+.padGeo[data-page=treasure-hunt] nav .geoFull{font-size:0;padding:0;width:44px}
+.padGeo[data-page=treasure-hunt] nav .geoFull:after{content:'⛶';font:26px sans-serif}
+.padGeo[data-page=treasure-hunt] header #progress{position:static;transform:none}
+.padGeo.geoMax :is(main,#app){max-width:100%;margin-block:0}
+.padGeo.geoMax .head:has(#full) h1,.padGeo.geoMax #app header strong,.padGeo.geoMax #stage #menu .sub{display:none}
+.padGeo #frame iframe[data-canva],.padGeo #frame+.note,.padGeo .head:has(#full) .actions a{display:none}
+.padGeo #frame:has(.geoDirect){flex:1;min-height:0;background:transparent;border:none}
+.padGeo #frame .geoDirect{display:flex!important;height:100%;width:100%;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:transparent;box-shadow:none;border:0}
+.padGeo .geoDirect img{object-fit:contain;min-height:0;max-width:100%}
+.padGeo .geoDirect span{flex:none;display:grid;place-items:center;min-height:48px;padding:4px 20px;background:#fff6df;border:2px solid #ac8757;border-radius:28px}
+.padGeo:is([data-page=pemburu-prisma],[data-page=penjaga-geometri]) main{height:var(--vh);min-height:0}
+}
+@media screen and (min-aspect-ratio: 8/5){.padGeo .padMenu{font-size:0;padding:0}.padGeo .padMenu:after{content:'⛶';font:24px sans-serif}}
+@media screen{
+.padGeo :is(.padMenu,.geoFloat){right:calc(14px + env(safe-area-inset-right,0px));margin:0}
+.padGeo #stage #menu .kn{padding-block:3px}
+.padGeo #stage #menu .kn :is(h1,p){margin:0}
+.padGeo #stage #menu .kn .btn{padding-block:4px}
+.padGeo #stage #menu .kn .tag{font:700 16px Gaegu}
+.padGeo .padMenu{max-width:calc(100vw - 32px)}
+.padGeo.geoMax .padMenu{background:#315d50;color:#fff9df}
+}
+@media screen and (orientation:portrait){
+.portraitTab.mobileGeo .padMenu{position:fixed;z-index:40;right:calc(14px + var(--r));top:calc(10px + var(--t));min-height:44px}
+.portraitTab.mobileGeo #stage #menu.on{display:flex;flex-direction:column;justify-content:flex-end;background:#fff4d9;overflow:auto}
+.portraitTab.mobileGeo #stage #menu.on:before{content:'';width:100%;flex:1 0 32vh;background:url(larian-rimba/assets/img/bg/menu.jpg) left bottom/cover no-repeat}
+.portraitTab.mobileGeo #stage #menu .kn{margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(9px,1.25vh,20px);padding:2vh 6vw;flex:none;background:linear-gradient(#ffebc5,#fff7df);justify-items:center;box-sizing:border-box}
+.portraitTab.mobileGeo #stage #menu .kn :is(h1,p,.tag,.geoFull){grid-column:1/-1}
+.portraitTab.mobileGeo #stage #menu .kn h1{font-size:clamp(31px,4.8vw,56px)}
+.portraitTab.mobileGeo #stage #menu .kn .sub{font-size:clamp(21px,3vw,34px)}
+.portraitTab.mobileGeo #stage #menu .kn .btn{font-size:clamp(19px,2.6vw,32px);width:100%;height:100%;min-height:5.7vh;padding:5px}
+.portraitTab.mobileGeo #stage #menu .kn :is(.tag,.geoFull){font-size:21px;margin:0}
+.portraitTab.mobileGeo #stage #menu .kn .geoFull{position:absolute;right:14px;top:14px}
+.portraitTab.mobileGeo #stage #c{backdrop-filter:none}
+.portraitTab.mobileGeo #stage .big{font-size:clamp(19px,2.5vw,26px)}
+}
+@media screen and (orientation:portrait){
+.portraitTab.mobileGeo #stage #menu.on{justify-content:flex-start}
+.portraitTab.mobileGeo #stage #menu.on:before{min-height:0;flex:1 0 30vh;max-height:90vw;background-size:cover}
+.portraitTab.mobileGeo #stage #menu .kn{min-height:calc(var(--vh) - 90vw - var(--t) - var(--b));align-content:space-evenly}
+.portraitTab.mobileGeo #stage #menu .kn .tag{display:block}
+.portraitTab.mobileGeo #stage #ht{top:5vh;font-size:clamp(17px,2.5vw,26px)}
+.portraitTab.mobileGeo #stage #pad{inset:auto 3% 2vh;grid-template-rows:10vh;gap:2vw}
+.portraitTab.mobileGeo #stage #pad button small{font-size:22px}
+.portraitTab.mobileGeo #stage #hb{bottom:15vh;font-size:21px}
+.portraitTab.mobileGeo #stage #c{background:linear-gradient(#d6f2fa,#91b968 32%,#ad7b48 66%,#664427)}
+.portraitTab.mobileGeo #stage #hud{font-size:clamp(16px,2.2vw,24px)}
+.portraitTab.mobileGeo #stage #ht{top:8vh}
+.portraitTab.mobileGeo[data-page=detektif-kod-poligon] main{display:flex;flex-direction:column;min-height:93vh}
+.portraitTab.mobileGeo[data-page=detektif-kod-poligon] .layout{grid-template-columns:1fr;grid-template-rows:auto 1fr;flex:1}
+.portraitTab.mobileGeo[data-page=detektif-kod-poligon] .hero{height:auto}
+.portraitTab.mobileGeo[data-page=detektif-kod-poligon] .panel{font-size:clamp(23px,3.5vw,36px)}
+.portraitTab.mobileGeo #app .hero{grid-template-columns:1fr;gap:1vh;padding:2vh;min-height:84vh}
+.portraitTab.mobileGeo #app .characters img{max-height:32vh}
+.portraitTab.mobileGeo #app .hero .menu{max-width:70vw;gap:1vh}
+.portraitTab.mobileGeo #app .hero .menu button{min-height:5.6vh;font-size:clamp(21px,3vw,32px)}
+.portraitTab.mobileGeo #app header :is(a,button,strong){font-size:21px}
+.portraitTab.mobileGeo .head:has(#full){gap:2vh;padding:2vh 0}
+.portraitTab.mobileGeo .head:has(#full) h1{font-size:4.5vw;width:100%;text-align:center}
+.portraitTab.mobileGeo .head:has(#full) :is(a,button){font-size:22px;padding:10px 16px}
+.portraitTab.mobileGeo #frame .geoDirect{justify-content:space-evenly}
+.portraitTab.mobileGeo #frame .geoDirect span{font-size:3.4vw;padding:1.5vh 6vw}
+.portraitTab.mobileGeo #frame+.note{display:block;text-align:center;font-size:24px;padding:2vh}
+.portraitTab.mobileGeo[data-page=makmal-ar][data-mission="0"] .stage .hit{--w:min(91%,54vh)}
+.portraitTab.mobileGeo[data-page=makmal-ar][data-mission="0"] .stage .hit:last-child{--w:min(56%,38vh)}
+.portraitTab.mobileGeo[data-page=galeri-interaktif] main .home{--w:min(65%,46vh)}
+.portraitTab.mobileGeo .padMenu{font-size:0;width:46px;padding:0}
+.portraitTab.mobileGeo .padMenu:after{content:'⛶';font-size:25px}
+.portraitTab.mobileGeo[data-page=misi-ar-geo] .missionChoices{display:grid;grid-template-columns:1fr 1fr;gap:2vh 2vw;width:94%;margin:auto;padding:2vh 0}
+.portraitTab.mobileGeo .missionChoices button{font:clamp(18px,2.7vw,29px) Jua;min-height:10vh;padding:10px}
+.portraitTab.mobileGeo .missionChoices button:disabled{color:#67492f;background:#f4e3c2;border:2px solid #ceb286}
+}
+.missionChoices{display:none}
+@media screen and (orientation:portrait){
+.portraitTab.mobileGeo #stage #menu.on:before{min-height:54vw}
+.portraitTab.mobileGeo #stage #menu .kn{position:static}
+.portraitTab.mobileGeo[data-page=teroka-3d] main{display:flex;flex-direction:column;min-height:calc(var(--vh) - 4vh);justify-content:space-evenly}
+.portraitTab.mobileGeo[data-page=teroka-3d] .wood{align-self:center}
+.portraitTab.mobileGeo[data-page=misi-ar-geo] .missionChoices button{min-height:8vh;opacity:1}
+.portraitTab.mobileGeo[data-page=misi-ar-geo] .missionChoices{padding:1vh 0}
+.portraitTab[data-page=detektif-labirin] main{display:flex;flex-direction:column;gap:1vh;justify-content:space-evenly;aspect-ratio:auto;min-height:calc(var(--vh) - var(--t) - var(--b));width:100%;padding:1vh 2vw;background:linear-gradient(#edf0dd,#fff5df);container-type:normal}
+.portraitTab[data-page=detektif-labirin] .head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-evenly;gap:6px;margin:0}
+.portraitTab[data-page=detektif-labirin] :is(.head>a.button,#sound,.heading,#roomtitle,#modeLabel,.roomnav,.board,.side){position:static;width:auto;height:auto;transform:none;margin:0}
+.portraitTab[data-page=detektif-labirin] .heading{order:-1;flex-basis:100%;display:grid;gap:4px;text-align:center}
+.portraitTab[data-page=detektif-labirin] .heading h1{font-size:clamp(26px,4vw,46px)}
+.portraitTab[data-page=detektif-labirin] :is(#roomtitle,#modeLabel){font-size:21px;white-space:normal}
+.portraitTab[data-page=detektif-labirin] :is(.head>a.button,#sound,.roomnav button,.side>button){min-height:44px;padding:4px 8px;font-size:19px;white-space:normal}
+.portraitTab[data-page=detektif-labirin] .roomnav{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.portraitTab[data-page=detektif-labirin] .layout{display:contents}
+.portraitTab[data-page=detektif-labirin] .board{aspect-ratio:5/3;width:100%;max-width:80vh;align-self:center;border:4px solid #b98c5b;border-radius:14px}
+.portraitTab[data-page=detektif-labirin] .side{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;padding:6px}
+.portraitTab[data-page=detektif-labirin] .side :is(.stat,.note,button){grid-column:span 2}
+.portraitTab[data-page=detektif-labirin] .side>button{grid-row:3/5}
+.portraitTab[data-page=detektif-labirin] .side :is(.stat,.stat strong,.note){font-size:19px;line-height:1.12;padding:4px}
+.portraitTab[data-page=detektif-labirin] .side .controls{grid-column:5/7;grid-row:3/5;width:100%;display:grid;gap:4px}
+.portraitTab[data-page=detektif-labirin] .side .controls button{grid-column:auto;height:6vh;min-height:44px;font-size:24px}
+.portraitTab[data-page=detektif-labirin] .controls .up{grid-column:2!important;grid-row:1}
+.portraitTab[data-page=detektif-labirin] .controls .left{grid-column:1!important;grid-row:2}
+.portraitTab[data-page=detektif-labirin] .controls .down{grid-column:2!important;grid-row:2}
+.portraitTab[data-page=detektif-labirin] .controls .right{grid-column:3!important;grid-row:2}
+}

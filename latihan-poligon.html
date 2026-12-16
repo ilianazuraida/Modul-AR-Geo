@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+
+<title>Teroka Poligon | AR-Geo</title>
+
+
+
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:'Gaegu',system-ui,sans-serif;font-weight:700;font-size:22px;line-height:1.4;color:#315d50;background:radial-gradient(circle at 0 0,#e6f7ec,transparent 48%),radial-gradient(circle at 100% 90%,#eee8fa,transparent 48%),#fffbf2}
+main{width:min(1020px,100%);margin:auto;padding:16px}
+h1,h2,h3,button,select,a.btn,.controls label{font-family:'Jua',sans-serif;font-weight:400}
+h1{margin:8px 0;font-size:clamp(30px,4vw,44px)}
+p{line-height:1.5}
+.panel{background:#fffdf5;border:2px solid #cfe3d2;border-radius:20px;padding:16px;margin:12px 0}
+button,select,a.btn{font:inherit;font-weight:400;border:2px solid #b6d4bd;border-radius:12px;padding:10px 14px;background:#eaf5e8;color:#21523b;text-decoration:none;cursor:pointer}
+button:hover,select:hover,a.btn:hover{filter:brightness(1.02)}
+button.active{background:#3f8650;color:#fff;border-color:#2d6c3d}
+button.secondary{background:#fff6e6;border-color:#e0c28a;color:#8a5b1d}
+button:disabled{opacity:.55;cursor:not-allowed}
+button:focus-visible,select:focus-visible,a:focus-visible,canvas:focus-visible{outline:3px solid #e6a037}
+.controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.mode-buttons{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}
+.info-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:10px 0 16px}
+.info-card{background:#edf6ed;padding:12px;border-radius:14px;font-size:22px}
+.explorer-banner{display:block;width:100%;height:auto;border-radius:18px;margin:12px 0 16px}
+.canvas-wrap{background:#fff;border:2px solid #dceadf;border-radius:18px;padding:14px}
+canvas#preview{display:block;width:min(100%,520px);height:auto;margin:auto;touch-action:manipulation;cursor:pointer}
+#fact,#instruction,#status{font-size:24px}
+#fact,#instruction{font-weight:700;background:#edf6ed;padding:12px;border-radius:12px;margin:10px 0}
+#instruction{background:#fff6df;color:#80551e}
+.helper-note{font-size:20px;color:#537566;margin-top:8px}
+.bottom-nav{display:flex;justify-content:flex-start;margin:20px 0 12px}
+a.wooden-back{position:relative;display:inline-flex;align-items:center;min-height:52px;padding:14px 24px;border:3px solid #966031;border-radius:13px;color:#573318;background:repeating-linear-gradient(0deg,#ffffff00 0 9px,#98602e15 10px 11px,#ffffff00 12px 16px),linear-gradient(175deg,#ffe3ac,#e6ab65);box-shadow:inset 0 0 0 3px #fff0cb,0 4px 0 #85552c;font-weight:400;text-decoration:none}
+a.wooden-back:hover{filter:brightness(1.06)}
+a.wooden-back:active{transform:translateY(3px);box-shadow:inset 0 0 0 3px #fff0cb,0 1px 0 #85552c}
+#camera{position:fixed;inset:0;background:#182c24;z-index:20}
+#camera[hidden]{display:none}
+#camera iframe{width:100%;height:100%;border:0}
+#close{position:absolute;right:10px;top:10px;z-index:21;background:#fff4dc}
+a{color:#21523b}
+</style>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="manifest" href="./app.webmanifest"><link rel="apple-touch-icon" href="./geo192.png"><meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="stylesheet" href="./phone.css"><script src="./phone.js" data-page="teroka-poligon-ar" data-mission="0"></script></head>
+<body>
+<main>
+  <h1>Teroka Poligon</h1>
+  <img class="explorer-banner" src="banner-teroka-poligon.png" alt="Peneroka Cilik dan Comel meneroka Teroka Poligon">
+  <p>Kenali bentuk poligon sekata, sisi dan bucu melalui aktiviti klik interaktif.</p>
+
+  <div class="panel">
+    <div class="controls">
+      <label for="shape">Pilih bentuk:</label>
+      <select id="shape">
+        <option value="5">Pentagon</option>
+        <option value="6" selected>Heksagon</option>
+        <option value="7">Heptagon</option>
+        <option value="8">Oktagon</option>
+      </select>
+    </div>
+
+    <div class="mode-buttons">
+      <button id="modeVertices" class="active">Kira Bucu</button>
+      <button id="modeSides">Kira Sisi</button>
+      <button id="reset" class="secondary">Ulang Semula</button>
+    </div>
+
+    <div class="info-strip">
+      <div class="info-card" id="vertexCount">Bucu diklik: 0 / 6</div>
+      <div class="info-card" id="sideCount">Sisi diklik: 0 / 6</div>
+    </div>
+
+    <p id="instruction" aria-live="polite">Klik setiap bucu satu demi satu.</p>
+
+    <div class="canvas-wrap">
+      <canvas id="preview" width="520" height="520" tabindex="0" aria-label="Paparan bentuk poligon interaktif"></canvas>
+    </div>
+
+    <p class="helper-note">Sentuh atau klik pada bucu / sisi untuk mengiranya satu demi satu.</p>
+    <p id="fact" aria-live="polite"></p>
+  </div>
+
+  <div class="panel">
+    <button id="open">Imbas penanda Hiro</button>
+    <a href="https://raw.githubusercontent.com/AR-js-org/AR.js/master/data/images/hiro.png" target="_blank" rel="noopener">Lihat penanda Hiro</a>
+    <p id="status" role="status">Kamera AR memerlukan HTTPS, internet dan kebenaran kamera. Paparan interaktif di atas boleh digunakan tanpa kamera.</p>
+  </div>
+
+  <nav class="bottom-nav"><a class="btn wooden-back" href="makmal-ar.html">← Kembali ke Makmal AR</a></nav>
+</main>
+
+<div id="camera" hidden>
+  <button id="close">Tutup Kamera ✕</button>
+  <iframe id="frame" title="Kamera AR" allow="camera; accelerometer; gyroscope"></iframe>
+</div>
+
+<script>
+const shapeSelect = document.getElementById('shape');
+const canvas = document.getElementById('preview');
+const ctx = canvas.getContext('2d');
+const fact = document.getElementById('fact');
+const instruction = document.getElementById('instruction');
+const vertexCountEl = document.getElementById('vertexCount');
+const sideCountEl = document.getElementById('sideCount');
+const modeVerticesBtn = document.getElementById('modeVertices');
+const modeSidesBtn = document.getElementById('modeSides');
+const resetBtn = document.getElementById('reset');
+
+let mode = 'vertices';
+let clickedVertices = [];
+let clickedSides = [];
+
+const palette = {
+  5:{fill:'#A7CF70',edge:'#507B37',vertex:'#e96f3d',side:'#4b85cf'},
+  6:{fill:'#F7CC65',edge:'#A66D22',vertex:'#e96f3d',side:'#4b85cf'},
+  7:{fill:'#80B9E8',edge:'#356FA6',vertex:'#e96f3d',side:'#4b85cf'},
+  8:{fill:'#BDA0E7',edge:'#74529E',vertex:'#e96f3d',side:'#4b85cf'}
+};
+
+function getShapeName() {
+  return shapeSelect.options[shapeSelect.selectedIndex].text;
+}
+
+function getVertices() {
+  const n = Number(shapeSelect.value);
+  const r = 160;
+  const cx = 260, cy = 255;
+  return Array.from({length:n}, (_,i)=>[
+    cx + r * Math.cos(-Math.PI/2 + 2*Math.PI*i/n),
+    cy + r * Math.sin(-Math.PI/2 + 2*Math.PI*i/n)
+  ]);
+}
+
+function resetInteractive() {
+  clickedVertices = [];
+  clickedSides = [];
+  mode = 'vertices';
+  updateModeButtons();
+  updateTexts();
+  draw();
+}
+
+function updateModeButtons() {
+  modeVerticesBtn.classList.toggle('active', mode === 'vertices');
+  modeSidesBtn.classList.toggle('active', mode === 'sides');
+}
+
+function updateTexts() {
+  const n = Number(shapeSelect.value);
+  vertexCountEl.textContent = `Bucu diklik: ${clickedVertices.length} / ${n}`;
+  sideCountEl.textContent = `Sisi diklik: ${clickedSides.length} / ${n}`;
+
+  if (mode === 'vertices') {
+    if (clickedVertices.length < n) {
+      instruction.textContent = 'Klik setiap bucu satu demi satu.';
+      fact.textContent = `${getShapeName()} mempunyai ${n} bucu. Mari kira semua bucu dahulu.`;
+    } else {
+      instruction.textContent = 'Semua bucu telah dikira. Sekarang klik butang Kira Sisi.';
+      fact.textContent = `${getShapeName()} mempunyai ${n} bucu. Syabas!`;
+    }
+  } else {
+    if (clickedSides.length < n) {
+      instruction.textContent = 'Klik setiap sisi satu demi satu.';
+      fact.textContent = `${getShapeName()} mempunyai ${n} sisi. Mari kira semua sisi pula.`;
+    } else {
+      instruction.textContent = 'Tahniah! Semua sisi telah berjaya dikira.';
+      fact.textContent = `${getShapeName()} mempunyai ${n} sisi dan ${n} bucu.`;
+    }
+  }
+}
+
+function drawLabel(x, y, text, fillColor) {
+  ctx.font = "700 22px Gaegu";
+  const paddingX = 10, paddingY = 7;
+  const metrics = ctx.measureText(String(text));
+  const w = metrics.width + paddingX * 2;
+  const h = 30;
+  ctx.fillStyle = fillColor;
+  ctx.beginPath();
+  ctx.roundRect(x - w/2, y - h/2, w, h, 12);
+  ctx.fill();
+  ctx.fillStyle = '#ffffff';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillText(String(text), x, y+1);
+}
+
+function draw() {
+  const pts = getVertices();
+  const n = pts.length;
+  const {fill, edge, vertex, side} = palette[n] || {fill:'#8cd7bd',edge:'#245c56',vertex:'#e96f3d',side:'#4b85cf'};
+
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  ctx.lineJoin = 'round';
+
+  ctx.beginPath();
+  pts.forEach(([x,y],i)=> i ? ctx.lineTo(x,y) : ctx.moveTo(x,y));
+  ctx.closePath();
+  ctx.fillStyle = fill;
+  ctx.strokeStyle = edge;
+  ctx.lineWidth = 5;
+  ctx.fill();
+  ctx.stroke();
+
+  // Draw all default sides lightly
+  for (let i=0; i<n; i++) {
+    const a = pts[i], b = pts[(i+1)%n];
+    ctx.beginPath();
+    ctx.strokeStyle = edge;
+    ctx.lineWidth = 5;
+    ctx.moveTo(a[0], a[1]);
+    ctx.lineTo(b[0], b[1]);
+    ctx.stroke();
+  }
+
+  // Draw highlighted sides and numbers
+  clickedSides.forEach((sideIndex, idx)=>{
+    const a = pts[sideIndex], b = pts[(sideIndex+1)%n];
+    ctx.beginPath();
+    ctx.strokeStyle = side;
+    ctx.lineWidth = 10;
+    ctx.moveTo(a[0], a[1]);
+    ctx.lineTo(b[0], b[1]);
+    ctx.stroke();
+    const mx = (a[0]+b[0])/2, my = (a[1]+b[1])/2;
+    drawLabel(mx, my, idx+1, side);
+  });
+
+  // Draw vertices and numbers
+  pts.forEach(([x,y], i)=>{
+    const clickedOrder = clickedVertices.indexOf(i);
+    const active = clickedOrder !== -1;
+    ctx.beginPath();
+    ctx.fillStyle = active ? vertex : edge;
+    ctx.arc(x,y, active ? 10 : 7, 0, Math.PI*2);
+    ctx.fill();
+    if (active) drawLabel(x, y - 24, clickedOrder + 1, vertex);
+  });
+}
+
+function getCanvasPoint(event) {
+  const rect = canvas.getBoundingClientRect();
+  const scaleX = canvas.width / rect.width;
+  const scaleY = canvas.height / rect.height;
+  return {
+    x: (event.clientX - rect.left) * scaleX,
+    y: (event.clientY - rect.top) * scaleY
+  };
+}
+
+function findNearestVertex(x, y) {
+  const pts = getVertices();
+  let nearest = -1, best = Infinity;
+  pts.forEach(([vx,vy], i)=>{
+    const d = Math.hypot(x-vx, y-vy);
+    if (d < best) { best = d; nearest = i; }
+  });
+  return best <= 26 ? nearest : -1;
+}
+
+function distancePointToSegment(px, py, ax, ay, bx, by) {
+  const abx = bx - ax, aby = by - ay;
+  const apx = px - ax, apy = py - ay;
+  const ab2 = abx*abx + aby*aby;
+  let t = ab2 ? (apx*abx + apy*aby) / ab2 : 0;
+  t = Math.max(0, Math.min(1, t));
+  const cx = ax + t * abx, cy = ay + t * aby;
+  return {distance: Math.hypot(px-cx, py-cy), x: cx, y: cy};
+}
+
+function findNearestSide(x, y) {
+  const pts = getVertices();
+  let nearest = -1, best = Infinity;
+  for (let i=0; i<pts.length; i++) {
+    const a = pts[i], b = pts[(i+1)%pts.length];
+    const result = distancePointToSegment(x,y,a[0],a[1],b[0],b[1]);
+    if (result.distance < best) { best = result.distance; nearest = i; }
+  }
+  return best <= 24 ? nearest : -1;
+}
+
+function handleCanvasClick(event) {
+  const pt = getCanvasPoint(event);
+  const total = Number(shapeSelect.value);
+
+  if (mode === 'vertices') {
+    const idx = findNearestVertex(pt.x, pt.y);
+    if (idx !== -1 && !clickedVertices.includes(idx)) {
+      clickedVertices.push(idx);
+      if (clickedVertices.length === total) {
+        instruction.textContent = 'Semua bucu telah dikira. Sekarang klik butang Kira Sisi.';
+      }
+      updateTexts();
+      draw();
+    }
+  } else {
+    const idx = findNearestSide(pt.x, pt.y);
+    if (idx !== -1 && !clickedSides.includes(idx)) {
+      clickedSides.push(idx);
+      updateTexts();
+      draw();
+    }
+  }
+}
+
+modeVerticesBtn.addEventListener('click', ()=>{
+  mode = 'vertices';
+  updateModeButtons();
+  updateTexts();
+  draw();
+});
+modeSidesBtn.addEventListener('click', ()=>{
+  mode = 'sides';
+  updateModeButtons();
+  updateTexts();
+  draw();
+});
+resetBtn.addEventListener('click', resetInteractive);
+shapeSelect.addEventListener('change', resetInteractive);
+canvas.addEventListener('click', handleCanvasClick);
+
+// AR camera section
+const openBtn = document.getElementById('open');
+const closeBtn = document.getElementById('close');
+const statusEl = document.getElementById('status');
+const frame = document.getElementById('frame');
+const camera = document.getElementById('camera');
+openBtn.onclick=()=>location.href='teroka-poligon-ar.html';
+closeBtn.addEventListener('click', ()=>{
+  camera.hidden = true;
+  frame.src = 'about:blank';
+});
+
+if (typeof ctx.roundRect !== 'function') {
+  CanvasRenderingContext2D.prototype.roundRect = function(x, y, w, h, r) {
+    const radius = Math.min(r, w/2, h/2);
+    this.beginPath();
+    this.moveTo(x + radius, y);
+    this.arcTo(x + w, y, x + w, y + h, radius);
+    this.arcTo(x + w, y + h, x, y + h, radius);
+    this.arcTo(x, y + h, x, y, radius);
+    this.arcTo(x, y, x + w, y, radius);
+    this.closePath();
+    return this;
+  };
+}
+
+resetInteractive();
+</script>
+</body>
+</html>

@@ -353,3 +353,78 @@ html[data-page] body :is(a,button) :is(p,small,.note,.desc){font-family:Gaegu,sa
 .portraitTab[data-page=detektif-labirin] .controls .down{grid-column:2!important;grid-row:2}
 .portraitTab[data-page=detektif-labirin] .controls .right{grid-column:3!important;grid-row:2}
 }
+
+/* Laptop: keep image coordinates and hotspot coordinates together. */
+@media screen and (min-width:850px) and (orientation:landscape){
+html:not(.padGeo):not(.mobileGeo)[data-mission="0"]:is([data-page=cover],[data-page=makmal-ar],[data-page=galeri-interaktif]) {
+ --field:100vh;--picture:url(front-cover-v39.png);--side:1980%;
+ --artW:min(100vw,calc(var(--field) * 1.776));--artH:min(56.31vw,var(--field));
+ height:var(--field);overflow:hidden}
+@supports(height:100dvh){html:not(.padGeo):not(.mobileGeo)[data-mission="0"]:is([data-page=cover],[data-page=makmal-ar],[data-page=galeri-interaktif]){--field:100dvh}}
+html:not(.padGeo):not(.mobileGeo)[data-mission="0"]:is([data-page=cover],[data-page=makmal-ar],[data-page=galeri-interaktif])[data-page=cover]{--artW:min(100vw,calc(var(--field) * 1.915));--artH:min(56.35vw,calc(var(--field) * 1.079))}
+html:not(.padGeo):not(.mobileGeo)[data-mission="0"]:is([data-page=cover],[data-page=makmal-ar],[data-page=galeri-interaktif])[data-page=makmal-ar]{--picture:url(makmal-ar-v39.png);--side:2550%;}
+html:not(.padGeo):not(.mobileGeo)[data-mission="0"]:is([data-page=cover],[data-page=makmal-ar],[data-page=galeri-interaktif])[data-page=galeri-interaktif]{--picture:url(galeri-v40-art.webp);--side:2850%;}
+html:not(.padGeo):not(.mobileGeo)[data-mission="0"]:is([data-page=cover],[data-page=makmal-ar],[data-page=galeri-interaktif]) body{height:100%;min-height:0;overflow:hidden;overflow:clip;position:relative;margin:0;display:grid;grid-template:100% / 100%;place-items:center}
+html:not(.padGeo):not(.mobileGeo)[data-mission="0"]:is([data-page=cover],[data-page=makmal-ar],[data-page=galeri-interaktif]) body::before{content:none}
+html:not(.padGeo):not(.mobileGeo)[data-mission="0"]:is([data-page=cover],[data-page=makmal-ar],[data-page=galeri-interaktif]) main{width:var(--artW);height:var(--artH);isolation:isolate}
+html:not(.padGeo):not(.mobileGeo)[data-mission="0"]:is([data-page=cover],[data-page=makmal-ar],[data-page=galeri-interaktif]) main::before,html:not(.padGeo):not(.mobileGeo)[data-mission="0"]:is([data-page=cover],[data-page=makmal-ar],[data-page=galeri-interaktif]) main::after{
+ content:"";position:absolute;top:0;height:100%;width:max(0px,calc(50vw - 50% + .5px));
+ pointer-events:none;z-index:-1;background:var(--picture) left center/max(var(--side),var(--artW)) 100% no-repeat;transform:scaleX(-1)}
+html:not(.padGeo):not(.mobileGeo)[data-mission="0"]:is([data-page=cover],[data-page=makmal-ar],[data-page=galeri-interaktif]) main::before{right:calc(100% - .5px)}
+html:not(.padGeo):not(.mobileGeo)[data-mission="0"]:is([data-page=cover],[data-page=makmal-ar],[data-page=galeri-interaktif]) main::after{left:calc(100% - .5px);background-position:right center}
+html:not(.padGeo):not(.mobileGeo)[data-mission="0"]:is([data-page=cover],[data-page=makmal-ar],[data-page=galeri-interaktif])[data-page=makmal-ar] main::before{
+ background-size:max(2700%,var(--artW)) 100%;clip-path:inset(0 0 10% 0)}
+html:not(.padGeo):not(.mobileGeo)[data-mission="0"]:is([data-page=cover],[data-page=makmal-ar],[data-page=galeri-interaktif])[data-page=makmal-ar] body::before{content:'';position:absolute;inset:auto auto 0 0;height:10.2%;width:max(0px,calc(50vw - var(--artW) / 2 + 1px));transform:scaleX(-1);background:var(--picture) left bottom/max(8500%,var(--artW)) 980.392% no-repeat;filter:none;opacity:1;pointer-events:none}
+}
+@media screen and (min-width:850px) and (orientation:landscape) and (max-aspect-ratio:1672/941){
+html:not(.padGeo):not(.mobileGeo)[data-mission="0"]:is([data-page=cover],[data-page=makmal-ar],[data-page=galeri-interaktif]) main::before,html:not(.padGeo):not(.mobileGeo)[data-mission="0"]:is([data-page=cover],[data-page=makmal-ar],[data-page=galeri-interaktif]) main::after{content:none}
+html:not(.padGeo):not(.mobileGeo)[data-mission="0"]:is([data-page=cover],[data-page=makmal-ar],[data-page=galeri-interaktif]) body::before,html:not(.padGeo):not(.mobileGeo)[data-mission="0"]:is([data-page=cover],[data-page=makmal-ar],[data-page=galeri-interaktif])[data-page=makmal-ar] body::before{content:'';position:absolute;inset:-30px;width:auto;height:auto;transform:none;background:var(--picture) center/cover no-repeat;filter:blur(14px);pointer-events:none}
+}
+@media screen and (min-width:980px) and (orientation:landscape){
+html:not(.padGeo):not(.mobileGeo)[data-mission="0"]:is([data-page=teroka-3d],[data-page=jelajah-ar]) main,html:not(.padGeo):not(.mobileGeo)[data-mission="0"]:is([data-page=teroka-poligon-ar],[data-page=jejak-simetri-ar]) main{box-sizing:border-box;width:100%;max-width:none;min-height:100vh;min-height:100dvh;display:grid;padding:1.6vh 2vw;gap:1.2vh 2vw;align-content:center;align-items:center}
+html:not(.padGeo):not(.mobileGeo)[data-mission="0"]:is([data-page=teroka-3d],[data-page=jelajah-ar]) main{grid-template-columns:46fr 54fr;grid-template-rows:auto auto auto}
+html:not(.padGeo):not(.mobileGeo)[data-mission="0"]:is([data-page=teroka-3d],[data-page=jelajah-ar]) header{grid-column:1;grid-row:1}
+html:not(.padGeo):not(.mobileGeo)[data-mission="0"]:is([data-page=teroka-3d],[data-page=jelajah-ar])[data-page=teroka-3d] header{grid-row:1/3;align-self:end}
+html:not(.padGeo):not(.mobileGeo)[data-mission="0"]:is([data-page=teroka-3d],[data-page=jelajah-ar])[data-page=teroka-3d] .wood{align-self:start}
+html:not(.padGeo):not(.mobileGeo)[data-mission="0"]:is([data-page=teroka-3d],[data-page=jelajah-ar]) .choice{grid-column:1;grid-row:2;margin:0}
+html:not(.padGeo):not(.mobileGeo)[data-mission="0"]:is([data-page=teroka-3d],[data-page=jelajah-ar]) main>.wood{grid-column:1;grid-row:3;justify-self:center;margin:1vh auto}
+html:not(.padGeo):not(.mobileGeo)[data-mission="0"]:is([data-page=teroka-3d],[data-page=jelajah-ar]) main>.grid{grid-column:2;grid-row:1/4;display:grid;grid-template-columns:1fr;gap:2vh;margin:0;min-width:0}
+html:not(.padGeo):not(.mobileGeo)[data-mission="0"]:is([data-page=teroka-3d],[data-page=jelajah-ar]) .card{display:grid;grid-template-columns:31% 1fr;align-content:center;gap:6px 14px;min-height:42vh;padding:1.8vh 1.4vw}
+html:not(.padGeo):not(.mobileGeo)[data-mission="0"]:is([data-page=teroka-3d],[data-page=jelajah-ar]) .card :is(img,svg){grid-row:1/5;grid-column:1;width:100%;max-height:30vh;object-fit:contain;align-self:center}
+html:not(.padGeo):not(.mobileGeo)[data-mission="0"]:is([data-page=teroka-3d],[data-page=jelajah-ar]) .card :is(h2,p,a,.note){margin:0;grid-column:2}
+html:not(.padGeo):not(.mobileGeo)[data-mission="0"]:is([data-page=teroka-3d],[data-page=jelajah-ar]) .card h2{font-size:clamp(22px,2vw,36px)}
+html:not(.padGeo):not(.mobileGeo)[data-mission="0"]:is([data-page=teroka-3d],[data-page=jelajah-ar]) .card p{font-size:clamp(19px,1.6vw,28px);line-height:1.14}
+html:not(.padGeo):not(.mobileGeo)[data-mission="0"]:is([data-page=teroka-3d],[data-page=jelajah-ar]) .card a.action{font-size:clamp(18px,1.45vw,28px);padding:9px 4px}
+html:not(.padGeo):not(.mobileGeo)[data-mission="0"]:is([data-page=teroka-3d],[data-page=jelajah-ar]) .card .note{font-size:18px;line-height:1.06}
+html:not(.padGeo):not(.mobileGeo)[data-mission="0"]:is([data-page=teroka-3d],[data-page=jelajah-ar]) header h1{font-size:clamp(26px,3vw,54px)}
+html:not(.padGeo):not(.mobileGeo)[data-mission="0"]:is([data-page=teroka-poligon-ar],[data-page=jejak-simetri-ar]) main{grid-template-columns:38fr 62fr}
+html:not(.padGeo):not(.mobileGeo)[data-mission="0"]:is([data-page=teroka-poligon-ar],[data-page=jejak-simetri-ar]) main>*{min-width:0;grid-column:1;margin:0;text-align:center}
+html:not(.padGeo):not(.mobileGeo)[data-mission="0"]:is([data-page=teroka-poligon-ar],[data-page=jejak-simetri-ar]) main>.panel:first-of-type{grid-column:2;grid-row:1/6;align-self:stretch;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:6px}
+html:not(.padGeo):not(.mobileGeo)[data-mission="0"]:is([data-page=teroka-poligon-ar],[data-page=jejak-simetri-ar]) .panel:first-of-type>*{margin:0;width:100%}
+html:not(.padGeo):not(.mobileGeo)[data-mission="0"]:is([data-page=teroka-poligon-ar],[data-page=jejak-simetri-ar]) .panel:first-of-type .canvas-wrap{padding:2px}
+html:not(.padGeo):not(.mobileGeo)[data-mission="0"]:is([data-page=teroka-poligon-ar],[data-page=jejak-simetri-ar]) main canvas#preview{width:min(100%,48vh);height:auto;margin:auto}
+html:not(.padGeo):not(.mobileGeo)[data-mission="0"]:is([data-page=teroka-poligon-ar],[data-page=jejak-simetri-ar]) .explorer-banner{width:100%;height:auto;object-fit:contain}
+html:not(.padGeo):not(.mobileGeo)[data-mission="0"]:is([data-page=teroka-poligon-ar],[data-page=jejak-simetri-ar]) .panel{padding:12px}
+html:not(.padGeo):not(.mobileGeo)[data-mission="0"]:is([data-page=teroka-poligon-ar],[data-page=jejak-simetri-ar]) .panel :is(p,div){line-height:1.16}
+html:not(.padGeo):not(.mobileGeo)[data-mission="0"]:is([data-page=teroka-poligon-ar],[data-page=jejak-simetri-ar]) #status{margin:8px auto 0}
+}
+@media screen and (orientation:landscape) and (min-width:980px){
+html:not(.padGeo):not(.mobileGeo)[data-mission="0"]:is([data-page=teroka-poligon-ar],[data-page=jejak-simetri-ar]) main{gap:1vh 2vw}
+html:not(.padGeo):not(.mobileGeo)[data-mission="0"]:is([data-page=teroka-poligon-ar],[data-page=jejak-simetri-ar]) main>p{line-height:1.1}
+html:not(.padGeo):not(.mobileGeo)[data-mission="0"]:is([data-page=teroka-poligon-ar],[data-page=jejak-simetri-ar]) main>.bottom-nav{justify-content:center}
+html:not(.padGeo):not(.mobileGeo)[data-mission="0"]:is([data-page=teroka-poligon-ar],[data-page=jejak-simetri-ar]) main .wooden-back{padding:8px 14px;min-height:44px}
+html:not(.padGeo):not(.mobileGeo)[data-mission="0"]:is([data-page=teroka-poligon-ar],[data-page=jejak-simetri-ar]) main .explorer-banner{max-height:31vh}
+html:not(.padGeo):not(.mobileGeo)[data-mission="0"]:is([data-page=teroka-poligon-ar],[data-page=jejak-simetri-ar]) main .panel button,html:not(.padGeo):not(.mobileGeo)[data-mission="0"]:is([data-page=teroka-poligon-ar],[data-page=jejak-simetri-ar]) main .panel select{padding:6px 10px;min-height:44px}
+html:not(.padGeo):not(.mobileGeo)[data-mission="0"]:is([data-page=teroka-poligon-ar],[data-page=jejak-simetri-ar]) main .panel :is(#status,#instruction,#fact,.info-card){font-size:clamp(19px,1.5vw,24px);padding:6px}
+html:not(.padGeo):not(.mobileGeo)[data-mission="0"]:is([data-page=teroka-poligon-ar],[data-page=jejak-simetri-ar]) main .panel #status{padding:0}
+html:not(.padGeo):not(.mobileGeo)[data-mission="0"]:is([data-page=teroka-poligon-ar],[data-page=jejak-simetri-ar])[data-page=teroka-poligon-ar] main canvas#preview{width:min(100%,max(220px,calc(93vh - 322px)),55vh)}
+html:not(.padGeo):not(.mobileGeo)[data-mission="0"]:is([data-page=teroka-poligon-ar],[data-page=jejak-simetri-ar]) .controls,html:not(.padGeo):not(.mobileGeo)[data-mission="0"]:is([data-page=teroka-poligon-ar],[data-page=jejak-simetri-ar]) .mode-buttons{justify-content:center}
+}
+@media screen and (min-width:980px) and (orientation:landscape) and (max-height:650px){
+html:not(.padGeo):not(.mobileGeo)[data-mission="0"]:is([data-page=teroka-poligon-ar],[data-page=jejak-simetri-ar]) main{padding-block:1vh;row-gap:4px}
+html:not(.padGeo):not(.mobileGeo)[data-mission="0"]:is([data-page=teroka-poligon-ar],[data-page=jejak-simetri-ar]) main .explorer-banner{max-height:26vh}
+html:not(.padGeo):not(.mobileGeo)[data-mission="0"]:is([data-page=teroka-poligon-ar],[data-page=jejak-simetri-ar]) main>.panel:first-of-type{gap:4px}
+html:not(.padGeo):not(.mobileGeo)[data-mission="0"]:is([data-page=teroka-poligon-ar],[data-page=jejak-simetri-ar]) main .panel{padding:7px}
+html:not(.padGeo):not(.mobileGeo)[data-mission="0"]:is([data-page=teroka-poligon-ar],[data-page=jejak-simetri-ar]) main h1{font-size:32px}
+html:not(.padGeo):not(.mobileGeo)[data-mission="0"]:is([data-page=teroka-poligon-ar],[data-page=jejak-simetri-ar]) main .panel :is(#status,#fact,#instruction,.info-card){font-size:18px;padding:4px}
+}

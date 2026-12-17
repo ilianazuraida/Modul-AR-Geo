@@ -1,0 +1,71 @@
+@media screen {
+html.geoDevice,html.geoDevice body{margin:0!important;padding:0!important;overflow:hidden!important;height:100%!important;min-height:0!important}
+html.geoDevice body main,html.geoDevice body::before{display:none!important}
+#geoScreen{position:fixed;inset:0;width:100%;height:100vh;height:100dvh;overflow:hidden;box-sizing:border-box;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px);background:#fdf1d6}
+#geoScene,#geoScene i,#geoScene a{position:absolute;display:block;background-repeat:no-repeat;background-size:100% 100%}
+#geoScene i{background-image:inherit;pointer-events:none}
+#geoScene a{border-radius:16px;touch-action:manipulation;-webkit-tap-highlight-color:#ffffff38}
+#geoScene a:focus-visible{outline:4px solid #15563d;outline-offset:-4px}
+#geoScene a:active{box-shadow:inset 0 0 0 4px #fffc}
+html.geoDevice body .padMenu{position:fixed!important;right:calc(6px + env(safe-area-inset-right,0px))!important;top:calc(6px + env(safe-area-inset-top,0px))!important;font-size:0!important;padding:0!important;width:44px;height:44px;min-width:44px;z-index:30}
+html.geoDevice body .padMenu:after{content:'⛶';font:24px sans-serif}
+#geoScreen.stack{overflow-y:auto;overscroll-behavior:contain}
+#geoScreen.stack #geoScene{position:relative;display:flex;flex-direction:column;justify-content:space-evenly;align-items:center;gap:6px;min-height:100%;padding-bottom:6px}
+#geoScreen.stack #geoScene>*{position:relative;flex:none;display:block;background-image:var(--pic);background-repeat:no-repeat;background-size:var(--size) auto;background-position:var(--pos);width:var(--width);aspect-ratio:var(--ratio);border-radius:var(--radius,12% / 35%);min-height:44px}
+#geoScreen.lab{--pic:url(makmal-ar-v39.png);background:linear-gradient(#abe3ff,#b7e9ff 9%,#d2ef72 20%,#fbffc6 60%,#cbf567);--width:min(96%,56vh);--size:221%;--ratio:3.4}
+#geoScreen.lab .illustration{--width:100%;--ratio:4.23;--size:100%;--pos:top center;--radius:0;mask-image:linear-gradient(black 94%,transparent);-webkit-mask-image:linear-gradient(black 94%,transparent)}
+#geoScreen.lab a:nth-of-type(1){--pos:8.2% 55.2%}
+#geoScreen.lab a:nth-of-type(2){--pos:90.7% 55.2%;--size:216%}
+#geoScreen.lab a:nth-of-type(3){--pos:8.2% 86%}
+#geoScreen.lab a:nth-of-type(4){--pos:90.7% 86%;--size:216%}
+#geoScreen.lab a:last-child{--width:min(65%,38vh);--ratio:5.25;--size:385%;--pos:1.15% 100%;--radius:50px}
+#geoScreen.hall{--pic:url(galeri-v40-art.webp);background:radial-gradient(ellipse,#fff9e2,#ffe6bd);--radius:14% / 21%}
+#geoScreen.hall .illustration{--width:min(96%,58vh);--ratio:4.7;--size:211%;--pos:49% 9%;--radius:60px}
+#geoScreen.hall a:first-of-type{--width:min(94%,53vh);--size:215%;--ratio:1.67;--pos:15.8% 52.1%}
+#geoScreen.hall a:nth-of-type(2){--width:min(86%,46vh);--size:272%;--ratio:1.52;--pos:87% 54%}
+#geoScreen.hall a:last-child{--width:min(65%,39vh);--size:370%;--ratio:4.25;--pos:50% 89.1%;--radius:50px}
+}
+#geoScreen.stack #geoScene a:not(:last-child){--width:var(--card);box-shadow:0 4px 8px #76551a23}
+#geoScreen.stack.hall #geoScene a:nth-of-type(2){--width:calc(.91 * var(--card))}
+#geoScreen.stack.lab #geoScene .illustration{margin-top:0;margin-bottom:auto;--width:100%;flex-grow:0}
+#geoScreen.stack.lab:not(.row) #geoScene a{margin-bottom:auto}
+#geoScreen.stack.lab #geoScene a:last-child{--ratio:5.48;--size:398%;--pos:1.25% 99.25%}
+#geoScreen.stack.row #geoScene{display:grid;grid-template-columns:1fr 1fr;justify-items:center;align-content:space-evenly;gap:3px;padding:0 2px}
+#geoScreen.row #geoScene .illustration,#geoScreen.row #geoScene a:last-child{grid-column:span 2}
+#geoScreen.row.lab #geoScene .illustration{--width:var(--banner);mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent),linear-gradient(black 94%,transparent);mask-composite:intersect;-webkit-mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent),linear-gradient(black 94%,transparent);-webkit-mask-composite:source-in}
+#geoScreen.row.lab #geoScene a:last-child{--width:244px}
+#geoScreen.row.hall #geoScene .illustration{--width:var(--banner)}
+#geoScreen.row.hall #geoScene a:last-child{--width:max(190px,34vh)}
+#geoScreen.row.lab{background:linear-gradient(#afe1fb,#d2ef72 29%,#fcffcd 65%,#cbf567)}
+/* Carry the watercolor scenery into the corners, clear of the controls. */
+#geoScreen.stack.hall::before,#geoScreen.stack.hall::after,#geoScreen.stack.lab::after{
+ content:"";position:absolute;left:0;right:0;height:min(18vh,13vw);pointer-events:none;
+ background-image:var(--pic),var(--pic);background-size:100% auto;background-repeat:no-repeat;
+ -webkit-mask-image:radial-gradient(ellipse 23% 99% at 0 var(--edge),black 43%,transparent),radial-gradient(ellipse 23% 99% at 100% var(--edge),black 43%,transparent);
+ mask-image:radial-gradient(ellipse 23% 99% at 0 var(--edge),black 43%,transparent),radial-gradient(ellipse 23% 99% at 100% var(--edge),black 43%,transparent)
+}
+#geoScreen.stack.hall::before{top:0;--edge:0%;background-position:top left,top right}
+#geoScreen.stack.hall::after{bottom:0;--edge:100%;background-position:bottom left,bottom right}
+#geoScreen.stack.lab::after{bottom:0;--edge:100%;background-size:max(190%, 165vh) auto;background-position:bottom right,bottom right;mask-image:radial-gradient(ellipse 22% 99% at 100% 100%,black 22%,transparent);-webkit-mask-image:radial-gradient(ellipse 22% 99% at 100% 100%,black 22%,transparent)}
+#geoScreen.stack #geoScene{z-index:1}
+#geoScreen.scene{overflow:clip}
+#geoScreen.laboratory{overflow:hidden;background:#c6efff}
+#geoScreen.laboratory #geoScene{
+ background-color:#d6f683;
+ background-image:linear-gradient(#b9e4ff, #e0f7fd calc(var(--horizon) * .51),#c7ed76 calc(var(--horizon) - 8px),#e3fa9c 70%,#bfea53);
+}
+#geoScreen.laboratory .geoBanner{position:absolute;background-size:100% auto;background-repeat:no-repeat;--top:0px;--edge:0%;-webkit-mask-image:linear-gradient(transparent,black var(--top),black 95%,transparent),linear-gradient(90deg,transparent,black var(--edge),black calc(100% - var(--edge)),transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(transparent,black var(--top),black 95%,transparent),linear-gradient(90deg,transparent,black var(--edge),black calc(100% - var(--edge)),transparent);mask-composite:intersect}
+#geoScreen.laboratory .geoBanner.inset{--edge:8%}
+#geoScreen.laboratory .geoBanner.lower{--top:5px}
+#geoScreen.laboratory a span{position:absolute;pointer-events:none;border-radius:10% / 34%;background-repeat:no-repeat;box-shadow:0 2px 4px #556e382b}
+#geoScreen.laboratory a:last-child span{border-radius:50px}
+#geoScreen.laboratory a:active{filter:brightness(.94)}
+#geoScreen.laboratory .meadow:before,#geoScreen.laboratory .meadow:after{
+ content:"";position:absolute;bottom:0;width:24%;height:10%;pointer-events:none;
+ background:url('Makmal-Melintang.jpg') left bottom/auto 890% no-repeat;
+ -webkit-mask-image:radial-gradient(ellipse 100% 100% at 0 100%,black 40%,transparent);
+ mask-image:radial-gradient(ellipse 100% 100% at 0 100%,black 40%,transparent)
+}
+#geoScreen.laboratory .meadow:before{left:0}
+#geoScreen.laboratory .meadow:after{right:0;transform:scaleX(-1)}
+#geoScreen.laboratory #geoScene{overflow:hidden;overflow:clip}

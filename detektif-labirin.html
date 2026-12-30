@@ -27,7 +27,7 @@ main{position:relative;width:min(100vw,177.7778vh);width:min(100vw,177.7778dvh);
 @media(max-width:720px){body{background:#f6efda}.head img{display:none}.heading{background:#ffe9bd;border:3px double #b38959}.board{border:7px double #a7794d}.side{background:#fff4de}.head{background:#e8eed4;padding:7px;border-radius:12px}}
 </style><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="manifest" href="./app.webmanifest"><link rel="apple-touch-icon" href="./geo192.png"><meta name="apple-mobile-web-app-capable" content="yes">
-<link rel="stylesheet" href="./phone.css"><script src="./phone.js" data-page="detektif-labirin" data-mission="0"></script><script>if(/iPhone/i.test(navigator.userAgent)) document.documentElement.classList.add('geoIP')</script><style>html.geoIP body{background:#fff4dd url(garden-clean.jpg) center/cover;display:block;margin:0}
+<link rel="stylesheet" href="./phone.css"><script src="./phone.js" data-page="detektif-labirin" data-mission="0"></script><script>if((navigator.maxTouchPoints>0||matchMedia('(pointer:coarse)').matches||/Android|iPad|iPhone|HarmonyOS|HUAWEI/i.test(navigator.userAgent))) document.documentElement.classList.add('geoIP')</script><style>html.geoIP body{background:#fff4dd url(garden-clean.jpg) center/cover;display:block;margin:0}
 html.geoIP body main{box-sizing:border-box;width:100%;height:100vh;height:100dvh;aspect-ratio:auto;display:grid;grid-template-columns:minmax(118px,1fr) min(56vw,165dvh) minmax(134px,1fr);grid-template-rows:auto 1fr auto;gap:4px;padding:4px max(5px,env(safe-area-inset-right)) max(5px,env(safe-area-inset-bottom)) max(5px,env(safe-area-inset-left));background:#fff2d94d;overflow:auto;align-items:center}
 html.geoIP main :is(.layout,.head,.side){display:contents}
 html.geoIP main :is(.heading,.board,.head>a.button,#sound,.roomnav,.controls,#roomtitle,#modeLabel){position:static;width:auto;height:auto;margin:0;inset:auto;transform:none}
@@ -97,6 +97,16 @@ html.geoIP main .heading h1{font-size:15px}
 html.geoIP main .heading{padding:2px}
 html.geoIP main #roomtitle{font-size:13px}
 html.geoIP main nav.roomnav button{font-size:13px}
+}
+</style><style>
+html.geoIP body main .wingR .controls{width:min(100%,218px)!important;max-width:218px;justify-self:center;gap:4px}
+html.geoIP body main .wingR .controls button{width:100%!important;min-width:0;justify-self:stretch}
+@media(min-width:600px) and (min-height:600px){
+html.geoIP body main .wingR .controls button{height:62px!important;font-size:32px}
+html.geoIP body main .wingR .info :is(.stat,strong,.note),html.geoIP body main .wingR .tools button,html.geoIP body main .wingL nav.roomnav button{font-size:18px;line-height:1.1}
+}
+@media(orientation:landscape) and (min-width:970px) and (min-height:600px){
+html.geoIP body main{grid-template-columns:1fr min(64vw,150dvh) 1fr}
 }
 </style></head><body><main><div class="head"><a class="button" href="dunia-permainan.html">← Menu Permainan</a><img src="maze-boy.webp" alt="Peneroka Cilik"><div class="heading"><h1>Detektif Kod Poligon</h1><span id="roomtitle">Perpustakaan Poligon</span><div id="modeLabel"></div></div><img src="maze-girl.webp" alt="Peneroka Cilik perempuan"><button id="sound" aria-pressed="true">♪ Bunyi</button></div><nav class="roomnav" id="nav" aria-label="Pilih bilik"></nav><div class="layout"><div class="board"><canvas id="maze" width="1200" height="720" aria-label="Labirin interaktif; gunakan anak panah untuk menggerakkan Comel"></canvas></div><aside class="side"><div class="stat">Nyawa <strong class="hearts" id="lives">♥♥♥</strong></div><div class="stat">Kunci <span class="keys"><span class="key red" id="k0">M</span><span class="key blue" id="k1">B</span><span class="key gold" id="k2">E</span></span></div><div class="stat">Markah <strong id="score">0</strong></div><div class="stat">Masa <strong id="time">00:00</strong></div><div class="stat">Perisai <strong id="shield">—</strong></div><div class="note" id="status" aria-live="polite">Cari tiga peti misteri.</div><button id="hint">Petunjuk Peneroka</button><button id="pause">Jeda</button><div class="controls"><button class="up" data-dir="0,-1" aria-label="Atas">↑</button><button class="left" data-dir="-1,0" aria-label="Kiri">←</button><button class="down" data-dir="0,1" aria-label="Bawah">↓</button><button class="right" data-dir="1,0" aria-label="Kanan">→</button></div></aside></div></main>
 <div class="overlay" id="modal"><section class="dialog" role="dialog" aria-modal="true"><h2 id="mtitle">Mulakan Siasatan</h2><p id="mtext">Bantu Comel mencari tiga peti, mengumpulkan kunci dan membuka pintu keluar.</p><div class="visual" id="visual"></div><div class="answers" id="answers"></div><p class="feedback" id="feedback" aria-live="polite"></p><div class="actionrow" id="actions"></div></section></div>

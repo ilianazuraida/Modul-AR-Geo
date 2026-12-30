@@ -5,7 +5,8 @@
  root.dataset.mission=mission
  const tall=matchMedia('(orientation:portrait) and (min-width:600px)')
  const android=/Android|HarmonyOS|HUAWEI|MatePad/i.test(navigator.userAgent)&&Math.min(screen.width,screen.height)>=600
- const ipad=android||/iPad/.test(navigator.userAgent)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1
+ const ipad=(navigator.maxTouchPoints>0&&Math.min(screen.width,screen.height)>=600)||android||/iPad/.test(navigator.userAgent)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1
+ if(page==='larian-rimba'&&(navigator.maxTouchPoints>0||matchMedia('(pointer:coarse)').matches||/Android|iPad|iPhone|HarmonyOS|HUAWEI/i.test(navigator.userAgent)))root.classList.add('geoIP')
  const menu=page==='cover'||page==='galeri-interaktif'||page==='makmal-ar'&&mission==='0'
  const set=()=>{
   const portrait=ipad&&tall.matches
@@ -19,7 +20,7 @@
  addEventListener('DOMContentLoaded',()=>{
  const find=s=>document.querySelector(s)
  const active=()=>root.classList.contains('mobileGeo')
- if(ipad&&page==='misi-ar-geo'){
+ if(page==='misi-ar-geo'){
   const grid=document.createElement('div')
   grid.className='missionChoices'
   find('main.frame').after(grid)

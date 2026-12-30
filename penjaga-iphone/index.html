@@ -1,0 +1,1455 @@
+<!doctype html>
+<html lang="ms">
+ <head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no">
+  <title>AR-Geo: Penjaga Kerajaan Geometri</title>
+  
+  
+  <style>
+:root{--ink:#24474d;--mint:#cfe9dc;--sky:#d5e8f3;--lav:#e2d9f1;--rose:#f7d6d9;--green:#5db58a;--green-d:#3f8f68;--purple:#8f77c9;--purple-d:#6d56a8;--red:#e0584f;--sun:#f3c65f;--paper:#f4f8f2}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:#cfe6dc;color:var(--ink);font-family:'Gaegu','Jua',cursive;font-weight:700;touch-action:none;user-select:none;-webkit-user-select:none}
+h1,h2,h3,.jua,button,.chip,label{font-family:'Jua','Gaegu',sans-serif;font-weight:400}
+button{cursor:pointer;border:0;color:#fff;font-size:20px;padding:12px 22px;border-radius:18px;background:var(--green);box-shadow:0 5px 0 var(--green-d);min-height:52px;line-height:1.1}
+button:active{transform:translateY(3px);box-shadow:0 2px 0 var(--green-d)}
+button.alt{background:var(--purple);box-shadow:0 5px 0 var(--purple-d)}
+button.alt:active{box-shadow:0 2px 0 var(--purple-d)}
+button.soft{background:#fff;color:var(--ink);box-shadow:0 5px 0 #b9cfc6}
+button.red{background:var(--red);box-shadow:0 5px 0 #b13e37}
+button:disabled{opacity:.45;cursor:not-allowed}
+.screen{position:fixed;inset:0;display:none;overflow:auto}
+.screen.on{display:block}
+.bgwash{background:radial-gradient(ellipse at 12% 18%,#f7d6d9aa 0,transparent 42%),radial-gradient(ellipse at 88% 12%,#d5e8f3cc 0,transparent 45%),radial-gradient(ellipse at 70% 92%,#e2d9f1cc 0,transparent 50%),radial-gradient(ellipse at 10% 90%,#bfe3c2cc 0,transparent 45%),#dcefe4}
+.wrap{max-width:1100px;margin:0 auto;padding:18px 18px 40px}
+.title{font-family:'Jua';font-size:clamp(34px,6vw,64px);line-height:1;margin:6px 0 2px;color:#2f5f66}
+.title small{display:block;font-size:.42em;color:var(--purple-d);margin-top:6px}
+.card{background:#ffffffcc;border:3px solid #fff;border-radius:24px;padding:16px;box-shadow:0 6px 0 #b9cfc666,0 14px 30px #2f5f6618}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(3,1fr)}
+@media(max-width:700px){.g2,.g3{grid-template-columns:1fr}}
+.opt{cursor:pointer;text-align:center;border:4px solid transparent;position:relative}
+.opt.sel{border-color:var(--green);background:#f0fbf4}
+.opt h3{margin:6px 0 2px;font-size:22px}.opt p{margin:0;font-size:18px;line-height:1.2}
+.opt canvas{max-width:100%}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.chip{display:inline-block;background:#fff;border-radius:999px;padding:4px 12px;font-size:16px;color:var(--ink)}
+input.name{font-family:'Jua';font-size:22px;padding:10px 14px;border-radius:14px;border:3px solid #fff;background:#ffffffee;color:var(--ink);width:100%;max-width:340px}
+h2{font-size:30px;margin:8px 0}
+/* game */
+#game{overflow:hidden;background:#bfe3c2}
+#cv{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.hud{position:absolute;pointer-events:none;z-index:5}
+.hud>*{pointer-events:auto}
+#topbar{left:0;right:0;top:0;display:flex;gap:8px;align-items:center;padding:8px 10px;background:linear-gradient(#ffffffd9,#ffffffa0);border-bottom:3px solid #fff;flex-wrap:nowrap;overflow:hidden}
+#topbar .gname{font-family:'Jua';font-size:20px;color:#2f5f66;white-space:nowrap}
+.pill{display:flex;align-items:center;gap:6px;background:#fff;border-radius:14px;padding:4px 10px;font-family:'Jua';font-size:18px;white-space:nowrap;box-shadow:0 2px 0 #b9cfc6}
+.pill svg{width:22px;height:22px}
+#ebar{width:90px;height:14px;background:#e3ece8;border-radius:8px;overflow:hidden}
+#ebar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#7ccbe8,#8f77c9);transition:width .3s}
+.sq{min-width:48px;min-height:48px;padding:6px 10px;font-size:18px;border-radius:14px}
+#minimap{right:8px;top:64px;border:3px solid #fff;border-radius:14px;background:#ffffffaa;width:132px;height:80px;box-shadow:0 3px 0 #b9cfc6}
+#teamhud{left:50%;transform:translateX(-50%);top:62px;display:none;gap:8px}
+#teamhud .t{font-family:'Jua';padding:5px 14px;border-radius:14px;background:#fff;font-size:20px;border:3px solid transparent}
+#teamhud .t.on{border-color:var(--ink)}
+#joy{left:18px;bottom:18px;width:140px;height:140px;border-radius:50%;background:#ffffff88;border:4px solid #ffffffcc;touch-action:none}
+#joy i{position:absolute;left:50%;top:50%;width:62px;height:62px;margin:-31px;border-radius:50%;background:#fff;box-shadow:0 4px 0 #b9cfc6,0 0 0 4px #8f77c955}
+#acts{right:14px;bottom:14px;display:grid;grid-template-columns:repeat(3,auto);gap:10px;justify-items:end;align-items:end}
+.act{width:76px;height:76px;border-radius:50%;padding:4px;font-size:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;line-height:1}
+.act svg{width:28px;height:28px}
+.act.big{width:96px;height:96px;font-size:16px;grid-column:3}
+.act.ready{animation:pulse 1.2s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 5px 0 var(--purple-d),0 0 0 8px #f3c65f99}}
+#comel{left:12px;top:64px;max-width:min(360px,52vw);display:none;gap:8px;align-items:center;background:#fff;border-radius:18px;padding:8px 12px;border:3px solid #cfe9dc;font-size:20px;line-height:1.15;z-index:6}
+#comel canvas{width:44px;height:44px;flex:none}
+#rotate{display:none;left:50%;bottom:6px;transform:translateX(-50%);background:#fff;padding:4px 12px;border-radius:12px;font-size:16px;z-index:4}
+@media(orientation:portrait){#rotate{display:block}}
+@media(max-width:760px),(max-height:520px){
+ #topbar .gname{display:none}.pill{font-size:16px;padding:3px 8px}#ebar{width:40px}#hLvl{display:none}#hProfile{max-width:72px;overflow:hidden;text-overflow:ellipsis}#topbar{gap:5px;padding:6px}.sq{min-width:44px;padding:6px 8px;font-size:15px}#hHearts svg{width:18px;height:18px}
+ #joy{width:112px;height:112px;left:10px;bottom:30px}#joy i{width:50px;height:50px;margin:-25px}
+ .act{width:62px;height:62px;font-size:12px}.act.big{width:80px;height:80px;font-size:14px}.act svg{width:22px;height:22px}
+ #acts{gap:6px;right:8px;bottom:28px}#minimap{width:100px;height:60px;top:58px}
+}
+/* modals */
+.modal{position:fixed;inset:0;background:#2f5f6666;display:none;align-items:center;justify-content:center;z-index:50;padding:12px;overflow:auto;touch-action:pan-y}
+.modal.on{display:flex}
+.mcard{background:var(--paper);border:4px solid #fff;border-radius:28px;padding:18px;max-width:760px;width:100%;box-shadow:0 8px 0 #b9cfc6,0 20px 50px #0003;max-height:100%;overflow:auto}
+.mcard.big{max-width:1100px}
+.qhead{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.qbody{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.qbody canvas{background:#fff;border-radius:18px;border:3px solid #e6eee9;max-width:100%;flex:none}
+.qtext{font-size:26px;line-height:1.2;flex:1;min-width:220px}
+.big .qtext{font-size:40px}.big .qopt{font-size:32px}
+.qopts{display:grid;gap:10px;margin-top:14px}
+.qopt{background:#fff;color:var(--ink);box-shadow:0 5px 0 #b9cfc6;font-family:'Gaegu';font-weight:700;font-size:26px;text-align:left;min-height:62px;border:3px solid #e6eee9}
+.qopt.ok{background:#bdebd0;border-color:var(--green);box-shadow:0 5px 0 var(--green-d)}
+.qopt.no{background:#f6d4d0;border-color:var(--red);box-shadow:0 5px 0 #c98780;opacity:.8}
+.qfb{display:none;gap:10px;align-items:center;margin-top:12px;font-size:23px;line-height:1.2;background:#fff;border-radius:18px;padding:10px 14px;border:3px solid #e6eee9}
+.qfb canvas{width:52px;height:52px;flex:none}
+.qfb.on{display:flex}
+.qbtns{display:flex;gap:10px;justify-content:flex-end;margin-top:12px;flex-wrap:wrap}
+.stars{display:flex;gap:6px;justify-content:center}
+.stars svg{width:56px;height:56px}
+.stat{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:2px dashed #cfe0d8;font-size:22px}
+.stat b{font-family:'Jua';font-weight:400}
+.badge{display:inline-flex;gap:8px;align-items:center;background:#fff;border-radius:16px;padding:8px 14px;margin:4px;border:3px solid #e6eee9;font-size:20px}
+.badge.off{opacity:.4;filter:grayscale(1)}
+.guide p,.guide li{font-size:22px;line-height:1.25}
+.guide h3{margin:16px 0 4px;font-size:26px}
+code{background:#fff;padding:2px 6px;border-radius:6px;font-family:monospace;font-size:.8em}
+/* AR */
+#ar{background:linear-gradient(#cfe9dc,#e2d9f1);overflow:hidden;z-index:40}
+#arhost{position:absolute;inset:0}
+#arhost a-scene,#arhost canvas.three{position:absolute;inset:0;width:100%;height:100%}
+#arhost video{object-fit:cover}
+#arui{position:absolute;inset:0;pointer-events:none;z-index:3}
+#arui>*{pointer-events:auto}
+#artop{position:absolute;left:0;right:0;top:0;display:flex;gap:8px;padding:8px 10px;align-items:center;background:#ffffffcc;flex-wrap:wrap}
+#artop .grow{flex:1;font-family:'Jua';font-size:20px}
+#artools{position:absolute;left:8px;top:70px;display:flex;flex-direction:column;gap:8px}
+#artools button{min-height:46px;padding:8px 12px;font-size:16px;text-align:left}
+#arpanel{position:absolute;right:8px;bottom:8px;width:min(460px,56vw);background:var(--paper);border:4px solid #fff;border-radius:22px;padding:12px;max-height:62vh;overflow:auto}
+#arpanel .qtext{font-size:22px}#arpanel .qopt{font-size:22px;min-height:52px}
+#arcount{position:absolute;left:8px;bottom:8px;background:#fff;border-radius:16px;padding:8px 14px;font-family:'Jua';font-size:20px;max-width:46vw}
+#arintro{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:12px;z-index:4;background:#2f5f6655;overflow:auto;pointer-events:auto}
+@media(max-width:760px){#arpanel{width:calc(100% - 16px);max-height:48vh}#artools{top:64px;flex-direction:row;flex-wrap:wrap;right:8px}#artools button{font-size:14px;padding:6px 8px;min-height:42px}#arcount{bottom:auto;top:auto;display:none}}
+.mono{font-family:'Jua'}
+.hide{display:none!important}
+
+:root{--parch:#fbf1d6;--parch2:#f3e2b5;--wood:#c68a4e;--wood-d:#8f5a2b}
+html,body{background:#cfe9d2}
+#lobby,#learn,#practice,#achv,#guide,#victory{background:url(img/bg.jpg) center/cover fixed,#dcefe4}
+.card{background:var(--parch);border:4px solid #e3c98a;box-shadow:0 6px 0 #c9a966,0 14px 28px #5b3d1a22}
+.mcard{background:var(--parch);border:5px solid #e3c98a;box-shadow:0 8px 0 #c9a966,0 20px 50px #0004}
+.plank{display:inline-block;background:linear-gradient(#d9a468,#c68a4e);border:5px solid #8f5a2b;border-radius:22px;padding:10px 34px 14px;box-shadow:0 7px 0 #6f4420,0 14px 24px #0003;text-align:center;position:relative}
+.plank .t1{font-family:'Jua';font-size:clamp(34px,6vw,60px);line-height:1;color:#fff5d8;text-shadow:0 3px 0 #6f4420,0 0 2px #6f4420}
+.plank .t2{font-family:'Jua';font-size:clamp(18px,2.8vw,30px);color:#fff;margin-top:4px;text-shadow:0 2px 0 #6f4420}
+.hero{display:flex;align-items:flex-end;gap:6px;justify-content:center;min-height:260px}
+.hero img{height:min(300px,38vw);filter:drop-shadow(0 8px 6px #0002)}
+.hero img.s{height:min(200px,26vw)}
+.pk{text-align:center;margin-top:6px}
+.menu button{width:100%;min-height:62px;font-size:24px;text-align:left;padding-left:22px}
+#btnStart{background:#4fbf5f;box-shadow:0 6px 0 #2f8f3f;font-size:30px;text-align:center}
+.menu .b1{background:#4a8fd8;box-shadow:0 5px 0 #2f66a5}.menu .b2{background:#e46aa0;box-shadow:0 5px 0 #b44478}.menu .b3{background:#e9a63a;box-shadow:0 5px 0 #b97a1c}.menu .b4{background:#8f77c9;box-shadow:0 5px 0 #6d56a8}
+.opt.sel{border-color:#4fbf5f;background:#fffbe9}
+.opt img{height:150px;object-fit:contain}
+.qopt{background:#fffdf4;border-color:#e3c98a;box-shadow:0 5px 0 #c9a966}
+.qbody canvas{background:#fffdf4;border-color:#e3c98a}
+#topbar{background:linear-gradient(#f3e2b5f2,#f3e2b5c8);border-bottom:4px solid #c9a966}
+.pill{background:#fffbe9}
+#comel{background:var(--parch);border-color:#e3c98a}
+#comel img{width:54px;height:54px;object-fit:contain;flex:none}
+.qfb{background:#fffbe9;border-color:#e3c98a}
+.qfb img{width:60px;height:60px;object-fit:contain;flex:none}
+@media(max-width:700px){.hero{min-height:180px}}
+
+#game{--s:clamp(44px,13vh,74px)}
+#acts{right:calc(10px + env(safe-area-inset-right));bottom:calc(10px + env(safe-area-inset-bottom));display:grid;grid-template-columns:var(--s) var(--s) calc(var(--s)*1.5);grid-template-rows:var(--s) var(--s);gap:6px;grid-template-areas:"hint act power" "combo ult power";justify-items:stretch;align-items:stretch}
+#acts .act{width:100%;height:100%;border-radius:50%;font-size:clamp(9px,2.1vh,14px);padding:2px;gap:1px}
+#acts .act svg{width:clamp(16px,4.2vh,28px);height:clamp(16px,4.2vh,28px)}
+#bHint{grid-area:hint}#bAct{grid-area:act}#bPower{grid-area:power;width:100%;height:auto;aspect-ratio:auto;align-self:center;justify-self:center;width:calc(var(--s)*1.5);height:calc(var(--s)*1.5);font-size:clamp(10px,2.4vh,16px)}#bCombo{grid-area:combo}#bUlt{grid-area:ult}
+#joy{left:calc(10px + env(safe-area-inset-left));bottom:calc(10px + env(safe-area-inset-bottom));width:clamp(84px,27vh,150px);height:clamp(84px,27vh,150px)}
+#joy i{width:42%;height:42%;margin:0;left:29%;top:29%}
+#rotate{display:none!important}
+#topbar{gap:6px;padding:5px 8px}
+@media(max-height:480px){
+ #topbar .gname,#hLvl{display:none}.pill{font-size:14px;padding:2px 7px}.pill svg{width:16px;height:16px}#ebar{width:46px;height:10px}.sq{min-height:34px;min-width:40px;font-size:13px;padding:3px 8px;border-radius:12px}
+ #minimap{width:96px;height:58px;top:46px;right:6px}#comel{top:46px;left:8px;font-size:14px;max-width:46vw;padding:5px 8px}#comel img{width:34px;height:34px}
+ .act.big{font-size:12px}
+}
+@media(max-width:760px){#acts .act,#acts .act.big{width:100%}#acts .act.big{width:calc(var(--s)*1.5)}}
+
+#game{--s:clamp(40px,11.5vh,70px)}
+#acts{bottom:calc(30px + env(safe-area-inset-bottom))}
+#joy{bottom:calc(30px + env(safe-area-inset-bottom));width:clamp(80px,24vh,140px);height:clamp(80px,24vh,140px)}
+#minimap{top:calc(var(--tb,52px) + 6px)}
+#comel{top:calc(var(--tb,52px) + 6px)}
+@media(max-height:420px){#acts .act{font-size:9px}#bPower{font-size:10px}#acts .act svg{display:none}#minimap{width:84px;height:50px}#comel{max-width:calc(100% - 110px - 60px)}}
+
+#acts .act{min-height:0!important;min-width:0!important}
+#acts{grid-template-columns:var(--s) var(--s) calc(var(--s)*1.45);grid-template-rows:var(--s) var(--s)}
+#bPower{width:calc(var(--s)*1.45)!important;height:calc(var(--s)*1.45)!important}
+#game{--s:clamp(38px,12vh,66px)}
+
+/* ---- mod padat: skrin pendek (pratonton editor, telefon landskap) ---- */
+#game.compact{--s:40px;--bi:44px}
+#game.compact #topbar{padding:3px 6px;gap:5px}
+#game.compact .pill{font-size:13px;padding:2px 6px}#game.compact .pill svg{width:15px;height:15px}
+#game.compact #ebar{width:40px;height:9px}
+#game.compact .sq{min-height:30px;min-width:38px;font-size:12px;padding:2px 8px;border-radius:10px;box-shadow:0 3px 0 #b9cfc6}
+#game.compact #topbar .gname,#game.compact #hLvl{display:none}
+#game.compact #joy{width:84px;height:84px;left:10px;bottom:var(--bi)}
+#game.compact #acts{right:10px;bottom:var(--bi);grid-template-columns:var(--s) var(--s) 62px;grid-template-rows:var(--s) var(--s);gap:5px}
+#game.compact #bPower{width:62px!important;height:62px!important;font-size:9.5px;line-height:1}
+#game.compact #acts .act{font-size:8.5px;box-shadow:0 3px 0 #0002}
+#game.compact #acts .act svg{display:none}
+#game.compact #minimap{width:78px;height:47px;top:calc(var(--tb,40px) + 4px);right:6px}
+#game.compact #comel{top:calc(var(--tb,40px) + 4px);left:6px;font-size:13px;padding:4px 8px;max-width:calc(100% - 100px);gap:6px}
+#game.compact #comel img{width:30px;height:30px}
+
+/* ===== PAPARAN PERMAINAN (padang tetap) ===== */
+#game{--u:clamp(40px,10.5vh,68px);--bi:calc(12px + env(safe-area-inset-bottom));background:#bfe3c2}
+#game.compact{--u:40px;--bi:42px}
+#hudTL{left:8px;top:6px;display:flex;flex-direction:column;gap:4px;width:min(250px,34vw)}
+.portrait{display:flex;gap:6px;align-items:center;background:#fbf1d6f0;border:3px solid #e3c98a;border-radius:20px;padding:3px 8px 3px 4px;box-shadow:0 3px 0 #c9a966}
+.portrait img{width:clamp(30px,8vh,50px);height:clamp(30px,8vh,50px);object-fit:contain;flex:none;border-radius:50%;background:#fff;border:2px solid #e3c98a}
+.portrait.mini img{width:clamp(24px,6vh,36px);height:clamp(24px,6vh,36px)}
+.pinfo{flex:1;min-width:0}
+.pname{font-family:'Jua';font-size:clamp(11px,2.6vh,17px);display:flex;justify-content:space-between;gap:6px;line-height:1.1;white-space:nowrap;overflow:hidden}
+.pname small{font-size:.85em;color:#6d56a8}
+.hearts{display:flex;gap:2px;margin:1px 0}
+.hearts svg{width:clamp(12px,3vh,20px);height:clamp(12px,3vh,20px)}
+.bar{height:clamp(6px,1.6vh,10px);background:#e3ece8;border-radius:8px;overflow:hidden;border:1px solid #fff}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#7ccbe8,#8f77c9);transition:width .3s}
+.bar.hb i{background:#6fcf8a}
+#mission{background:#fbf1d6f0;border:3px solid #e3c98a;border-radius:16px;padding:6px 10px;font-size:clamp(11px,2.4vh,16px);line-height:1.15;box-shadow:0 3px 0 #c9a966}
+#mission b{font-family:'Jua';font-weight:400;display:block;margin-bottom:2px;color:#6f4420}
+.mi{display:flex;gap:6px;align-items:flex-start;margin:2px 0}
+.mi i{flex:none;width:1.1em;height:1.1em;border:2px solid #8f5a2b;border-radius:4px;background:#fff;margin-top:1px;position:relative}
+.mi.ok i{background:#4fbf5f;border-color:#2f8f3f}
+.mi.ok i:after{content:"";position:absolute;left:28%;top:6%;width:30%;height:58%;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.mi.ok span{text-decoration:line-through;opacity:.65}
+#game.compact #mission{display:none}
+#game.compact .portrait.mini{display:none}
+#banner{left:50%;transform:translateX(-50%);top:4px;display:flex;flex-direction:column;align-items:center;gap:3px;max-width:44vw}
+.plank.sm{padding:2px 22px 5px;border-width:3px;border-radius:14px;box-shadow:0 4px 0 #6f4420,0 8px 14px #0003}
+.plank.sm span{font-family:'Jua';font-size:clamp(13px,3.6vh,26px);color:#fff5d8;text-shadow:0 2px 0 #6f4420;white-space:nowrap}
+#scorebar{display:flex;gap:6px;align-items:center;font-family:'Jua';font-size:clamp(11px,2.5vh,17px)}
+.sb{background:#fffbe9;border:3px solid #fff;border-radius:999px;padding:1px 10px;box-shadow:0 2px 0 #b9cfc6;white-space:nowrap}
+.sb.blue{color:#2f66a5}.sb.red{color:#b44478}.sb.time{background:#fbf1d6;color:#6f4420;letter-spacing:.05em}
+.sb b{font-weight:400;font-size:1.15em}
+#banner #teamhud{position:static;transform:none;display:none;gap:6px;justify-content:center}
+#banner #teamhud .t{padding:1px 10px;font-size:clamp(11px,2.5vh,17px)}
+#hudTR{right:8px;top:6px;display:flex;gap:6px}
+.rb{border-radius:50%;width:clamp(36px,8.5vh,52px);height:clamp(36px,8.5vh,52px);min-height:0;padding:0;font-size:clamp(9px,2vh,13px);background:#fbf1d6;color:#6f4420;border:3px solid #e3c98a;box-shadow:0 3px 0 #c9a966}
+#cbubble{left:50%;transform:translateX(-50%);top:calc(clamp(60px,15vh,100px));max-width:min(440px,52vw);display:none;gap:8px;align-items:center;background:#fbf1d6;border:3px solid #e3c98a;border-radius:18px;padding:6px 12px;font-size:clamp(13px,3vh,21px);line-height:1.15;z-index:6;box-shadow:0 4px 0 #c9a966}
+#cbubble img{width:clamp(28px,7vh,46px);height:clamp(28px,7vh,46px);object-fit:contain;flex:none}
+#jstick{left:calc(10px + env(safe-area-inset-left));bottom:var(--bi);width:clamp(84px,26vh,150px);height:clamp(84px,26vh,150px);border-radius:50%;background:#fbf1d6aa;border:4px solid #fffc;touch-action:none}
+#jstick i{position:absolute;width:44%;height:44%;left:28%;top:28%;border-radius:50%;background:radial-gradient(circle at 35% 30%,#d9c8ff,#8f77c9);box-shadow:0 4px 0 #6d56a8,0 0 0 4px #fff8}
+#arow{right:calc(8px + env(safe-area-inset-right));bottom:var(--bi);display:flex;gap:calc(var(--u)*.12);align-items:flex-end}
+.gb{width:var(--u);height:var(--u);min-height:0;padding:2px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-size:clamp(8px,1.9vh,12px);line-height:1;border:3px solid #fff;box-shadow:0 4px 0 #0003}
+.gb svg{width:42%;height:42%}
+.gb span{text-align:center;max-width:94%}
+.gb.c1{background:#4a8fd8}.gb.c2{background:#e46aa0}.gb.c3{background:#e9a63a}.gb.c4{background:#d65b52}
+.gb.big{width:calc(var(--u)*1.45);height:calc(var(--u)*1.45);background:radial-gradient(circle at 35% 25%,#b9a2e6,#7d64bf);font-size:clamp(9px,2.1vh,14px)}
+.gb.ready{animation:pulse 1.2s ease-in-out infinite}
+.gb:disabled{opacity:.78;filter:saturate(.55)}
+@media(max-width:560px){.gb{--u:36px}.gb.big{width:54px;height:54px}}
+#game.compact .gb svg{display:none}
+#game.compact .gb{font-size:8px}
+
+#cbubble{top:auto!important;bottom:calc(var(--bi) + 4px);max-width:min(420px,38vw)}
+#game.compact #cbubble{left:104px;transform:none;max-width:200px;bottom:var(--bi);font-size:11px;padding:4px 8px}
+#game.compact #cbubble img{width:24px;height:24px}
+#game.compact #hudTL{width:150px}
+#game.compact #banner{max-width:40vw}
+
+/* ===== skrin model 3D / AR ===== */
+#ar{background:linear-gradient(#e8f4ffcc,#dff2dfcc),url(img/arena.jpg) center/cover}
+#ar.stage #arhost{right:min(470px,46vw)}
+#ar.stage #arhost:before{content:"";position:absolute;left:50%;bottom:9%;width:min(420px,80%);height:70px;transform:translateX(-50%);background:radial-gradient(ellipse,#2f5f6640,transparent 70%)}
+#artop{background:#fbf1d6f2;border-bottom:4px solid #c9a966;padding:6px 10px}
+#artop .grow{font-family:'Jua';font-size:clamp(15px,3vh,24px);color:#6f4420}
+#arpanel{background:#fbf1d6;border:5px solid #e3c98a;box-shadow:0 6px 0 #c9a966,0 14px 30px #0003;width:min(450px,44vw);right:8px;top:64px;bottom:8px;max-height:none;border-radius:24px;overflow:auto}
+#arpanel .qtext{font-size:clamp(17px,3.2vh,24px)}
+#arpanel .qopt{font-size:clamp(17px,3.2vh,24px);min-height:clamp(46px,8vh,58px)}
+#artools button{background:#fffbe9;color:#6f4420;border:3px solid #e3c98a;box-shadow:0 4px 0 #c9a966;font-size:clamp(13px,2.4vh,17px);min-height:clamp(38px,7vh,48px)}
+#artools button:nth-child(1){background:#4a8fd8;color:#fff;border-color:#fff;box-shadow:0 4px 0 #2f66a5}
+#artools button:nth-child(2){background:#e46aa0;color:#fff;border-color:#fff;box-shadow:0 4px 0 #b44478}
+#artools button:nth-child(3){background:#e9a63a;color:#fff;border-color:#fff;box-shadow:0 4px 0 #b97a1c}
+#artools button:nth-child(4){background:#8f77c9;color:#fff;border-color:#fff;box-shadow:0 4px 0 #6d56a8}
+#artools button:nth-child(5){background:#4fbf5f;color:#fff;border-color:#fff;box-shadow:0 4px 0 #2f8f3f}
+#arcount{background:#fbf1d6;border:3px solid #e3c98a;font-size:clamp(14px,2.6vh,19px);max-width:calc(100% - min(470px,46vw) - 30px);bottom:12px;left:12px;right:auto;margin-left:0}
+#flatwrap{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:70px 10px 70px}
+#flatc{width:min(460px,92%);max-height:70vh;background:#fffdf4;border:5px solid #e3c98a;border-radius:28px;box-shadow:0 8px 0 #c9a966,0 16px 30px #0002}
+@media(max-width:760px),(max-height:520px){#ar.stage #arhost{right:0;bottom:48vh}#arpanel{top:auto;height:46vh;width:calc(100% - 16px)}#arcount{display:none}}
+</style>
+  
+  
+  
+ <style>@font-face{font-family:Jua;src:url(../Jua.woff2)}
+@font-face{font-family:Gaegu;font-weight:700;src:url(../Gaegu.woff2)}
+#hudTL{left:max(6px,env(safe-area-inset-left))}
+#hudTR{right:max(6px,env(safe-area-inset-right))}
+#game.compact .gb{font-size:12px;width:54px;height:54px}
+#game.compact #cbubble{top:auto;font-size:15px;left:calc(env(safe-area-inset-left) + 102px);max-width:calc(100% - 430px - env(safe-area-inset-left) - env(safe-area-inset-right));pointer-events:none}
+#game .rb{width:44px;height:44px;font-size:12px}
+#game .gb,#game.compact .gb{width:clamp(54px,8.7vw,75px);height:50px;border-radius:16px;padding:1px;line-height:1;font-size:12px;white-space:normal}
+#game .gb span{white-space:normal;overflow-wrap:anywhere}
+#game.compact{--bi:max(9px,env(safe-area-inset-bottom))}
+#game.compact #cbubble{max-width:calc(51vw - 125px - env(safe-area-inset-left) - env(safe-area-inset-right));line-height:1.03}
+#pmodal .mcard{max-height:90dvh;overflow:auto;touch-action:pan-y}
+#pmodal .grid{grid-template-columns:1fr 1fr}
+#objectives{font-size:18px;text-align:left}
+@media(orientation:portrait){
+#game #banner .plank,#game #mission,#game .mini{display:none}
+#game #banner{top:78px;max-width:100%}
+#game #hudTL{width:52%}
+#game #jstick{width:94px;height:94px;bottom:calc(122px + env(safe-area-inset-bottom))}
+#game #arow{left:5px;right:5px;justify-content:space-evenly;gap:3px}
+#game #arow .gb{width:19%;height:66px}
+#game #cbubble{left:112px;right:8px;transform:none;max-width:none;font-size:16px;bottom:calc(105px + env(safe-area-inset-bottom));top:auto}
+}
+#game .gb span{font:400 12px/1.04 Jua;letter-spacing:-.15px}
+@media(max-width:675px){#game .gb span{font-size:11px}}
+@media(orientation:landscape) and (max-width:680px){
+#game.compact #hudTL{width:125px}
+#game.compact #banner .plank{padding-inline:8px}
+#game.compact #cbubble{padding:3px;font-size:14px;left:98px;max-width:calc(100vw - 400px)}
+#game.compact #cbubble img{display:none}
+}
+#pmodal .mcard{max-height:88dvh!important;touch-action:pan-y;overflow-y:auto!important}
+@media(orientation:landscape){#pmodal .mcard{display:grid;grid-template-columns:1fr 1fr;max-width:680px!important;width:94vw;padding:10px;align-items:center;gap:6px}
+#pmodal h2{font-size:20px;margin:0}
+#pmodal #overview{grid-row:2/4;max-height:60dvh;object-fit:contain}
+#pmodal .grid{grid-column:2;gap:5px}#pmodal .grid button{font-size:15px;min-height:44px;padding:3px}
+#objectives{font-size:16px;grid-area:1/2/3/3}}
+#lobby, .modal{padding-left:max(8px,env(safe-area-inset-left));padding-right:max(8px,env(safe-area-inset-right));padding-bottom:max(10px,env(safe-area-inset-bottom))}
+@media(orientation:portrait){#game :is(#hudTL,#hudTR){top:max(6px,env(safe-area-inset-top))}#game #banner{top:calc(74px + env(safe-area-inset-top))}}
+#game #arow button{overflow-wrap:normal}
+#game #arow button span{font-size:clamp(11px,1.6vw,13px)}
+</style></head>
+ <body>
+  <!-- LOBI -->
+  <div id="lobby" class="screen bgwash on">
+   <div class="wrap">
+    <div class="pk">
+     <div class="plank">
+      <div class="t1">AR-Geo</div>
+      <div class="t2">Penjaga Kerajaan Geometri</div>
+     </div>
+    </div>
+    <div class="hero">
+     <img src="img/boy.png" alt="Peneroka Lelaki"><img class="s" src="img/cat.png" alt="Comel"><img src="img/girl.png" alt="Peneroka Perempuan">
+    </div>
+    <p style="font-size:24px;margin:0 auto 6px;max-width:640px;text-align:center;background:#fbf1d6e6;border-radius:18px;padding:8px 14px">Kristal Geometri telah hilang! Bantu Peneroka Cilik dan Comel menawan menara dan membuka Portal AR.</p>
+    <div class="grid g2" style="margin-top:14px">
+     <div class="card">
+      <h2>1. Profil pemain</h2>
+      <input id="pname" class="name" maxlength="14" placeholder="Taip nama murid" autocomplete="off">
+      <div class="row" style="margin-top:12px;align-items:stretch" id="avatars"></div>
+      <p style="font-size:20px;margin:10px 0 0">Pembantu: <b class="jua">Comel</b> si kucing akan mengikut dan memberi petunjuk.</p>
+      <div id="lobbyStat" class="chip" style="margin-top:6px"></div>
+     </div>
+     <div class="card">
+      <h2>2. Pilih arena</h2>
+      <div class="grid g2" id="arenas"></div>
+      <canvas id="mapPrev" width="440" height="190" style="width:100%;margin-top:10px;border-radius:14px;background:#e9f4ea"></canvas>
+     </div>
+    </div>
+    <div class="grid g2" style="margin-top:14px">
+     <div class="card">
+      <h2>3. Mod bermain</h2>
+      <div class="grid g2" id="plays"></div>
+     </div>
+     <div class="card">
+      <h2>Menu</h2>
+      <div class="grid menu">
+       <button class="b1" data-go="learn">Belajar</button> <button class="b2" data-go="practice">Latihan</button> <button class="b3" data-go="achv">Pencapaian</button> <button class="b4" data-go="guide">Panduan Guru</button>
+      </div>
+      <button id="btnStart" style="margin-top:14px;font-size:28px;width:100%;min-height:70px">Mula Main</button>
+     </div>
+    </div>
+   </div>
+  </div>
+  <!-- PERMAINAN -->
+  <div id="game" class="screen">
+   <canvas id="cv"></canvas>
+   <div id="hudTL" class="hud">
+    <div class="portrait">
+     <img id="pImg" src="img/boy.png" alt="">
+     <div class="pinfo">
+      <div class="pname">
+       <span id="hPn"></span><small id="hLv">Thp 1</small>
+      </div>
+      <div id="hHr" class="hearts"></div>
+      <div id="eb" class="bar">
+       <i></i>
+      </div>
+     </div>
+    </div>
+    <div class="portrait mini">
+     <img src="img/cat.png" alt="">
+     <div class="pinfo">
+      <div class="pname">
+       <span>Comel</span>
+      </div>
+      <div class="bar hb">
+       <i style="width:100%"></i>
+      </div>
+     </div>
+    </div>
+    <div id="mission">
+     <b>Misi Utama</b>
+     <div id="mlist"></div>
+    </div>
+   </div>
+   <div id="banner" class="hud">
+    <div class="plank sm">
+     <span>Penjaga Kerajaan Geometri</span>
+    </div>
+    <div id="scorebar">
+     <span class="sb blue"><b id="hScore">0</b> markah</span><span class="sb time" id="hTime">00:00</span><span class="sb red"><b id="hTowers">0/4</b> menara</span>
+    </div>
+    <div id="teamhud">
+     <div class="t" id="tH" style="color:#2f7d56">Hijau 0</div>
+     <div class="t" id="tU" style="color:#6d56a8">Ungu 0</div>
+    </div>
+   </div>
+   <div id="hudTR" class="hud">
+    <button class="rb" id="gSound">Bunyi</button><button class="rb" id="gPause">Jeda</button>
+   </div>
+   <div id="cbubble" class="hud">
+    <img src="img/cat.png" alt="Comel"><span></span>
+   </div>
+   <div id="jstick" class="hud">
+    <i></i>
+   </div>
+   <div id="arow" class="hud">
+    <button class="gb c1" id="gHint">
+     <svg viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9" fill="#fff" fill-opacity=".9" /><path d="M12 7v6M12 16v1" stroke="#4a8fd8" stroke-width="2.4" stroke-linecap="round" />
+     </svg>
+     <span id="hintLbl">Petunjuk</span>
+    </button> <button class="gb c2" id="gAct">
+     <svg viewBox="0 0 24 24">
+      <path d="M12 3l8 4v10l-8 4-8-4V7z" fill="#fff" fill-opacity=".9" />
+     </svg>
+     <span id="actLbl">Interaksi</span>
+    </button> <button class="gb c3" id="gCombo">
+     <svg viewBox="0 0 24 24">
+      <path d="M12 2l3 6.5 7 .8-5.2 4.8 1.5 7L12 17.5 5.7 21l1.5-7L2 9.3l7-.8z" fill="#fff" />
+     </svg>
+     <span>Kombo</span>
+    </button> <button class="gb c4" id="gUlt">
+     <svg viewBox="0 0 24 24">
+      <path d="M12 2l7 7-7 13L5 9z" fill="#fff" />
+     </svg>
+     <span>Ultimate AR</span>
+    </button> <button class="gb big" id="gPower">
+     <svg viewBox="0 0 24 24">
+      <path d="M3 18l2-10 5 5 2-8 2 8 5-5 2 10z" fill="#ffe08a" stroke="#fff" stroke-width="1.2" stroke-linejoin="round" />
+     </svg>
+     <span>Kuasa Geometri</span>
+    </button>
+   </div>
+  </div>
+  <!-- BELAJAR / LATIHAN / PENCAPAIAN / PANDUAN -->
+  <div id="learn" class="screen bgwash">
+   <div class="wrap">
+    <div class="row" style="justify-content:space-between">
+     <h2>Belajar: Ruang</h2>
+     <button class="soft" data-go="lobby">Kembali</button>
+    </div>
+    <div id="learnBody"></div>
+   </div>
+  </div>
+  <div id="practice" class="screen bgwash">
+   <div class="wrap">
+    <div class="row" style="justify-content:space-between">
+     <h2>Latihan</h2>
+     <button class="soft" data-go="lobby">Kembali</button>
+    </div>
+    <div class="card">
+     <p style="font-size:24px;margin-top:0">Pilih topik. Tiada had masa. Setiap soalan boleh dicuba semula.</p>
+     <div class="row" id="pracTopics"></div>
+     <div id="pracRes" style="margin-top:14px;font-size:24px"></div>
+    </div>
+   </div>
+  </div>
+  <div id="achv" class="screen bgwash">
+   <div class="wrap">
+    <div class="row" style="justify-content:space-between">
+     <h2>Pencapaian</h2>
+     <button class="soft" data-go="lobby">Kembali</button>
+    </div>
+    <div class="card" id="achvBody"></div>
+   </div>
+  </div>
+  <div id="guide" class="screen bgwash">
+   <div class="wrap guide">
+    <div class="row" style="justify-content:space-between">
+     <h2>Panduan Guru</h2>
+     <button class="soft" data-go="lobby">Kembali</button>
+    </div>
+    <div class="card" id="guideBody"></div>
+   </div>
+  </div>
+  <!-- KEMENANGAN -->
+  <div id="victory" class="screen bgwash">
+   <div class="wrap" style="max-width:760px;text-align:center">
+    <div class="title" style="font-size:clamp(30px,5vw,52px)">Kerajaan Dipulihkan!</div>
+    <canvas id="winArt" width="360" height="200" style="max-width:100%"></canvas>
+    <div class="stars" id="winStars"></div>
+    <div class="card" style="text-align:left;margin-top:10px" id="winStats"></div>
+    <div id="winBadge" style="margin:8px 0"></div>
+    <div class="row" style="justify-content:center;margin-top:8px">
+     <button id="wAgain">Main Semula</button><button class="alt" id="wArena">Pilih Arena</button><button class="soft" id="wWorld">Dunia Permainan</button>
+    </div>
+   </div>
+  </div>
+  <!-- MODAL SOALAN -->
+  <div id="qmodal" class="modal">
+   <div class="mcard" id="qcard"></div>
+  </div>
+  <!-- JEDA -->
+  <div id="pmodal" class="modal">
+   <div class="mcard" style="max-width:420px;text-align:center">
+    <h2>Permainan dijeda</h2><canvas id="overview" width="640" height="360" style="max-width:100%;width:320px"></canvas><div id="objectives"></div>
+    <div class="grid">
+     <button id="pResume">Sambung</button><button class="alt" id="pRestart">Mula Semula</button><button class="soft" id="pSound">Bunyi: Hidup</button><button class="soft" id="pWorld">Kembali ke Dunia Permainan</button>
+    </div>
+   </div>
+  </div>
+  <!-- MESEJ -->
+  <div id="mmodal" class="modal" style="z-index:60">
+   <div class="mcard" style="max-width:480px;text-align:center">
+    <h2 id="mTitle"></h2>
+    <p id="mText" style="font-size:24px;line-height:1.2"></p>
+    <button id="mOk">Teruskan</button>
+   </div>
+  </div>
+  <!-- PORTAL AR / MODEL 3D -->
+  <div id="ar" class="screen">
+   <div id="arhost"></div>
+   <div id="arui">
+    <div id="artop">
+     <div class="grow" id="arTitle">Portal AR</div>
+     <span class="chip" id="arStatus">Menunggu</span><button class="soft sq" id="arClose">Kembali ke Arena</button>
+    </div>
+    <div id="artools"></div>
+    <div id="arcount"></div>
+    <div id="arpanel" class="hide"></div>
+   </div>
+   <div id="arintro">
+    <div class="mcard" style="max-width:560px;text-align:center">
+     <h2 id="aiTitle">Imbas kad penanda AR-Geo</h2>
+     <p id="aiText" style="font-size:24px;line-height:1.2"></p>
+     <div class="grid">
+      <button id="aiCam">Aktifkan Kamera</button> <button class="alt" id="ai3d">Teroka Model 3D</button> <button class="soft" id="aiFlat">Jawab soalan sahaja</button> <button class="soft hide" id="aiHost">Buka di tab baharu untuk kamera</button> <button class="soft" id="aiBack">Kembali ke Arena</button>
+     </div>
+     <p id="aiNote" style="font-size:19px;margin:10px 0 0"></p>
+    </div>
+   </div>
+  </div>
+  <script>
+/* ======================================================================
+   KONFIGURASI (guru boleh ubah)
+   ====================================================================== */
+const CFG={
+  HOSTED_URL:'',      // URL GitHub Pages permainan ini (untuk butang "Buka di tab baharu")
+  WORLD_URL:'../dunia-permainan.html',       // URL Dunia Permainan Modul AR-Geo (jika kosong, kembali ke lobi)
+  AFRAME:'https://cdn.jsdelivr.net/npm/aframe@1.3.0/dist/aframe.min.js',
+  THREE:['https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js','https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js','https://unpkg.com/three@0.128.0/build/three.min.js'],
+  ARJS:'https://cdn.jsdelivr.net/gh/AR-js-org/AR.js@3.4.5/aframe/build/aframe-ar.js',
+  HIRO:'https://cdn.jsdelivr.net/gh/AR-js-org/AR.js@3.4.5/data/images/hiro.png'
+};
+/* ======================================================================
+   BANK 50 SOALAN  (mudah disunting)
+   Format: [kategori, soalan, ilustrasi, jawapan betul, salah1, salah2, penerangan]
+   Kategori: 3d, ciri, pv, bt, pol, sim, mas
+   ====================================================================== */
+const QUESTIONS=[
+// --- 10 soalan pengecaman bentuk 3D
+['3d','Apakah nama bentuk 3D ini?','cube','Kubus','Kuboid','Sfera','Kubus mempunyai 6 permukaan rata yang sama besar.'],
+['3d','Apakah nama bentuk 3D ini?','cuboid','Kuboid','Kubus','Kon','Kuboid berbentuk seperti kotak panjang. Permukaannya segi empat tepat.'],
+['3d','Apakah nama bentuk 3D ini?','tprism','Prisma segi tiga','Piramid','Silinder','Prisma segi tiga mempunyai dua tapak segi tiga.'],
+['3d','Dadu berbentuk apa?','dice','Kubus','Kuboid','Sfera','Semua permukaan dadu sama besar. Ia berbentuk kubus.'],
+['3d','Kotak Rubik berbentuk apa?','rubik','Kubus','Kuboid','Kon','Semua permukaan kotak Rubik ialah segi empat sama. Ia kubus.'],
+['3d','Kotak hadiah ini berbentuk apa?','gift','Kuboid','Kubus','Silinder','Permukaan kotak hadiah ini segi empat tepat. Ia kuboid.'],
+['3d','Kotak tisu ini berbentuk apa?','tissue','Kuboid','Kubus','Piramid','Kotak tisu panjang seperti kotak. Ia berbentuk kuboid.'],
+['3d','Khemah ini berbentuk apa?','tent','Prisma segi tiga','Kon','Kuboid','Hadapan khemah ialah segi tiga. Ia prisma segi tiga.'],
+['3d','Bola ini berbentuk apa?','ball','Sfera','Silinder','Kon','Bola tiada permukaan rata dan tiada bucu. Ia sfera.'],
+['3d','Topi parti ini berbentuk apa?','partyhat','Kon','Sfera','Kubus','Topi parti mempunyai tapak bulat dan satu puncak. Ia kon.'],
+// --- 10 soalan ciri-ciri prisma
+['ciri','Berapakah bilangan permukaan rata kubus?','cube','6','4','8','Kubus mempunyai 6 permukaan rata.'],
+['ciri','Berapakah bilangan bucu kuboid?','cuboid','8','6','12','Kuboid mempunyai 8 bucu.'],
+['ciri','Berapakah bilangan tepi kubus?','cube','12','8','6','Kubus mempunyai 12 tepi.'],
+['ciri','Berapakah bilangan permukaan rata prisma segi tiga?','tprism','5','3','6','Prisma segi tiga: 2 segi tiga dan 3 segi empat tepat, jumlah 5.'],
+['ciri','Berapakah bilangan bucu prisma segi tiga?','tprism','6','5','9','Setiap tapak segi tiga ada 3 bucu. 3 + 3 = 6.'],
+['ciri','Berapakah bilangan tepi prisma segi tiga?','tprism','9','6','12','Prisma segi tiga mempunyai 9 tepi.'],
+['ciri','Tapak prisma segi tiga berbentuk apa?','tprism','Segi tiga','Segi empat sama','Bulatan','Tapak prisma segi tiga ialah dua segi tiga yang sama.'],
+['ciri','Berapakah bilangan tapak prisma segi tiga?','tprism','2','1','3','Sebuah prisma mempunyai dua tapak yang sama dan selari.'],
+['ciri','Tempat dua permukaan rata bertemu dipanggil apa?','cuboid','Tepi','Bucu','Tapak','Dua permukaan rata bertemu pada satu tepi.'],
+['ciri','Tempat tiga tepi bertemu pada kubus dipanggil apa?','cube','Bucu','Tepi','Permukaan rata','Tiga tepi bertemu pada satu bucu.'],
+// --- 5 soalan prisma dan bukan prisma
+['pv','Yang manakah ialah prisma?',null,'Kuboid','Sfera','Kon','Kuboid mempunyai dua tapak yang sama. Ia prisma.'],
+['pv','Mengapakah kon bukan prisma?','cone','Kon mempunyai tapak bulat dan satu puncak','Kon mempunyai dua tapak segi tiga','Kon mempunyai 12 tepi','Prisma mempunyai dua tapak yang sama. Kon hanya satu tapak.'],
+['pv','Yang manakah BUKAN prisma?',null,'Sfera','Kubus','Prisma segi tiga','Sfera tidak mempunyai permukaan rata. Ia bukan prisma.'],
+['pv','Mengapakah piramid bukan prisma?','pyramid','Piramid mempunyai satu tapak dan satu puncak','Piramid mempunyai dua tapak yang sama','Piramid berbentuk bulat','Piramid mempunyai puncak. Prisma tidak mempunyai puncak.'],
+['pv','Sekeping sandwic dipotong menjadi dua bentuk ini. Ia berbentuk apa?','sandwich','Prisma segi tiga','Piramid','Kon','Kepingan sandwic ini mempunyai dua tapak segi tiga. Ia prisma segi tiga.'],
+// --- 5 soalan bentangan
+['bt','Bentangan ini membentuk bentuk 3D yang mana?','net_tprism','Prisma segi tiga','Kubus','Piramid','Bentangan dengan 2 segi tiga dan 3 segi empat tepat membentuk prisma segi tiga.'],
+['bt','Bentangan ini membentuk bentuk 3D yang mana?','net_cube','Kubus','Prisma segi tiga','Kon','Enam segi empat sama yang sama besar membentuk kubus.'],
+['bt','Berapakah bilangan segi tiga pada bentangan prisma segi tiga?','net_tprism','2','1','3','Dua tapak prisma ialah dua segi tiga.'],
+['bt','Berapakah bilangan segi empat tepat pada bentangan prisma segi tiga?','net_tprism','3','2','5','Tiga permukaan sisi ialah segi empat tepat.'],
+['bt','Berapakah bilangan segi empat sama pada bentangan kubus?','net_cube','6','4','8','Kubus mempunyai 6 permukaan, jadi bentangannya 6 segi empat sama.'],
+// --- 10 soalan poligon
+['pol','Apakah nama poligon ini?','pent','Pentagon','Heksagon','Oktagon','Pentagon mempunyai 5 sisi.'],
+['pol','Apakah nama poligon ini?','hex','Heksagon','Pentagon','Heptagon','Heksagon mempunyai 6 sisi.'],
+['pol','Apakah nama poligon ini?','hept','Heptagon','Heksagon','Oktagon','Heptagon mempunyai 7 sisi.'],
+['pol','Apakah nama poligon ini?','oct','Oktagon','Heksagon','Pentagon','Oktagon mempunyai 8 sisi.'],
+['pol','Setiap petak sarang lebah berbentuk apa?','honey','Heksagon','Pentagon','Oktagon','Petak sarang lebah mempunyai 6 sisi. Ia heksagon.'],
+['pol','Papan tanda berhenti ini berbentuk apa?','stop','Oktagon','Heksagon','Heptagon','Papan tanda berhenti mempunyai 8 sisi. Ia oktagon.'],
+['pol','Poligon yang mempunyai 7 sisi dipanggil apa?',null,'Heptagon','Heksagon','Oktagon','Hepta bermaksud tujuh.'],
+['pol','Semua sisi sama panjang dan semua sudut sama besar. Poligon ini ialah poligon apa?','pent','Poligon sekata','Poligon tidak sekata','Bukan poligon','Poligon sekata mempunyai sisi dan sudut yang sama.'],
+['pol','Sisi poligon ini tidak sama panjang. Poligon ini ialah poligon apa?','hex_irr','Poligon tidak sekata','Poligon sekata','Bukan poligon','Sisi yang tidak sama panjang menjadikan poligon tidak sekata.'],
+['pol','Berapakah bilangan bucu oktagon?',null,'8','6','7','Oktagon mempunyai 8 sisi dan 8 bucu.'],
+// --- 5 soalan paksi simetri
+['sim','Rama-rama ini mempunyai berapa paksi simetri?','butterfly','1','2','4','Garisan tengah membahagi rama-rama kepada dua bahagian sama.'],
+['sim','Garisan yang membahagi bentuk kepada dua bahagian yang sama dipanggil apa?',null,'Paksi simetri','Tepi','Bucu','Paksi simetri ialah garis lipatan yang membuat dua bahagian bertindih tepat.'],
+['sim','Segi empat tepat mempunyai berapa paksi simetri?','rect','2','1','4','Segi empat tepat boleh dilipat menegak dan melintang.'],
+['sim','Huruf manakah mempunyai paksi simetri menegak?','letters','A','F','G','Huruf A sama pada kiri dan kanan apabila dilipat di tengah.'],
+['sim','Segi empat sama mempunyai berapa paksi simetri?','square','4','2','1','Segi empat sama: menegak, melintang dan dua serong. Jumlahnya 4.'],
+// --- 5 soalan penyelesaian masalah
+['mas','Ali melukis satu heksagon dan satu oktagon. Berapakah jumlah sisi kedua-duanya?','hexoct','14','12','16','6 + 8 = 14.'],
+['mas','Sebuah kotak hadiah berbentuk kuboid. Berapakah jumlah bucu dan permukaan rata kotak itu?','gift','14','12','16','8 bucu + 6 permukaan rata = 14.'],
+['mas','Mira mempunyai 2 kubus. Berapakah jumlah tepi semua kubus itu?','twocubes','24','12','16','Satu kubus 12 tepi. 12 + 12 = 24.'],
+['mas','Sebuah pentagon sekata mempunyai sisi 4 cm. Berapakah jumlah panjang semua sisinya?','pent','20 cm','9 cm','16 cm','5 sisi x 4 cm = 20 cm.'],
+['mas','Rina menyusun 3 prisma segi tiga. Berapakah jumlah bucu semuanya?','threeprisms','18','9','15','Satu prisma ada 6 bucu. 6 + 6 + 6 = 18.']
+].map((a,i)=>({id:i,cat:a[0],q:a[1],ill:a[2],a:a[3],w:[a[4],a[5]],e:a[6]}));
+const TOPIC_CATS={prisma:['3d','ciri','pv','bt'],poligon:['pol'],simetri:['sim','mas']};
+const TOPIC_NAME={prisma:'Menara Prisma',poligon:'Menara Poligon',simetri:'Menara Simetri',kristal:'Menara Kristal'};
+const TOPIC_COL={prisma:'#8bc7e0',poligon:'#f1a9bd',simetri:'#9bdcc0',kristal:'#b9a2e6'};
+
+/* Cabaran Portal AR: model mesti sepadan dengan soalan */
+const AR_CH={
+ prisma:[
+  {m:'cube',q:'Perhatikan model yang muncul. Berapakah bilangan permukaan rata bentuk ini?',a:'6',w:['4','8'],e:'Kubus mempunyai 6 permukaan rata. Tekan Tunjuk Permukaan untuk mengira.'},
+  {m:'cuboid',q:'Perhatikan model yang muncul. Berapakah bilangan bucu bentuk ini?',a:'8',w:['6','12'],e:'Kuboid mempunyai 8 bucu. Tekan Tunjuk Bucu untuk mengira.'},
+  {m:'tprism',q:'Perhatikan model yang muncul. Berapakah bilangan tepi bentuk ini?',a:'9',w:['6','12'],e:'Prisma segi tiga mempunyai 9 tepi. Tekan Tunjuk Tepi.'},
+  {m:'tprism',q:'Perhatikan model yang muncul. Berapakah bilangan permukaan rata bentuk ini?',a:'5',w:['3','6'],e:'Prisma segi tiga: 2 tapak segi tiga dan 3 segi empat tepat. Jumlah 5.'},
+  {m:'cube',q:'Perhatikan model yang muncul. Berapakah bilangan tepi bentuk ini?',a:'12',w:['8','6'],e:'Kubus mempunyai 12 tepi.'}],
+ poligon:[
+  {m:'pent',q:'Perhatikan poligon yang muncul. Kira bilangan sisinya dan pilih nama yang betul.',a:'Pentagon',w:['Heksagon','Heptagon'],e:'Pentagon mempunyai 5 sisi.'},
+  {m:'hept',q:'Perhatikan poligon yang muncul. Kira bilangan sisinya dan pilih nama yang betul.',a:'Heptagon',w:['Heksagon','Oktagon'],e:'Heptagon mempunyai 7 sisi.'},
+  {m:'oct_irr',q:'Perhatikan poligon yang muncul. Kira bilangan sisinya dan pilih nama yang betul.',a:'Oktagon',w:['Heptagon','Heksagon'],e:'Poligon ini mempunyai 8 sisi. Ia oktagon tidak sekata.'},
+  {m:'hex_irr',q:'Perhatikan poligon yang muncul. Adakah semua sisinya sama panjang?',a:'Tidak sekata',w:['Sekata','Bukan poligon'],e:'Sisinya tidak sama panjang. Ia heksagon tidak sekata.'},
+  {m:'hex',q:'Perhatikan poligon yang muncul. Semua sisi dan sudutnya sama. Poligon ini ialah?',a:'Heksagon sekata',w:['Pentagon sekata','Oktagon sekata'],e:'Poligon ini mempunyai 6 sisi sama panjang.'}],
+ simetri:[
+  {m:'butterfly',q:'Perhatikan bentuk AR. Pilih paksi simetri yang betul.',a:'Menegak',w:['Melintang','Serong'],e:'Rama-rama sama pada kiri dan kanan. Paksinya menegak.'},
+  {m:'arrow',q:'Perhatikan bentuk AR. Pilih paksi simetri yang betul.',a:'Melintang',w:['Menegak','Serong'],e:'Anak panah sama pada atas dan bawah. Paksinya melintang.'},
+  {m:'tri',q:'Perhatikan bentuk AR. Pilih paksi simetri yang betul.',a:'Serong',w:['Menegak','Melintang'],e:'Segi tiga bersudut tegak ini dilipat pada garisan serong.'}]
+};
+const AR_TITLES={prisma:'Portal AR 1 - Kristal Prisma',poligon:'Portal AR 2 - Kristal Poligon',simetri:'Portal AR 3 - Kristal Simetri'};
+
+/* ======================================================================
+   ILUSTRASI WATERCOLOR (dilukis dengan Canvas)
+   ====================================================================== */
+const PAL={blue:'#8bc7e0',blueD:'#4d93b0',pink:'#f1a9bd',pinkD:'#c9718b',mint:'#9bdcc0',mintD:'#4f9d82',yel:'#f6d77a',yelD:'#c9a13a',lav:'#b9a2e6',lavD:'#7d64bf',org:'#f4b183',orgD:'#c07a48',red:'#e0584f',redD:'#a93a33',ink:'#2f5f66',wood:'#d9b383',woodD:'#a67c4b'};
+function wash(c,pts,fill,stroke,lw){
+  c.beginPath();pts.forEach((p,i)=>i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]));c.closePath();
+  c.globalAlpha=.9;c.fillStyle=fill;c.fill();
+  c.globalAlpha=.22;c.fillStyle='#fff';c.save();c.translate(-1.5,-1.5);c.fill();c.restore();
+  c.globalAlpha=1;c.lineJoin='round';c.strokeStyle=stroke||PAL.ink;c.lineWidth=lw||3;c.stroke();
+}
+function shade(h,k){const n=parseInt(h.slice(1),16);let r=n>>16,g=n>>8&255,b=n&255;r=Math.max(0,Math.min(255,r*k));g=Math.max(0,Math.min(255,g*k));b=Math.max(0,Math.min(255,b*k));return`rgb(${r|0},${g|0},${b|0})`}
+function box(c,x,y,w,h,d,col,o={}){
+  const dx=d*.55,dy=-d*.45;
+  wash(c,[[x,y],[x+dx,y+dy],[x+w+dx,y+dy],[x+w,y]],shade(col,1.12));
+  wash(c,[[x+w,y],[x+w+dx,y+dy],[x+w+dx,y+h+dy],[x+w,y+h]],shade(col,.86));
+  wash(c,[[x,y],[x+w,y],[x+w,y+h],[x,y+h]],col);
+  return{dx,dy};
+}
+function prism3(c,x,y,w,h,d,col,front){
+  const dx=d*.7,dy=-d*.38,ax=x+w/2,ay=y-h;
+  wash(c,[[ax,ay],[ax+dx,ay+dy],[x+w+dx,y+dy],[x+w,y]],shade(col,.88));
+  wash(c,[[x,y],[ax,ay],[x+w,y]],front||col);
+}
+function sphere(c,x,y,r,col){
+  const g=c.createRadialGradient(x-r*.35,y-r*.4,r*.1,x,y,r);g.addColorStop(0,'#fff');g.addColorStop(.25,col);g.addColorStop(1,shade(col,.7));
+  c.beginPath();c.arc(x,y,r,0,7);c.fillStyle=g;c.fill();c.strokeStyle=PAL.ink;c.lineWidth=3;c.stroke();
+}
+function ngon(n,cx,cy,r,rot){const a=[];for(let i=0;i<n;i++){const t=rot+i*2*Math.PI/n;a.push([cx+r*Math.cos(t),cy+r*Math.sin(t)])}return a}
+const IRR={hex_irr:[[-70,-20],[-25,-62],[40,-50],[75,5],[30,55],[-45,40]],oct_irr:[[-60,-60],[10,-70],[65,-30],[75,25],[30,65],[-30,60],[-75,20],[-80,-25]]};
+function dots(c,x,y,n,w){c.fillStyle=PAL.ink;const P={1:[[0,0]],2:[[-1,-1],[1,1]],3:[[-1,-1],[0,0],[1,1]],4:[[-1,-1],[1,-1],[-1,1],[1,1]],5:[[-1,-1],[1,-1],[0,0],[-1,1],[1,1]],6:[[-1,-1],[1,-1],[-1,0],[1,0],[-1,1],[1,1]]}[n];P.forEach(p=>{c.beginPath();c.arc(x+p[0]*w*.25,y+p[1]*w*.25,w*.07,0,7);c.fill()})}
+function netSq(c,x,y,s,col){wash(c,[[x,y],[x+s,y],[x+s,y+s],[x,y+s]],col,PAL.ink,2.5)}
+const ILL={
+ cube(c){box(c,90,90,100,100,100,PAL.blue)},
+ cuboid(c){box(c,60,100,150,70,90,PAL.pink)},
+ tprism(c){prism3(c,70,175,120,100,110,PAL.mint)},
+ dice(c){box(c,90,90,100,100,100,'#fffaf0');const dx=55,dy=-45;dots(c,140,140,5,100);dots(c,90+50+dx*.5*1,90-22,3,50);c.save();c.fillStyle=PAL.ink;[[1,-1],[-1,1]].forEach(p=>{});c.restore();dots(c,190+dx/2,140+dy/2,2,50)},
+ rubik(c){const s=100,x=90,y=90,dx=55,dy=-45,cols=['#e0584f','#f6d77a','#8bc7e0','#9bdcc0','#f4b183','#fffaf0'];
+  for(let i=0;i<3;i++)for(let j=0;j<3;j++){const p=s/3;wash(c,[[x+i*p,y+j*p],[x+i*p+p,y+j*p],[x+i*p+p,y+j*p+p],[x+i*p,y+j*p+p]],cols[(i*2+j)%6],PAL.ink,2);
+   wash(c,[[x+i*p,y],[x+i*p+p,y],[x+i*p+p+dx/3,y+dy/3],[x+i*p+dx/3,y+dy/3]].map(q=>[q[0]+j*dx/3,q[1]+j*dy/3]),cols[(i+j*2+1)%6],PAL.ink,2);
+   wash(c,[[x+s,y+i*p],[x+s,y+i*p+p],[x+s+dx/3,y+i*p+p+dy/3],[x+s+dx/3,y+i*p+dy/3]].map(q=>[q[0]+j*dx/3,q[1]+j*dy/3]),cols[(i*3+j+3)%6],PAL.ink,2)}},
+ gift(c){box(c,60,100,150,80,80,PAL.lav);c.fillStyle=PAL.red;c.globalAlpha=.9;c.fillRect(125,100,22,80);c.globalAlpha=1;
+  wash(c,[[125,100],[147,100],[159,87],[137,87]],PAL.red,PAL.redD,2);c.strokeStyle=PAL.redD;c.lineWidth=3;c.beginPath();c.ellipse(120,78,22,13,-.4,0,7);c.ellipse(165,76,22,13,.4,0,7);c.stroke();c.fillStyle=PAL.red;c.globalAlpha=.8;c.fill();c.globalAlpha=1},
+ tissue(c){box(c,70,110,140,70,70,'#bfe3ef');c.fillStyle='#fff';c.strokeStyle=PAL.ink;c.lineWidth=3;c.beginPath();c.moveTo(120,95);c.quadraticCurveTo(130,50,150,60);c.quadraticCurveTo(160,70,170,95);c.closePath();c.fill();c.stroke();wash(c,[[110,110],[190,110],[205,98],[125,98]],'#9fd0e0')},
+ tent(c){prism3(c,60,180,150,110,100,PAL.org,PAL.yel);c.fillStyle=PAL.woodD;c.beginPath();c.moveTo(120,180);c.lineTo(135,130);c.lineTo(150,180);c.closePath();c.fill()},
+ ball(c){sphere(c,140,115,70,PAL.pink);c.strokeStyle='#fff';c.lineWidth=5;c.globalAlpha=.8;c.beginPath();c.arc(140,115,50,.4,2.7);c.stroke();c.beginPath();c.arc(140,115,50,3.6,5.8);c.stroke();c.globalAlpha=1},
+ partyhat(c){wash(c,[[140,25],[80,185],[200,185]],PAL.lav);c.save();c.beginPath();c.moveTo(140,25);c.lineTo(80,185);c.lineTo(200,185);c.closePath();c.clip();c.fillStyle=PAL.yel;c.globalAlpha=.9;for(let k=0;k<4;k++){c.beginPath();c.moveTo(60,170-k*40);c.lineTo(220,130-k*40);c.lineTo(220,148-k*40);c.lineTo(60,188-k*40);c.fill()}c.restore();c.strokeStyle=PAL.ink;c.lineWidth=3;c.beginPath();c.moveTo(140,25);c.lineTo(80,185);c.lineTo(200,185);c.closePath();c.stroke();c.beginPath();c.ellipse(140,185,60,12,0,0,7);c.fillStyle=PAL.lav;c.fill();c.stroke();sphere(c,140,24,12,PAL.pink)},
+ cone(c){c.beginPath();c.ellipse(140,170,60,16,0,0,7);c.fillStyle=PAL.org;c.fill();c.strokeStyle=PAL.ink;c.lineWidth=3;c.stroke();wash(c,[[140,25],[80,170],[200,170]],PAL.org);c.beginPath();c.ellipse(140,170,60,16,0,0,Math.PI);c.fillStyle=shade(PAL.org,.9);c.fill();c.stroke()},
+ pyramid(c){wash(c,[[140,35],[60,165],[150,190]],PAL.yel);wash(c,[[140,35],[150,190],[225,150]],shade(PAL.yel,.82));wash(c,[[60,165],[150,190],[225,150],[130,128]],shade(PAL.yel,.95),PAL.ink,2);c.globalAlpha=.0;c.globalAlpha=1},
+ sandwich(c){prism3(c,60,180,150,110,100,'#e9c88f','#f6e3b8');c.save();c.beginPath();c.moveTo(60,180);c.lineTo(135,70);c.lineTo(210,180);c.closePath();c.clip();[['#9bdcc0',120],['#f6d77a',140],['#f1a9bd',156]].forEach(([k,y])=>{c.fillStyle=k;c.fillRect(40,y,200,13)});c.restore();c.strokeStyle=PAL.ink;c.lineWidth=3;c.beginPath();c.moveTo(60,180);c.lineTo(135,70);c.lineTo(210,180);c.closePath();c.stroke()},
+ net_cube(c){const s=48,x=70,y=20;[[1,0],[0,1],[1,1],[2,1],[3,1],[1,2]].forEach((p,i)=>netSq(c,x+p[0]*s+14,y+p[1]*s+10,s,['#cfe6f3','#bfe0f0','#cfe6f3','#bfe0f0','#cfe6f3','#bfe0f0'][i]))},
+ net_tprism(c){const w=62,h=80,x=40,y=70;[0,1,2].forEach(i=>wash(c,[[x+i*w,y],[x+i*w+w,y],[x+i*w+w,y+h],[x+i*w,y+h]],['#bfe8d3','#cdeedd','#bfe8d3'][i],PAL.ink,2.5));
+  wash(c,[[x+w,y],[x+2*w,y],[x+1.5*w,y-52]],PAL.mint,PAL.ink,2.5);wash(c,[[x+w,y+h],[x+2*w,y+h],[x+1.5*w,y+h+52]],PAL.mint,PAL.ink,2.5)},
+ pent(c){wash(c,ngon(5,140,112,80,-Math.PI/2),'#e8648f')},
+ hex(c){wash(c,ngon(6,140,112,80,0),'#2fb58a')},
+ hept(c){wash(c,ngon(7,140,112,80,-Math.PI/2),'#9370e0')},
+ oct(c){wash(c,ngon(8,140,112,80,Math.PI/8),'#3f9fdc')},
+ honey(c){[[0,0],[1,0],[.5,.87],[-.5,.87],[-1,0],[-.5,-.87],[.5,-.87]].forEach((p,i)=>wash(c,ngon(6,140+p[0]*62,112+p[1]*62,34,Math.PI/6),i?'#f6d77a':'#f4b183',PAL.orgD,2.5));},
+ stop(c){wash(c,ngon(8,140,100,72,Math.PI/8),PAL.red,'#fff',6);c.strokeStyle=PAL.redD;c.lineWidth=3;c.beginPath();ngon(8,140,100,72,Math.PI/8).forEach((p,i)=>i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]));c.closePath();c.stroke();c.fillStyle='#fff';c.font='28px Jua';c.textAlign='center';c.fillText('BERHENTI',140,110);c.fillStyle=PAL.woodD;c.fillRect(134,172,12,38)},
+ hex_irr(c){wash(c,IRR.hex_irr.map(p=>[140+p[0],112+p[1]]),'#2fb58a')},
+ butterfly(c){c.save();c.translate(140,110);for(const s of[-1,1]){c.save();c.scale(s,1);wash(c,[[8,-8],[40,-60],[85,-70],[95,-30],[60,-5]],PAL.lav,PAL.lavD);wash(c,[[8,0],[60,5],[80,40],[55,65],[25,40]],PAL.pink,PAL.pinkD);c.fillStyle='#fff';c.globalAlpha=.8;c.beginPath();c.arc(66,-38,10,0,7);c.fill();c.globalAlpha=1;c.restore()}
+  c.fillStyle=PAL.ink;c.beginPath();c.ellipse(0,0,8,44,0,0,7);c.fill();c.strokeStyle=PAL.ink;c.lineWidth=3;c.beginPath();c.moveTo(-3,-42);c.quadraticCurveTo(-18,-70,-26,-66);c.moveTo(3,-42);c.quadraticCurveTo(18,-70,26,-66);c.stroke();c.restore()},
+ rect(c){wash(c,[[60,60],[220,60],[220,160],[60,160]],PAL.blue)},
+ square(c){wash(c,[[85,30],[195,30],[195,140],[85,140]],PAL.yel)},
+ letters(c){c.fillStyle=PAL.ink;c.font='110px Jua';c.textAlign='center';c.fillText('A  F  G',140,140)},
+ oct_irr(c){wash(c,IRR.oct_irr.map(p=>[140+p[0],112+p[1]]),'#3f9fdc')},
+ arrow(c){wash(c,[[50,95],[150,95],[150,60],[230,112],[150,164],[150,130],[50,130]],PAL.org)},
+ tri(c){wash(c,[[80,170],[200,170],[80,50]],PAL.mint)},
+ hexoct(c){wash(c,ngon(6,85,112,55,0),PAL.mint);wash(c,ngon(8,200,112,55,Math.PI/8),PAL.blue)},
+ twocubes(c){box(c,50,100,80,80,70,PAL.blue);box(c,150,100,80,80,70,PAL.mint)},
+ threeprisms(c){[0,1,2].forEach(i=>prism3(c,20+i*88,170,70,70,50,[PAL.mint,PAL.pink,PAL.lav][i]))}
+};
+function drawIllus(cv,key){
+  const c=cv.getContext('2d');c.clearRect(0,0,cv.width,cv.height);if(!key||!ILL[key])return false;
+  const W0=cv.width,H0=cv.height,OW=W0*2,OH=H0*2,off=document.createElement('canvas');off.width=OW;off.height=OH;const o=off.getContext('2d');
+  o.translate(W0/2,H0/2);o.scale(W0/280,H0/220);o.lineCap='round';ILL[key](o);
+  let bb=null;try{const d=o.getImageData(0,0,OW,OH).data;let x0=OW,y0=OH,x1=0,y1=0;
+    for(let y=0;y<OH;y+=2)for(let x=0;x<OW;x+=2){if(d[(y*OW+x)*4+3]>20){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}}
+    if(x1>x0&&y1>y0)bb={x0,y0,x1,y1}}catch(e){}
+  if(!bb){c.drawImage(off,-W0/2,-H0/2);return true}
+  const bw=bb.x1-bb.x0,bh=bb.y1-bb.y0,pad=.1,k=Math.min(1.25,W0*(1-2*pad)/bw,H0*(1-2*pad)/bh);
+  c.save();c.translate(W0/2,H0/2);c.scale(k,k);c.translate(-(bb.x0+bb.x1)/2,-(bb.y0+bb.y1)/2);c.drawImage(off,0,0);c.restore();return true}
+/* ======================================================================
+   UTILITI, BUNYI, PROFIL
+   ====================================================================== */
+const $=id=>document.getElementById(id);
+const rnd=(a,b)=>a+Math.random()*(b-a);
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+let AC=null,muted=false;
+function tone(f,t,d,type,v){if(!AC)return;const o=AC.createOscillator(),g=AC.createGain();o.type=type||'sine';o.frequency.value=f;const s=AC.currentTime+t;g.gain.setValueAtTime(0.0001,s);g.gain.exponentialRampToValueAtTime(v||.15,s+.02);g.gain.exponentialRampToValueAtTime(.0001,s+d);o.connect(g).connect(AC.destination);o.start(s);o.stop(s+d+.05)}
+function snd(k){if(muted)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume()}catch(e){return}
+ const S={click:()=>tone(520,0,.08,'triangle'),ok:()=>{tone(660,0,.14,'sine');tone(880,.1,.2,'sine');tone(1175,.2,.3,'sine')},no:()=>{tone(300,0,.18,'triangle');tone(240,.12,.25,'triangle')},hit:()=>{tone(180,0,.2,'sawtooth',.08)},pulse:()=>{tone(440,0,.3,'sine');tone(660,.05,.3,'sine');tone(990,.1,.35,'triangle')},cap:()=>[523,659,784,1047].forEach((f,i)=>tone(f,i*.12,.35,'triangle')),win:()=>[523,659,784,1047,1319,1568].forEach((f,i)=>tone(f,i*.14,.5,'sine')),ult:()=>[392,523,659,784].forEach((f,i)=>tone(f,i*.09,.4,'square',.07))};
+ (S[k]||S.click)()}
+document.addEventListener('pointerdown',e=>{if(e.target.closest('button'))snd('click')},true);
+
+const STORE='argeo_v1';
+function loadAll(){try{return JSON.parse(localStorage.getItem(STORE))||{}}catch(e){return{}}}
+let profile=null;
+function newProfile(name){return{name,av:0,xp:0,stars:0,best:0,games:0,wins:0,ok:0,tot:0,ar:0,nocam:0,towers:0,cat:{},badges:[]}}
+function getProfile(name){const all=loadAll();return all[name]||newProfile(name)}
+function saveProfile(){if(!profile)return;try{const all=loadAll();all[profile.name]=profile;all._last=profile.name;localStorage.setItem(STORE,JSON.stringify(all))}catch(e){}}
+const lvlOf=xp=>1+Math.floor(xp/100);
+const BADGES=[['Pencari AR','Selesaikan 1 cabaran AR',p=>p.ar>=1],['Penjelajah 3D','Selesaikan 1 cabaran 3D',p=>p.nocam>=1],['Kombo Bintang','Kombo terbaik 3 atau lebih',p=>p.best>=3],['Pakar Prisma','10 jawapan betul bab prisma',p=>(p.cat.prisma||0)>=10],['Pakar Poligon','8 jawapan betul bab poligon',p=>(p.cat.poligon||0)>=8],['Pakar Simetri','6 jawapan betul bab simetri',p=>(p.cat.simetri||0)>=6],['Penjaga Geometri','Pulihkan kerajaan',p=>p.wins>=1]];
+
+/* ======================================================================
+   SPRITE SHEET WATAK (dibakar sekali dari lukisan vektor)
+   anim: idle,walk,run,power,cheer  | arah: 0 bawah,1 atas,2 kiri,3 kanan
+   ====================================================================== */
+const CW=128,CH=150,ANIMS={idle:2,walk:4,run:4,power:3,cheer:3},ANIM_KEYS=Object.keys(ANIMS);
+function ell(c,x,y,rx,ry,fill,stroke,lw){c.beginPath();c.ellipse(x,y,rx,ry,0,0,7);if(fill){c.fillStyle=fill;c.fill()}if(stroke){c.strokeStyle=stroke;c.lineWidth=lw||2.5;c.stroke()}}
+function rr(c,x,y,w,h,r,fill,stroke,lw){c.beginPath();c.roundRect(x,y,w,h,r);if(fill){c.fillStyle=fill;c.fill()}if(stroke){c.strokeStyle=stroke;c.lineWidth=lw||2.5;c.stroke()}}
+function drawChar(c,av,dir,anim,f){
+  const side=dir>=2,up=dir===1,fem=av===1,ink='#4b3a2a';
+  let bob=0,sw=0,arm=0;
+  if(anim==='idle')bob=Math.sin(f*Math.PI)*1.5;
+  if(anim==='walk'){sw=Math.sin(f*Math.PI/2)*8;bob=-Math.abs(Math.sin(f*Math.PI/2))*3}
+  if(anim==='run'){sw=Math.sin(f*Math.PI/2)*13;bob=-Math.abs(Math.sin(f*Math.PI/2))*6}
+  if(anim==='power')arm=[.5,1,.8][f];
+  if(anim==='cheer'){arm=1;bob=-Math.abs(Math.sin(f*Math.PI/1.5))*10}
+  c.save();c.translate(0,bob);c.lineJoin='round';
+  c.save();c.translate(0,-bob);ell(c,64,134,28,7,'#2f5f6633');c.restore();
+  const boot='#8a5a3a';
+  if(side){rr(c,52+sw,118,17,14,5,boot,ink,2);rr(c,62-sw,118,17,14,5,boot,ink,2)}
+  else{rr(c,46,118+(sw>0?-Math.abs(sw)/2:0),17,14,5,boot,ink,2);rr(c,65,118+(sw<0?-Math.abs(sw)/2:0),17,14,5,boot,ink,2)}
+  const cloth=fem?'#d8c9a0':'#c9b27a';
+  if(!side&&!up){/* tali beg */}
+  if(up||side){const bx=side?(dir===2?64+10:64-34):42;rr(c,bx,70,side?24:44,42,8,'#6fbf8a',ink,2.5)}
+  rr(c,45,68,38,fem?56:50,10,cloth,ink,2.5);
+  if(fem)rr(c,43,100,42,24,8,cloth,ink,2.5);
+  rr(c,45,100,38,6,2,'#8a6a3a');
+  if(!up){c.fillStyle='#6fbf8a';if(!side){rr(c,48,72,5,26,2,'#6fbf8a');rr(c,75,72,5,26,2,'#6fbf8a')}}
+  rr(c,47,62,34,12,6,'#e0584f',ink,2.5);if(!up)wash(c,[[58,72],[70,72],[75,90],[62,86]],'#e0584f',ink,2);
+  /* lengan */
+  const armY=arm?72-arm*26:84,ar=arm?-arm*.9:0;
+  if(side){ell(c,64,86,8,13,cloth,ink,2.2);if(arm){ell(c,64+(dir===2?-12:12),armY,7,12,cloth,ink,2.2);ell(c,64+(dir===2?-14:14),armY-10,5,5,'#f3c9a5',ink,2)}}
+  else{ell(c,40,88-(sw>0?3:0),8,14,cloth,ink,2.2);ell(c,88,88,8,14,cloth,ink,2.2);if(arm){ell(c,92,armY+4,8,14,cloth,ink,2.2);ell(c,94,armY-8,5,5,'#f3c9a5',ink,2)}else{ell(c,40,101,5,5,'#f3c9a5',ink,2);ell(c,88,101,5,5,'#f3c9a5',ink,2)}}
+  /* kepala */
+  const skin='#f3c9a5';
+  if(fem){ell(c,64,50,29,30,'#fff',ink,2.5);if(!up){ell(c,64+(side?(dir===2?-4:4):0),49,19,20,skin,ink,2.2)}}
+  else ell(c,64,48,23,23,skin,ink,2.5);
+  if(!up){const fx=side?(dir===2?-8:8):0;c.fillStyle=ink;if(!side){ell(c,56,50,2.8,3.6,ink);ell(c,72,50,2.8,3.6,ink)}else{ell(c,64+fx*1.2,50,2.8,3.6,ink)}
+    c.strokeStyle=ink;c.lineWidth=2.2;c.beginPath();c.arc(64+fx,56,5,.2,Math.PI-.2);c.stroke();ell(c,52+fx,57,4,2.5,'#f4a8a0aa');ell(c,76+fx,57,4,2.5,'#f4a8a0aa')}
+  if(!fem&&up)ell(c,64,44,23,19,'#6b4a2f');
+  /* topi */
+  const hat='#e6d3a8';
+  ell(c,64,34,30,9,hat,ink,2.5);rr(c,44,16,40,22,12,hat,ink,2.5);
+  if(!fem){rr(c,44,28,40,7,3,'#8a6a3a');ell(c,56,30,6,5,'#8bc7e0',ink,2);ell(c,72,30,6,5,'#8bc7e0',ink,2)}
+  else{rr(c,44,28,40,6,3,'#c9b27a');const rx=side?(dir===2?44:84):84;wash(c,[[rx,32],[rx+10,24],[rx+10,40]],'#e0584f',ink,2);wash(c,[[rx,32],[rx-10,24],[rx-10,40]],'#e0584f',ink,2);ell(c,rx,32,4,4,'#c0392f',ink,1.5)}
+  c.restore();
+}
+function bakeSheet(av){
+  const rows=ANIM_KEYS.length*4,cv=document.createElement('canvas');cv.width=CW*4;cv.height=CH*rows;const c=cv.getContext('2d');
+  ANIM_KEYS.forEach((a,ai)=>{for(let d=0;d<4;d++)for(let f=0;f<ANIMS[a];f++){c.save();c.translate(f*CW,(ai*4+d)*CH);
+    if(d===3){c.translate(CW,0);c.scale(-1,1);drawChar(c,av,2,a,f)}else drawChar(c,av,d,a,f);c.restore()}});
+  return cv}
+let SHEETS=null;
+const IMGS=['boy','girl','cat'].map(k=>{const i=new Image();i.src='img/'+k+'.png';return i});
+const WALK=['boyw','girlw','catw'].map(k=>['a','b'].map(s=>{const i=new Image();i.src='img/'+k+'_'+s+'.png';return i}));
+function figure(c,im,x,y,h,t,moving,flip,run,alpha,idx){
+  const wk=idx!=null&&moving?WALK[idx]:null;let img=im;
+  if(wk&&wk[0].complete&&wk[0].naturalWidth){img=wk[(Math.abs(Math.floor((+t||0)*(run?5:3.6)))%2)|0]||im}
+  const w=img.naturalWidth*h/img.naturalHeight,ph=t*(run?5:3.6)*Math.PI,b=moving?Math.abs(Math.sin(ph))*h*.04:Math.sin(t*2.2)*h*.01,sq=moving?1+Math.cos(ph*2)*.012:1+Math.sin(t*2.2)*.012;
+  c.save();c.translate(x,y+4);if(alpha!=null)c.globalAlpha=alpha;c.scale((flip?-1:1),sq);c.drawImage(img,-w/2,-h-b,w,h);c.restore();c.globalAlpha=1}
+function sprite(c,av,anim,dir,frame,x,y,scale,alpha,fl){
+  const im=IMGS[av];
+  if(im&&im.complete&&im.naturalWidth){const mv=anim==='walk'||anim==='run',ch=anim==='cheer'||anim==='power';ell(c,x,y+2,32*scale,8*scale,'#2f5f6630');figure(c,im,x,y,118*scale,performance.now()/1000,mv,!!fl,anim==='run',alpha,av);return}
+  if(false&&im&&im.complete&&im.naturalWidth){const m=ANIMMAP[anim]||ANIMMAP.idle,f=m[1][Math.floor(frame)%m[1].length],S=AT/58*scale*2.15,flip=fl!==undefined?fl:dir===2;
+    if(alpha!=null)c.globalAlpha=alpha;c.save();c.translate(x,y+6*scale);if(flip)c.scale(-1,1);c.drawImage(im,f*AT,m[0]*AT,AT,AT,-58*scale*1.1,-58*scale*2.15+0,58*scale*2.15,58*scale*2.15);c.restore();c.globalAlpha=1;return}
+  spriteOld(c,av,anim,dir,frame,x,y,scale,alpha)}
+function spriteOld(c,av,anim,dir,frame,x,y,scale,alpha){const s=SHEETS[av],ai=ANIM_KEYS.indexOf(anim),f=Math.floor(frame)%ANIMS[anim];
+  if(alpha!=null)c.globalAlpha=alpha;c.drawImage(s,f*CW,(ai*4+dir)*CH,CW,CH,x-CW*scale/2,y-134*scale,CW*scale,CH*scale);c.globalAlpha=1}
+/* Comel si kucing (dilukis terus) */
+function drawCat(c,x,y,s,face,t,mood){
+  const im=IMGS[2];
+  if(im.complete&&im.naturalWidth){ell(c,x,y+2,22*s,6*s,'#2f5f6630');figure(c,im,x,y,56*s,t,mood==='walk',face<0,false,null,2);return}
+  if(false&&im.complete&&im.naturalWidth){const row=mood==='walk'?[1,[0,1,2,3,4,5,6,7],10]:[2,[1,2,3],4],f=row[1][Math.floor(t*row[2])%row[1].length],sz=58*s*1.5;c.save();c.translate(x,y+4);if(face<0)c.scale(-1,1);c.drawImage(im,f*AT,row[0]*AT,AT,AT,-sz*.5,-sz+2,sz,sz);c.restore();return}
+  drawCatOld(c,x,y,s,face,t,mood)}
+function drawCatOld(c,x,y,s,face,t,mood){
+  c.save();c.translate(x,y);c.scale(face*s,s);const ink='#6b3d1c',bob=Math.sin(t*8)*(mood==='walk'?2.5:0.8)+(mood==='cheer'?-Math.abs(Math.sin(t*6))*10:0);c.translate(0,bob);
+  ell(c,0,2,26,6,'#2f5f6633');
+  c.strokeStyle='#f4a15b';c.lineWidth=9;c.lineCap='round';c.beginPath();c.moveTo(-18,-14);c.quadraticCurveTo(-36,-20+Math.sin(t*5)*6,-34,-40);c.stroke();
+  ell(c,0,-16,22,15,'#f4a15b',ink,2.5);ell(c,4,-12,12,9,'#fff');
+  rr(c,6,-12,9,12,4,'#fff',ink,2);rr(c,-14,-8,9,10,4,'#fff',ink,2);
+  wash(c,[[8,-38],[12,-52],[22,-40]],'#f4a15b',ink,2.2);wash(c,[[22,-40],[30,-50],[34,-34]],'#f4a15b',ink,2.2);
+  ell(c,20,-30,17,15,'#f4a15b',ink,2.5);ell(c,26,-24,8,6,'#fff');
+  ell(c,25,-34,2.4,3.2,ink);ell(c,34,-31,2.2,3,ink);ell(c,30,-27,2,1.6,'#e0584f');
+  ell(c,15,-46,13,4.5,'#e6d3a8',ink,2.2);rr(c,9,-58,13,13,6,'#e6d3a8',ink,2.2);
+  wash(c,[[34,-40],[41,-45],[41,-35]],'#e0584f',ink,1.6);
+  c.restore()}
+/* ======================================================================
+   DUNIA / ARENA
+   ====================================================================== */
+const ARENAS={
+ pen:{name:'Mod Peneroka',sub:'Penjaga sedikit dan perlahan, petunjuk tanpa had.',hints:Infinity},
+ det:{name:'Mod Detektif',sub:'Tiga lorong dengan fokus berbeza. Penjaga lebih pantas, petunjuk terhad.',hints:5}
+};
+const AI={};['tb','tr','tk','portal','g_cube','g_pyr','g_ball','g_hex','arena'].forEach(k=>{const i=new Image();i.src='img/'+k+(k==='arena'?'.jpg':'.png');AI[k]=i});
+const ok=i=>i&&i.complete&&i.naturalWidth;
+function drawImgB(c,im,x,y,h,alpha,flip){if(!ok(im))return;const w=im.naturalWidth*h/im.naturalHeight;c.save();if(alpha!=null)c.globalAlpha=alpha;c.translate(x,y);if(flip)c.scale(-1,1);c.drawImage(im,-w/2,-h,w,h);c.restore();c.globalAlpha=1}
+function buildWorld(mode){
+  const W={mode,W:1280,H:720,towers:[],guards:[],trees:[],rocks:[],rects:[],paths:[],decor:[]};
+  const LY=[288,392,516];W.lanes=LY;W.base={x:250,y:392};W.portal={x:640,y:392};W.palace={x:640,y:172};
+  const T=(id,topic,x,y,route)=>({id,topic,x,y,hp:100,cap:false,route});
+  const TX=1130;
+  W.towers=[T('prisma','prisma',TX,LY[0]+34,[[330,LY[0]],[TX-90,LY[0]]]),T('poligon','poligon',TX,LY[1]+34,[[330,LY[1]],[TX-90,LY[1]]]),T('simetri','simetri',TX,LY[2]+34,[[330,LY[2]],[TX-90,LY[2]]]),T('kristal','kristal',930,215,[[930,392],[930,260]])];
+  LY.forEach((y,i)=>W.decor.push({x:120,y:y+34,decor:true,topic:['prisma','poligon','simetri'][i]}));
+  LY.forEach(y=>W.paths.push({p:[[100,y],[1180,y]],w:50}));
+  const g=(type,x,y,pts)=>({type,x,y,home:pts.map(p=>({x:p[0],y:p[1]})),i:0,stun:0,t:Math.random()*5});
+  if(mode==='pen')W.guards=[g('ball',560,392,[[480,392],[800,392]]),g('cone',820,288,[[700,288],[960,288]]),g('pyr',760,516,[[620,516],[960,516]])];
+  else W.guards=[g('ball',560,288,[[470,288],[820,288]]),g('cone',900,288,[[760,288],[1000,288]]),g('pyr',800,392,[[720,392],[1000,392]]),g('poly',440,392,[[380,392],[560,392]]),g('ball',560,516,[[470,516],[820,516]]),g('poly',900,516,[[780,516],[1010,516]])];
+  return W}
+function renderBackground(W){return AI.arena}
+
+/* ======================================================================
+   PERMAINAN
+   ====================================================================== */
+const cv=$('cv'),cx=cv.getContext('2d');
+let G=null,W=null,BG=null,cam={x:0,y:0},zoom=1,keys={},joy={x:0,y:0},DPR=1,last=0,raf=0,fx=[],T0=0;
+const sel={av:0,mode:'pen',play:'solo'};
+const PR=20,PSPEED=210;
+function setHearts(){const n=G.hearts;$('hHr').innerHTML=[0,1,2].map(i=>`<svg viewBox="0 0 24 24"><path d="M12 21s-8-5.2-8-11a4.6 4.6 0 018-3 4.6 4.6 0 018 3c0 5.800-8 11-8 11z" fill="${i<n?'#e0584f':'#e3ece8'}" stroke="${i<n?'#a93a33':'#b9cfc6'}" stroke-width="1.5"/></svg>`).join('')}
+function fmt(t){t=Math.floor(t);return String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0')}
+function hud(){
+  if(G.needKr===undefined)G.needKr=0;
+  {const open3=W.towers.slice(0,3).every(t=>t.cap);G.needPortal=open3&&!G.ult&&!W.towers[3].cap;$('gAct').classList.toggle('ready',W.towers.every(t=>t.cap)&&dist(G.p,W.palace)<150);
+   if(G.needPortal&&!G.told){G.told=1;G.hintTarget=W.portal;G.hintArrow=12;comel('3 menara siap! Pergi ke tengah Portal AR, kemudian tekan kubus biru.',9000)}
+   if(G.ult&&!W.towers[3].cap&&!G.told2){G.told2=1;G.hintTarget=W.towers[3];G.hintArrow=12;comel('Ultimate AR siap! Pergi ke Menara Kristal ungu dan tekan Ultimate AR.',9000)}
+   if(W.towers.every(t=>t.cap)&&!G.told3){G.told3=1;G.hintTarget=W.palace;G.hintArrow=12;comel('Semua menara ditawan! Pergi ke Istana Geometri dan tekan Masuk Istana.',9000)}}
+
+  if($('game').classList.contains('compact')!==(innerHeight<470))$('game').classList.toggle('compact',innerHeight<470);
+  $('hScore').textContent=G.score;$('hTowers').textContent=W.towers.filter(t=>t.cap).length+'/4';$('hLv').textContent='Thp '+lvlOf(profile.xp);$('hTime').textContent=fmt(G.time);
+  $('eb').firstElementChild.style.width=G.energy+'%';
+  $('gCombo').classList.toggle('ready',G.comboReady);$('gCombo').disabled=!G.comboReady;
+  $('gUlt').classList.toggle('ready',G.ult&&!W.towers[3].cap);$('gUlt').disabled=!(G.ult&&!W.towers[3].cap);
+  $('hintLbl').textContent=ARENAS[W.mode].hints===Infinity?'Petunjuk':'Petunjuk '+G.hintsLeft;
+  const ctx=context();$('actLbl').textContent=ctx.label;$('gAct').disabled=!ctx.kind;
+  const t3=W.towers.slice(0,3).every(t=>t.cap),k=W.towers[3].cap,all=t3&&k;
+  const M=[[t3,'Tawan menara Prisma, Poligon dan Simetri'],[k,'Dapatkan Ultimate AR di Portal AR dan tawan Menara Kristal'],[false,'Masuk ke Istana Geometri']];
+  const key=M.map(m=>m[0]?1:0).join('');if(G.mkey!==key){G.mkey=key;$('mlist').innerHTML=M.map(m=>`<div class="mi ${m[0]?'ok':''}"><i></i><span>${m[1]}</span></div>`).join('')}
+  if(G.play==='team'){$('tH').textContent='Hijau '+G.team[0];$('tU').textContent='Ungu '+G.team[1];$('tH').classList.toggle('on',G.turn===0);$('tU').classList.toggle('on',G.turn===1)}
+}
+function startGame(){
+  profile.games++;saveProfile();
+  W=buildWorld(sel.mode);BG=renderBackground(W);
+  G={mode:sel.mode,play:sel.play,hearts:3,energy:0,score:0,streak:0,best:0,comboReady:false,ult:false,shield:0,inv:0,ok:0,tot:0,first:0,ar:0,nocam:0,team:[0,0],turn:0,
+     p:{x:W.base.x+70,y:W.base.y,dir:0,anim:'idle',fr:0,moving:false},cat:{x:W.base.x+30,y:W.base.y+30,face:1,t:0},
+     checkpoint:{x:W.base.x+70,y:W.base.y},minions:[],spawn:3,time:0,mkey:'',paused:false,seen:{},hintsLeft:ARENAS[sel.mode].hints,hintArrow:0,portalVisits:0,over:false};
+  fx=[];cam.x=G.p.x;cam.y=G.p.y;
+  show('game');$('teamhud').style.display=G.play==='team'?'flex':'none';$('pImg').src=sel.av?'img/girl.png':'img/boy.png';
+  $('hPn').textContent=profile.name;setHearts();hud();resize();
+  comel('Hai, '+profile.name+'! Dekati menara dan tekan Kuasa Geometri.',6000);
+  cancelAnimationFrame(raf);last=performance.now();T0=0;raf=requestAnimationFrame(loop);
+}
+function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id));if(id!=='game'){cancelAnimationFrame(raf)}}
+function resize(){$('game').classList.toggle('compact',innerHeight<470);DPR=Math.min(window.devicePixelRatio||1,1.75);const w=innerWidth,h=innerHeight;cv.width=w*DPR;cv.height=h*DPR;zoom=clamp(Math.min(w/1050,h/600),.5,1.4)}
+addEventListener('resize',()=>{if($('game').classList.contains('on'))resize()});
+let comelTimer=0;
+function comel(t,ms){const e=$('cbubble');e.style.display='flex';e.lastElementChild.textContent=t;clearTimeout(comelTimer);comelTimer=setTimeout(()=>e.style.display='none',ms||4500)}
+const portalCentre=()=>({x:W.portal.x,y:W.portal.y+10});
+const atPortal=()=>dist(G.p,portalCentre())<62;
+function context(){
+  if(!G)return{};const p=G.p;
+  if(atPortal())return{kind:null,label:'Tekan kubus'};
+  if(!W.towers[3].cap&&!G.ult&&dist(p,W.towers[3])<200)return{kind:'portal',label:'Cabaran Ultimate'};
+  if(dist(p,W.palace)<150&&W.towers.every(t=>t.cap))return{kind:'palace',label:'Masuk Istana'};
+  return{kind:null,label:'Interaksi'}}
+const nearTower=r=>{let b=null,bd=1e9;W.towers.forEach(t=>{if(t.cap)return;const d=dist(G.p,t);if(d<bd){bd=d;b=t}});return b&&bd<(r||260)?b:null};
+const CHAL_R=240;
+function pickQ(topic){
+  const cats=TOPIC_CATS[topic]||[].concat(...Object.values(TOPIC_CATS));
+  let pool=QUESTIONS.filter(q=>cats.includes(q.cat)&&!G.seen[q.id]);
+  if(!pool.length){QUESTIONS.forEach(q=>{if(cats.includes(q.cat))delete G.seen[q.id]});pool=QUESTIONS.filter(q=>cats.includes(q.cat))}
+  const q=pool[Math.random()*pool.length|0];G.seen[q.id]=1;return q}
+function teamLabel(){return G.play==='team'?(G.turn===0?'Pasukan Hijau':'Pasukan Ungu'):''}
+function award(first,topic){
+  G.tot++;profile.tot++;
+  if(first){G.ok++;G.first++;profile.ok++;profile.xp+=10;G.score+=10;G.streak++;if(G.streak>G.best)G.best=G.streak;if(G.best>profile.best)profile.best=G.best;if(G.play==='team')G.team[G.turn]+=10;
+    if(topic&&TOPIC_CATS[topic])profile.cat[topic]=(profile.cat[topic]||0)+1;
+    if(G.streak>=3&&!G.comboReady){G.comboReady=true;comel('Tiga betul berturut-turut! Kuasa Kombo sedia.',4500)}}
+  else{G.streak=0;G.ok++;profile.xp+=4;G.score+=5;if(G.play==='team')G.team[G.turn]+=5;if(topic&&TOPIC_CATS[topic])profile.cat[topic]=(profile.cat[topic]||0)+.5}
+  G.energy+=first?25:15;if(G.energy>=100){G.energy=0;if(G.hearts<3){G.hearts++;setHearts();comel('Tenaga penuh! Satu hati dipulihkan.',3500)}else{G.score+=20;comel('Tenaga penuh! Bonus 20 markah.',3500)}}
+  saveProfile()}
+function usePower(){
+  if(!G||G.paused||G.over)return;
+  {const k=W.towers[3];if(!k.cap&&dist(G.p,k)<220){
+    if(G.ult){comel('Ultimate sudah siap! Tekan butang merah Ultimate AR.',5000);return}
+    G.paused=true;msg('Menara Kristal','Menara ini perlu Ultimate AR. Jawab satu cabaran Portal AR atau 3D untuk mendapatkannya. Tekan Teruskan.',()=>{G.paused=false;openPortal()});return}}
+  const tw=nearTower();const topic=tw?tw.topic==='kristal'?['prisma','poligon','simetri'][Math.random()*3|0]:tw.topic:['prisma','poligon','simetri'][Math.random()*3|0];
+  const q=pickQ(topic);
+  ask(q,{label:tw?TOPIC_NAME[tw.topic]:'Kuasa Geometri',onDone:(first)=>{
+    award(first,topic);
+    if(G.play==='team')G.turn=1-G.turn;
+    pulse(first?1:.7);
+    const t2=nearTower(CHAL_R);
+    if(t2&&t2.topic!=='kristal')hitTower(t2,first?34:26);
+    else if(t2)comel('Menara Kristal memerlukan Ultimate AR. Pergi ke Portal AR.',5000);
+    else comel('Kuasa dilepaskan! Dekati menara untuk mengurangkan tenaganya.',4500);
+    hud()}})}
+function pulse(k){const p=G.p;fx.push({k:'ring',x:p.x,y:p.y,r:20,max:300,life:.8,col:'#8f77c9'});fx.push({k:'ring',x:p.x,y:p.y,r:10,max:220,life:.6,col:'#8bc7e0'});snd('pulse');
+  G.p.anim='power';G.p.fr=0;G.p.pt=.7;
+  W.guards.forEach(g=>{if(dist(g,p)<250){g.stun=9;for(let i=0;i<8;i++)fx.push({k:'mote',x:g.x,y:g.y,vx:rnd(-40,40),vy:rnd(-90,-30),life:1.2,col:'#fff'})}})}
+function hitTower(t,d){t.hp=Math.max(0,t.hp-d);fx.push({k:'text',x:t.x,y:t.y-90,txt:'-'+d,life:1,col:'#6d56a8'});
+  if(t.hp<=0)capture(t);else comel(TOPIC_NAME[t.topic]+': tenaga tinggal '+t.hp+'.',3000)}
+function capture(t){t.cap=true;t.hp=0;G.score+=50;profile.xp+=20;profile.towers++;G.checkpoint={x:t.x,y:t.y+90};snd('cap');
+  for(let i=0;i<26;i++)fx.push({k:'petal',x:t.x+rnd(-50,50),y:t.y-60,vx:rnd(-60,60),vy:rnd(-140,-40),life:rnd(1.2,2.2),col:['#f7d6d9','#bfe3c2','#e2d9f1','#f6d77a'][i%4]});
+  saveProfile();const n=W.towers.filter(x=>x.cap).length;
+  comel(n===4?'Semua menara ditawan! Pergi ke Istana Geometri.':TOPIC_NAME[t.topic]+' kini milik kerajaan!',5500)}
+function useCombo(){
+  if(!G.comboReady||G.paused)return;G.comboReady=false;G.streak=0;G.shield=10;G.score+=15;
+  fx.push({k:'ring',x:G.p.x,y:G.p.y,r:20,max:380,life:1,col:'#f3c65f'});snd('ult');
+  const t=nearTower(CHAL_R);if(t&&t.topic!=='kristal')hitTower(t,60);else comel('Perisai aktif 10 saat. Bintang tambahan diperoleh!',4000);
+  G.p.anim='cheer';G.p.fr=0;G.p.pt=.9;hud()}
+function useUlt(){
+  if(!G.ult||G.paused)return;const k=W.towers[3];
+  if(dist(G.p,k)>CHAL_R){comel('Bawa Ultimate ke Menara Kristal dahulu.',4000);return}
+  G.ult=false;snd('ult');fx.push({k:'ring',x:k.x,y:k.y,r:20,max:420,life:1.2,col:'#b9a2e6'});capture(k);hud()}
+function interact(){
+  const c=context();
+  if(c.kind==='portal')openPortal();
+  else if(c.kind==='palace')winGame();
+  else comel('Dekati portal di tengah arena atau Istana Geometri.',3500)}
+function hint(){
+  if(G.paused)return;if(G.hintsLeft<=0){comel('Petunjuk sudah habis. Cuba teroka dahulu.',3500);return}
+  if(G.hintsLeft!==Infinity)G.hintsLeft--;
+  let tgt,txt;const tw=W.towers;
+  const open=tw.slice(0,3).filter(t=>!t.cap).sort((a,b)=>dist(G.p,a)-dist(G.p,b));
+  if(open.length){tgt=open[0];txt='Pergi ke '+TOPIC_NAME[tgt.topic]+'. Tekan Kuasa Geometri berdekatan menara.'}
+  else if(!tw[3].cap&&!G.ult){tgt=W.portal;txt='Berdiri di tengah Portal AR, kemudian tekan kubus biru untuk mendapat Ultimate AR.'}
+  else if(!tw[3].cap){tgt=tw[3];txt='Bawa Ultimate AR ke Menara Kristal.'}
+  else{tgt=W.palace;txt='Masuk ke Istana Geometri!'}
+  G.hintTarget=tgt;G.hintArrow=5;comel(txt,5500);hud()}
+function die(){G.hearts=3;setHearts();G.p.x=G.checkpoint.x;G.p.y=G.checkpoint.y;G.inv=3;G.streak=0;comel('Tidak mengapa! Kemajuan masih ada. Mari cuba lagi.',5000)}
+function winGame(){G.over=true;profile.wins++;if(!profile.badges.includes('Penjaga Geometri'))profile.badges.push('Penjaga Geometri');profile.xp+=60;snd('win');BADGES.forEach(b=>{if(b[2](profile)&&!profile.badges.includes(b[0]))profile.badges.push(b[0])});saveProfile();showVictory()}
+/* ---------- kemas kini ---------- */
+function blockPush(o,r){
+  for(const t of W.trees){const dx=o.x-t.x,dy=o.y-(t.y+t.r*.3),d=Math.hypot(dx,dy),m=r+t.r*.5;if(d<m&&d>0){o.x=t.x+dx/d*m;o.y=t.y+t.r*.3+dy/d*m}}
+  for(const k of W.rects){const nx=clamp(o.x,k.x,k.x+k.w),ny=clamp(o.y,k.y,k.y+k.h),dx=o.x-nx,dy=o.y-ny,d=Math.hypot(dx,dy);if(d<r){if(d>0){o.x=nx+dx/d*r;o.y=ny+dy/d*r}else o.x=k.x-r}}
+  o.x=clamp(o.x,r+10,W.W-r-10);o.y=clamp(o.y,o.hasOwnProperty('type')?200:170,W.H-r-6)}
+function update(dt){
+  const p=G.p;T0+=dt;G.time+=dt;
+  let ix=(keys.ArrowRight||keys.d||keys.D?1:0)-(keys.ArrowLeft||keys.a||keys.A?1:0)||joy.x,iy=(keys.ArrowDown||keys.s||keys.S?1:0)-(keys.ArrowUp||keys.w||keys.W?1:0)||joy.y;
+  const m=Math.hypot(ix,iy);if(m>1){ix/=m;iy/=m}
+  p.moving=m>.12;
+  if(p.moving){p.x+=ix*PSPEED*dt;p.y+=iy*PSPEED*dt;p.dir=Math.abs(ix)>Math.abs(iy)?(ix<0?2:3):(iy<0?1:0);if(ix<-.1)p.fl=true;else if(ix>.1)p.fl=false;blockPush(p,PR)}
+  if(p.pt>0){p.pt-=dt}else p.anim=!p.moving?'idle':(m>.88?'run':'walk');
+  p.fr+=dt*(p.anim==='idle'?2.5:p.anim==='run'?11:p.anim==='walk'?8:p.anim==='power'?5:5);
+  if(G.inv>0)G.inv-=dt;if(G.shield>0)G.shield-=dt;
+  /* Comel mengikut */
+  const c=G.cat,dx=p.x-c.x-(p.dir===3?-50:50)*(p.dir>=2?1:0),dy=p.y-c.y+(p.dir<2?30:0),d=Math.hypot(dx,dy);c.t+=dt;c.mv=d>14;if(d>14){const s=Math.min(d*3.2,300);c.x+=dx/d*s*dt;c.y+=dy/d*s*dt;if(Math.abs(dx)>6)c.face=dx>0?1:-1}
+  /* penjaga */
+  const sp=G.mode==='pen'?{p:40,c:55}:{p:66,c:105};
+  W.guards.forEach(g=>{g.t+=dt;
+    if(g.stun>0){g.stun-=dt;return}
+    const dp=dist(g,p),safe=dist(p,W.base)<130;
+    let tx,ty,s=sp.p;
+    if(dp<190&&!safe){tx=p.x;ty=p.y;s=sp.c}else{const h=g.home[g.i];tx=h.x;ty=h.y;if(Math.hypot(tx-g.x,ty-g.y)<20)g.i=(g.i+1)%g.home.length}
+    const ddx=tx-g.x,ddy=ty-g.y,dd=Math.hypot(ddx,ddy)||1;g.x+=ddx/dd*s*dt;g.y+=ddy/dd*s*dt;blockPush(g,22);
+    if(dp<40&&G.inv<=0&&G.shield<=0){G.hearts--;G.inv=2;snd('hit');setHearts();const kx=(p.x-g.x)/(dp||1),ky=(p.y-g.y)/(dp||1);p.x+=kx*60;p.y+=ky*60;blockPush(p,PR);
+      fx.push({k:'text',x:p.x,y:p.y-80,txt:'Aduh!',life:1,col:'#e0584f'});comel('Penjaga terlalu hampir! Guna Kuasa Geometri untuk menghentikannya.',4500);
+      if(G.hearts<=0)die()}});
+  /* pembantu kristal */
+  G.spawn-=dt;if(G.spawn<=0){G.spawn=G.mode==='pen'?9:7;const open=W.towers.filter(t=>!t.cap&&t.topic!=='kristal');if(open.length){const t=open[Math.random()*open.length|0];G.minions.push({x:W.base.x,y:W.base.y+rnd(-20,20),t,i:0,col:TOPIC_COL[t.topic],ph:Math.random()*6})}}
+  G.minions.forEach(m=>{const tg=m.i<m.t.route.length?{x:m.t.route[m.i][0],y:m.t.route[m.i][1]}:m.t;const dx=tg.x-m.x,dy=tg.y-m.y,d=Math.hypot(dx,dy);if(d<16){m.i++;if(m.i>m.t.route.length)m.done=true}else{m.x+=dx/d*105*dt;m.y+=dy/d*105*dt}m.ph+=dt*6;
+    if(m.done){if(!m.t.cap&&m.t.hp>14){m.t.hp=Math.max(14,m.t.hp-3);fx.push({k:'text',x:m.t.x,y:m.t.y-80,txt:'-3',life:.8,col:'#4f9d82'})}}});
+  G.minions=G.minions.filter(m=>!m.done&&!m.t.cap);
+  /* kesan */
+  fx.forEach(f=>{f.life-=dt;if(f.k==='ring')f.r+=(f.max-f.r)*Math.min(1,dt*4);else if(f.k==='mote'||f.k==='petal'){f.x+=f.vx*dt;f.y+=f.vy*dt;f.vy+=(f.k==='petal'?90:10)*dt}else if(f.k==='text')f.y-=30*dt});
+  fx=fx.filter(f=>f.life>0);
+  if(G.hintArrow>0)G.hintArrow-=dt;
+  /* kamera */
+  cam.x+=(p.x-cam.x)*Math.min(1,dt*6);cam.y+=(p.y-cam.y)*Math.min(1,dt*6);
+  hudT=(hudT||0)+dt;if(hudT>.15){hudT=0;hud()}}
+let hudT=0;
+/* ---------- lukisan ---------- */
+function drawTower(c,t,time){
+  const col=(t.decor||t.cap)?'#8bc7e0':'#f0838a',dk=shade(col,.72);
+  ell(c,t.x,t.y+34,56,18,'#2f5f6626');
+  rr(c,t.x-46,t.y+4,92,34,10,'#d7d2c4','#8f8a7a',3);rr(c,t.x-34,t.y-14,68,24,8,'#e6e1d3','#8f8a7a',3);
+  const bob=Math.sin(time*2+t.x)*4;
+  c.save();c.translate(t.x,t.y-54+bob);
+  wash(c,[[0,-70],[30,-30],[22,36],[-22,36],[-30,-30]],col,dk,3);
+  wash(c,[[0,-70],[30,-30],[0,-20]],shade(col,1.15),dk,2);wash(c,[[0,-20],[30,-30],[22,36],[0,36]],shade(col,.9),dk,2);
+  c.globalAlpha=.55;c.fillStyle='#fff';c.beginPath();c.moveTo(-14,-36);c.lineTo(-8,-20);c.lineTo(-16,10);c.lineTo(-22,-20);c.fill();c.globalAlpha=1;
+  /* simbol */
+  c.strokeStyle='#fff';c.fillStyle='#ffffffcc';c.lineWidth=3;
+  if(t.topic==='prisma'){c.beginPath();c.moveTo(-9,10);c.lineTo(0,-6);c.lineTo(9,10);c.closePath();c.fill()}
+  else if(t.topic==='poligon'){c.beginPath();ngon(6,0,2,10,0).forEach((p,i)=>i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]));c.closePath();c.fill()}
+  else if(t.topic==='simetri'){c.beginPath();c.arc(-4,2,9,Math.PI/2,Math.PI*1.5);c.fill();c.setLineDash([3,3]);c.beginPath();c.moveTo(0,-12);c.lineTo(0,16);c.stroke();c.setLineDash([])}
+  else{c.beginPath();c.moveTo(0,-10);c.lineTo(9,2);c.lineTo(0,14);c.lineTo(-9,2);c.closePath();c.fill()}
+  c.restore();
+  if(t.cap&&!t.decor){c.fillStyle='#e0584f';c.fillRect(t.x+36,t.y-90,4,64);wash(c,[[t.x+40,t.y-90],[t.x+72,t.y-80],[t.x+40,t.y-68]],'#5db58a','#3f8f68',2)}
+  else if(!t.decor){rr(c,t.x-42,t.y-140,84,12,6,'#fff','#8f8a7a',2);rr(c,t.x-40,t.y-138,Math.max(0,80*t.hp/100),8,4,'#e0584f');c.fillStyle='#24474d';c.font='15px Jua';c.textAlign='center';c.fillText(TOPIC_NAME[t.topic].replace('Menara ',''),t.x,t.y-148)}
+}
+function drawPortal(c,p,time){
+  ell(c,p.x,p.y+46,78,20,'#2f5f6626');
+  rr(c,p.x-70,p.y-10,26,60,8,'#d7d2c4','#8f8a7a',3);rr(c,p.x+44,p.y-10,26,60,8,'#d7d2c4','#8f8a7a',3);
+  c.beginPath();c.arc(p.x,p.y-8,70,Math.PI,0);c.lineWidth=26;c.strokeStyle='#d7d2c4';c.stroke();c.lineWidth=3;c.strokeStyle='#8f8a7a';c.beginPath();c.arc(p.x,p.y-8,83,Math.PI,0);c.stroke();c.beginPath();c.arc(p.x,p.y-8,57,Math.PI,0);c.stroke();
+  const g=c.createRadialGradient(p.x,p.y+10,5,p.x,p.y+10,60);g.addColorStop(0,'#f2ecff');g.addColorStop(.6,'#b9a2e6');g.addColorStop(1,'#8bc7e0');
+  c.beginPath();c.moveTo(p.x-44,p.y+48);c.lineTo(p.x-44,p.y-8);c.arc(p.x,p.y-8,44,Math.PI,0);c.lineTo(p.x+44,p.y+48);c.closePath();c.fillStyle=g;c.globalAlpha=.9;c.fill();c.globalAlpha=1;
+  c.strokeStyle='#fff';c.lineWidth=3;for(let i=0;i<3;i++){c.globalAlpha=.7;c.beginPath();c.ellipse(p.x,p.y+14,10+i*10+Math.sin(time*2+i)*3,16+i*10,0,0,7);c.stroke()}c.globalAlpha=1;
+  [[-60,-60],[60,-60],[0,-92]].forEach((q,i)=>{wash(c,[[p.x+q[0],p.y+q[1]-14],[p.x+q[0]+9,p.y+q[1]],[p.x+q[0],p.y+q[1]+14],[p.x+q[0]-9,p.y+q[1]]],['#f1a9bd','#9bdcc0','#8bc7e0'][i],'#6d56a8',2)});
+  c.fillStyle='#24474d';c.font='18px Jua';c.textAlign='center';c.fillText('Portal AR',p.x,p.y+78)}
+function drawPalace(c,p,on,time){
+  ell(c,p.x,p.y+60,120,26,'#2f5f6626');const wall=on?'#f4e8f3':'#d4d6d4',roof=on?'#b9a2e6':'#a8aaa9';
+  rr(c,p.x-90,p.y-30,180,86,8,wall,'#8f8a7a',3);
+  [-90,60].forEach(x=>{rr(c,p.x+x,p.y-80,30,136,6,wall,'#8f8a7a',3);wash(c,[[p.x+x-6,p.y-80],[p.x+x+15,p.y-124],[p.x+x+36,p.y-80]],roof,'#6d56a8',3)});
+  rr(c,p.x-30,p.y-62,60,118,6,wall,'#8f8a7a',3);wash(c,[[p.x-38,p.y-62],[p.x,p.y-116],[p.x+38,p.y-62]],roof,'#6d56a8',3);
+  c.beginPath();c.moveTo(p.x-20,p.y+56);c.lineTo(p.x-20,p.y+14);c.arc(p.x,p.y+14,20,Math.PI,0);c.lineTo(p.x+20,p.y+56);c.closePath();c.fillStyle=on?'#f6d77a':'#8f8a7a';c.fill();c.strokeStyle='#6b5a2a';c.lineWidth=3;c.stroke();
+  if(on){c.strokeStyle='#b9a2e6';c.lineWidth=4;c.globalAlpha=.5+.3*Math.sin(time*3);c.beginPath();c.ellipse(p.x,p.y-10,130,100,0,0,7);c.stroke();c.globalAlpha=1}
+  c.fillStyle='#24474d';c.font='18px Jua';c.textAlign='center';c.fillText('Istana Geometri',p.x,p.y+88)}
+function drawGuard(c,g,time){
+  const st=g.stun>0;c.save();c.translate(g.x,g.y);if(st)c.globalAlpha=.4+.15*Math.sin(time*6);
+  const bob=g.type==='ball'?-Math.abs(Math.sin(g.t*4))*26:Math.sin(g.t*3)*3;ell(c,0,26,26-bob*.2,8,'#2f5f6633');c.translate(0,bob);
+  const eye=(x,y)=>{ell(c,x,y,4,5,'#fff','#4b3a2a',1.5);ell(c,x,y+1,2,2.6,'#4b3a2a')};
+  if(g.type==='ball'){sphere(c,0,0,26,'#f1a9bd');eye(-9,-4);eye(9,-4)}
+  else if(g.type==='cone'){wash(c,[[0,-34],[-27,24],[27,24]],'#f4b183','#c07a48',3);ell(c,0,24,27,8,'#f4b183','#c07a48',3);eye(-8,0);eye(8,0)}
+  else if(g.type==='pyr'){wash(c,[[0,-34],[-30,22],[10,30]],'#f6d77a','#c9a13a',3);wash(c,[[0,-34],[10,30],[32,16]],'#e3c25f','#c9a13a',3);eye(-9,6);eye(3,10)}
+  else{wash(c,ngon(6,0,0,28,0),'#9bdcc0','#4f9d82',3);eye(-9,-3);eye(9,-3)}
+  c.strokeStyle='#4b3a2a';c.lineWidth=2;c.beginPath();c.arc(0,g.type==='cone'?9:6,5,.2,Math.PI-.2);c.stroke();
+  c.restore();if(st){c.fillStyle='#6d56a8';c.font='20px Jua';c.textAlign='center';c.fillText('zzz',g.x+22,g.y-34+Math.sin(time*3)*3)}}
+function drawMinion(c,m){c.save();c.translate(m.x,m.y+Math.sin(m.ph)*3);wash(c,[[0,-14],[9,-2],[0,12],[-9,-2]],m.col,shade(m.col,.65),2);c.restore()}
+let RS={s:1,tx:0,ty:0};
+function sc(x,y,k,f){cx.save();cx.translate(x,y);cx.scale(k,k);cx.translate(-x,-y);f();cx.restore()}
+function render(time){
+  const w=cv.width,h=cv.height;cx.setTransform(1,0,0,1,0,0);cx.fillStyle='#bfe3b8';cx.fillRect(0,0,w,h);
+  const s=Math.max(w/W.W,h/W.H);
+  const tx=clamp(w/2-cam.x*s,w-W.W*s,0),ty=clamp(h/2-cam.y*s,h-W.H*s,0);
+  RS={s,tx,ty};cx.setTransform(s,0,0,s,tx,ty);cx.drawImage(BG,0,0,W.W,W.H);
+  const items=[];
+  const GI={ball:AI.g_ball,cone:AI.g_cube,pyr:AI.g_pyr,poly:AI.g_hex};
+  W.decor.forEach(t=>items.push([t.y,()=>{ell(cx,t.x,t.y-2,30,8,'#2f5f6630');drawImgB(cx,AI.tb,t.x,t.y,104)}]));
+  W.towers.forEach(t=>items.push([t.y,()=>{ell(cx,t.x,t.y-2,40,10,'#2f5f6630');
+    const im=t.topic==='kristal'?AI.tk:(t.cap?AI.tb:AI.tr),h=t.topic==='kristal'?136:104;drawImgB(cx,im,t.x,t.y,h);
+    if(!t.cap){rr(cx,t.x-30,t.y-h-8,60,9,4,'#fff','#8f8a7a',2);rr(cx,t.x-28,t.y-h-6,Math.max(0,56*t.hp/100),5,2.5,'#e0584f');cx.fillStyle='#24474d';cx.font='13px Jua';cx.textAlign='center';cx.fillText(TOPIC_NAME[t.topic].replace('Menara ',''),t.x-62,t.y-h*.5)}}]));
+  items.push([W.portal.y+30,()=>{const a=.8+.2*Math.sin(time*2.5);ell(cx,W.portal.x,W.portal.y+4,60,14,'#2f5f6630');drawImgB(cx,AI.portal,W.portal.x,W.portal.y+8+Math.sin(time*2)*2,150);cx.fillStyle='#24474d';cx.font='16px Jua';cx.textAlign='center';cx.fillText('Portal AR',W.portal.x,W.portal.y+30);
+    const cxm=W.portal.x,cym=W.portal.y-86,d=dist(G.p,portalCentre());
+    if(atPortal()){const k=1+.12*Math.sin(time*5);cx.strokeStyle='#4a8fd8';cx.lineWidth=5;cx.globalAlpha=.9;cx.beginPath();cx.arc(cxm,cym,44*k,0,7);cx.stroke();cx.globalAlpha=.18;cx.fillStyle='#4a8fd8';cx.fill();cx.globalAlpha=1;rr(cx,cxm-52,cym-84,104,26,10,'#4a8fd8','#fff',3);cx.fillStyle='#fff';cx.font='17px Jua';cx.fillText('Tekan kubus!',cxm,cym-65)}
+    else if(d<230){rr(cx,cxm-84,cym-84,168,26,10,'#fbf1d6','#c9a966',3);cx.fillStyle='#6f4420';cx.font='15px Jua';cx.textAlign='center';cx.fillText('Berdiri di tengah portal',cxm,cym-66)}}]);
+  items.push([W.palace.y+40,()=>{const on=W.towers.every(t=>t.cap);if(on){cx.strokeStyle='#b9a2e6';cx.lineWidth=4;cx.globalAlpha=.5+.3*Math.sin(time*3);cx.beginPath();cx.ellipse(W.palace.x,W.palace.y-14,86,56,0,0,7);cx.stroke();cx.globalAlpha=1}
+    cx.fillStyle='#24474d';cx.font='15px Jua';cx.textAlign='center';cx.fillText('Istana Geometri',W.palace.x,W.palace.y+34)}]);
+  W.guards.forEach(g=>items.push([g.y,()=>{const im=GI[g.type];if(!ok(im)){drawGuard(cx,g,time);return}const bob=g.type==='ball'?-Math.abs(Math.sin(g.t*4))*14:Math.sin(g.t*3)*2;ell(cx,g.x,g.y+2,22,6,'#2f5f6630');drawImgB(cx,im,g.x,g.y+bob+4,58,g.stun>0?.45+.15*Math.sin(time*6):1,Math.cos(g.t*.7)<0);if(g.stun>0){cx.fillStyle='#6d56a8';cx.font='18px Jua';cx.textAlign='center';cx.fillText('zzz',g.x+20,g.y-52+Math.sin(time*3)*3)}}]));G.minions.forEach(m=>items.push([m.y,()=>drawMinion(cx,m)]));
+  const p=G.p;items.push([p.y,()=>{
+    if(G.shield>0){cx.globalAlpha=.7;ell(cx,p.x,p.y-48,40,54,null,'#f3c65f',4);cx.globalAlpha=.18;ell(cx,p.x,p.y-48,40,54,'#f3c65f');cx.globalAlpha=1}
+    const bl=G.inv>0&&Math.floor(G.inv*10)%2===0;sprite(cx,sel.av,p.anim,p.dir,p.fr,p.x,p.y+4,.8,bl?.45:1,!!p.fl)}]);
+  items.push([G.cat.y+1,()=>drawCat(cx,G.cat.x,G.cat.y,.85,G.cat.face,G.cat.t,G.cat.mv?'walk':'idle')]);
+  if(W.mode==='det')['Lorong 1: Lembah Prisma','Lorong 2: Hutan Poligon','Lorong 3: Sungai Simetri'].forEach((t,i)=>{const y=W.lanes[i]+36;cx.font='14px Jua';const w=cx.measureText(t).width+20;rr(cx,330-w/2+60,y-15,w,22,8,'#fbf1d6e6','#8f5a2b',2);cx.fillStyle='#4a2f12';cx.textAlign='center';cx.fillText(t,390,y);});
+  items.sort((a,b)=>a[0]-b[0]).forEach(i=>i[1]());
+  fx.forEach(f=>{
+    if(f.k==='ring'){cx.globalAlpha=Math.max(0,f.life);cx.strokeStyle=f.col;cx.lineWidth=6;cx.beginPath();cx.arc(f.x,f.y,f.r,0,7);cx.stroke();cx.globalAlpha=Math.max(0,f.life)*.15;cx.fillStyle=f.col;cx.fill();cx.globalAlpha=1}
+    else if(f.k==='mote'||f.k==='petal'){cx.globalAlpha=Math.min(1,f.life);cx.fillStyle=f.col;cx.beginPath();cx.ellipse(f.x,f.y,f.k==='petal'?6:3.5,f.k==='petal'?3.5:3.5,f.life*3,0,7);cx.fill();cx.globalAlpha=1}
+    else if(f.k==='text'){cx.globalAlpha=Math.min(1,f.life*1.5);cx.fillStyle=f.col;cx.font='26px Jua';cx.textAlign='center';cx.fillText(f.txt,f.x,f.y);cx.globalAlpha=1}});
+  if(G.hintArrow>0&&G.hintTarget){const t=G.hintTarget,a=Math.atan2(t.y-p.y,t.x-p.x),d=dist(p,t);if(d>120){cx.save();cx.translate(p.x+Math.cos(a)*70,p.y-40+Math.sin(a)*70);cx.rotate(a);cx.globalAlpha=.6+.4*Math.sin(time*8);wash(cx,[[16,0],[-9,-12],[-9,12]],'#f3c65f','#c9a13a',3);cx.restore();cx.globalAlpha=1}}}
+function drawMinimap(){}
+function loop(now){
+  if(!$('game').classList.contains('on')||!G)return;
+  const dt=Math.min(.05,(now-last)/1000);last=now;
+  if(!G.paused&&!G.over)update(dt);else{G.cat.t+=dt}
+  render(now/1000);raf=requestAnimationFrame(loop)}
+/* ---------- input ---------- */
+addEventListener('keydown',e=>{keys[e.key]=1;if(!G||!$('game').classList.contains('on')||G.paused)return;
+  if(e.key==='e'||e.key==='E'||e.key==='Enter')interact();else if(e.key===' '){usePower();e.preventDefault()}else if(e.key==='k'||e.key==='K')useCombo();else if(e.key==='u'||e.key==='U')useUlt();else if(e.key==='h'||e.key==='H')hint();
+  if(e.key.startsWith('Arrow'))e.preventDefault()});
+addEventListener('keyup',e=>delete keys[e.key]);
+cv.addEventListener('pointerup',e=>{
+  if(!G||G.paused||G.over||!$('game').classList.contains('on'))return;
+  const r=cv.getBoundingClientRect(),px=(e.clientX-r.left)*cv.width/r.width,py=(e.clientY-r.top)*cv.height/r.height,wx=(px-RS.tx)/RS.s,wy=(py-RS.ty)/RS.s;
+  if(Math.hypot(wx-W.portal.x,wy-(W.portal.y-86))<56){
+    if(atPortal())openPortal();else comel('Gerakkan Peneroka ke tengah Portal AR dahulu, kemudian tekan kubus.',4500)}});
+(function(){const j=$('jstick'),k=j.firstElementChild;let id=null;
+  const mv=e=>{const r=j.getBoundingClientRect(),R=r.width/2;let dx=e.clientX-(r.left+R),dy=e.clientY-(r.top+R);const d=Math.hypot(dx,dy),m=Math.min(d,R*.7);if(d>0){dx=dx/d*m;dy=dy/d*m}k.style.transform=`translate(${dx}px,${dy}px)`;joy.x=dx/(R*.7);joy.y=dy/(R*.7)};
+  j.addEventListener('pointerdown',e=>{id=e.pointerId;j.setPointerCapture(id);mv(e)});j.addEventListener('pointermove',e=>{if(e.pointerId===id)mv(e)});
+  const end=e=>{if(e.pointerId===id){id=null;k.style.transform='';joy.x=joy.y=0}};j.addEventListener('pointerup',end);j.addEventListener('pointercancel',end)})();
+$('gPower').onclick=usePower;$('gCombo').onclick=useCombo;$('gUlt').onclick=useUlt;$('gAct').onclick=interact;$('gHint').onclick=hint;
+function setMute(m){muted=m;$('gSound').textContent=m?'Senyap':'Bunyi';$('pSound').textContent='Bunyi: '+(m?'Mati':'Hidup')}
+$('gSound').onclick=()=>setMute(!muted);$('pSound').onclick=()=>setMute(!muted);
+function pause(on){if(!G||G.over)return;if(on){
+ const map=$('overview').getContext('2d');
+ 
+ map.drawImage(BG,0,0,640,360);
+ map.fillStyle='#93235d';
+ for(const t of W.towers){map.fillStyle=t.cap?'#26754b':'#93235d';map.beginPath();map.arc(t.x/2,t.y/2,7,0,7);map.fill()}
+ map.fillStyle='white';map.strokeStyle='#185fcc';map.lineWidth=5;map.beginPath();map.arc(G.p.x/2,G.p.y/2,9,0,7);map.fill();map.stroke();
+ $('objectives').innerHTML=$('mlist').innerHTML
+ }G.paused=on;$('pmodal').classList.toggle('on',on);if(!on)last=performance.now()}
+$('gPause').onclick=()=>pause(true);$('pResume').onclick=()=>pause(false);
+$('pRestart').onclick=()=>{$('pmodal').classList.remove('on');startGame()};
+function toWorld(){$('pmodal').classList.remove('on');if(G)G.paused=false;if(CFG.WORLD_URL)location.href=CFG.WORLD_URL;else goLobby()}
+$('pWorld').onclick=toWorld;$('wWorld').onclick=toWorld;
+/* ======================================================================
+   SOALAN
+   ====================================================================== */
+const OKS=['Hebat! Jawapan tepat.','Betul sekali!','Tahniah, tepat sekali!','Bagus! Teruskan.'];
+const NOS=['Belum tepat. Mari cuba lagi.','Hampir! Baca penerangan dan cuba sekali lagi.','Tidak mengapa. Cuba lagi, ya.'];
+function mountQuestion(root,q,o){
+  o=o||{};let attempts=0,done=false,opts=shuffle([q.a,...q.w]);const hasIll=!!q.ill;
+  root.innerHTML=`<div class="qhead"><span class="chip">${o.label||'Cabaran'}</span><span class="chip" data-t></span></div>
+  <div class="qbody">${hasIll?'<canvas width="280" height="220"></canvas>':''}<div class="qtext"></div></div>
+  <div class="qopts"></div>
+  <div class="qfb"><img src="img/cat.png" alt="Comel"><span></span></div>
+  <div class="qbtns">${o.noHint?'':'<button class="soft" data-h>Petunjuk Comel</button>'}<button data-n class="hide">Teruskan</button></div>`;
+  root.querySelector('[data-t]').textContent=o.team||'';if(!o.team)root.querySelector('[data-t]').classList.add('hide');
+  root.querySelector('.qtext').textContent=q.q;
+  if(hasIll)drawIllus(root.querySelector('.qbody canvas'),q.ill);
+  const box=root.querySelector('.qopts'),fb=root.querySelector('.qfb');
+  const say=(t,ok)=>{fb.classList.add('on');fb.lastElementChild.textContent=t};
+  opts.forEach(t=>{const b=document.createElement('button');b.className='qopt';b.textContent=t;b.onclick=()=>{
+    if(done||b.disabled)return;if(o.canAnswer&&!o.canAnswer()){say('Putar model dahulu sebelum menjawab.',false);return}
+    attempts++;
+    if(t===q.a){done=true;b.classList.add('ok');snd('ok');say(OKS[Math.random()*OKS.length|0]+' '+q.e,true);root.querySelector('[data-n]').classList.remove('hide');const h=root.querySelector('[data-h]');if(h)h.classList.add('hide');box.querySelectorAll('button').forEach(x=>x.disabled=true);
+      o.onCorrect&&o.onCorrect(attempts===1)}
+    else{b.classList.add('no');b.disabled=true;snd('no');say(NOS[Math.random()*NOS.length|0]+' '+q.e,false)}};box.appendChild(b)});
+  const h=root.querySelector('[data-h]');
+  if(h)h.onclick=()=>{if(o.hintCost&&o.hintCost()===false)return;const w=[...box.children].filter(b=>b.textContent!==q.a&&!b.disabled);if(w.length>1){w[0].disabled=true;w[0].classList.add('no');say('Comel: Satu jawapan salah sudah disingkirkan.',false)}else say('Comel: Baca soalan dengan teliti dan perhatikan ciri bentuknya.',false)};
+  root.querySelector('[data-n]').onclick=()=>o.onNext&&o.onNext(attempts===1)}
+function ask(q,o){
+  if(G)G.paused=true;const card=$('qcard');card.classList.toggle('big',!!(G&&G.play==='team')||!!o.big);
+  mountQuestion(card,q,{label:o.label,team:o.team!==undefined?o.team:(G&&G.play==='team'?teamLabel():''),hintCost:()=>{if(!G||G.hintsLeft===Infinity)return true;if(G.hintsLeft<=0){return false}G.hintsLeft--;hud();return true},noHint:o.noHint,
+    onNext:first=>{$('qmodal').classList.remove('on');if(G){G.paused=false;last=performance.now()}o.onDone&&o.onDone(first,q)}});
+  $('qmodal').classList.add('on')}
+function msg(title,text,cb){$('mTitle').textContent=title;$('mText').textContent=text;$('mmodal').classList.add('on');$('mOk').onclick=()=>{$('mmodal').classList.remove('on');cb&&cb()}}
+/* ======================================================================
+   VIEWER 3D / PORTAL AR
+   ====================================================================== */
+const V={open:false,mode:null,THREE:null,scene:null,pivot:null,solid:null,pick:[],challenge:null,topic:null,found:false,solved:false,tok:0,raf:0,zoom:1,fold:0,foldTo:0,marks:new Set(),arScene:null};
+function loadScript(src){return new Promise((res,rej)=>{if(document.querySelector(`script[src="${src}"]`))return res();const s=document.createElement('script');s.src=src;s.onload=res;s.onerror=()=>rej(new Error('gagal memuatkan '+src));document.head.appendChild(s)})}
+function openPortal(){
+  if(!G)return;G.paused=true;V.topic=['prisma','poligon','simetri'][G.portalVisits++%3];
+  const list=AR_CH[V.topic];V.challenge=list[Math.random()*list.length|0];V.free=false;V.solved=false;V.found=false;
+  openViewerShell(AR_TITLES[V.topic],true);
+  $('aiTitle').textContent='Imbas kad penanda AR-Geo';
+  $('aiText').textContent='Tekan Aktifkan Kamera, kemudian halakan kamera belakang kepada kad penanda Hiro bercetak. Model geometri akan muncul di atas kad.';
+  $('arintro').classList.remove('hide');$('aiCam').classList.remove('hide');$('aiBack').textContent='Kembali ke Arena';
+  const secure=window.isSecureContext&&navigator.mediaDevices&&navigator.mediaDevices.getUserMedia;
+  $('aiNote').textContent=secure?'Gambar kamera diproses dalam peranti sahaja. Tiada gambar dirakam atau dihantar.':'Kamera tidak tersedia pada halaman ini (perlu HTTPS dan kebenaran kamera). Gunakan Teroka Model 3D, atau buka permainan ini melalui GitHub Pages.';
+  $('aiHost').classList.add('hide');$('arintro').classList.add('hide');go3D()}
+function openViewerShell(title,fromGame){V.spin=false;$('ar').classList.add('stage');
+  V.open=true;V.fromGame=fromGame;$('arTitle').textContent=title;$('arStatus').textContent='Menunggu';$('arpanel').classList.add('hide');$('artools').innerHTML='';$('arcount').textContent='';
+  document.querySelectorAll('.screen').forEach(s=>{if(s.id!=='ar'&&!fromGame)s.classList.remove('on')});$('ar').classList.add('on');$('arintro').classList.remove('hide');$('arClose').textContent=fromGame?'Kembali ke Arena':'Tutup'}
+$('aiBack').onclick=closeViewer;$('arClose').onclick=closeViewer;
+$('aiHost').onclick=()=>window.open(CFG.HOSTED_URL,'_blank');
+$('aiCam').onclick=async()=>{
+  $('aiNote').textContent='Memuatkan komponen AR...';
+  if(!(window.isSecureContext&&navigator.mediaDevices&&navigator.mediaDevices.getUserMedia)){$('aiNote').textContent='Kamera tidak dapat diaktifkan di sini. Pilih Teroka Model 3D.';return}
+  try{const st=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}},audio:false});st.getTracks().forEach(t=>t.stop())}
+  catch(e){$('aiNote').textContent='Kebenaran kamera tidak diberi atau kamera tidak tersedia. Pilih Teroka Model 3D.';return}
+  try{await loadScript(CFG.AFRAME);await loadScript(CFG.ARJS)}catch(e){$('aiNote').textContent='Komponen AR tidak dapat dimuatkan. Pilih Teroka Model 3D atau Jawab soalan sahaja.';return}
+  startAR()};
+async function loadThree(){if(window.THREE&&THREE.WebGLRenderer)return true;for(const u of CFG.THREE){try{await Promise.race([loadScript(u),new Promise((_,j)=>setTimeout(()=>j(0),5000))]);if(window.THREE&&THREE.WebGLRenderer)return true}catch(e){document.querySelectorAll('script[src="'+u+'"]').forEach(x=>x.remove())}}return !!(window.AFRAME&&AFRAME.THREE)}
+$('ai3d').onclick=async()=>{$('aiNote').textContent='Memuatkan model 3D... (sebentar)';const ok=await loadThree();if(!ok){startFlat('Pustaka 3D tidak dapat dimuatkan (semak internet).');return}try{start3D()}catch(e){console.error(e);startFlat('Pelayar ini tidak menyokong 3D.')}};
+function stopCameraTracks(){document.querySelectorAll('video').forEach(v=>{try{v.srcObject&&v.srcObject.getTracks().forEach(t=>t.stop());v.pause&&v.pause()}catch(e){}});document.querySelectorAll('#arjs-video,.arjs-video').forEach(v=>v.remove())}
+function cleanupViewer(){
+  V.tok++;cancelAnimationFrame(V.raf);window.removeEventListener('resize',V.onResize||(()=>{}));
+  if(V.arScene){try{V.arScene.renderer&&V.arScene.renderer.setAnimationLoop(null)}catch(e){}V.arScene.remove();V.arScene=null}
+  stopCameraTracks();
+  if(V.r3){try{V.r3.dispose()}catch(e){}V.r3.domElement.remove();V.r3=null}
+  $('arhost').innerHTML='';V.pivot=null;V.solid=null;V.pick=[];V.marks=new Set();V.mode=null;V.fold=V.foldTo=0}
+function closeViewer(){$('ar').classList.add('stage');
+  const solved=V.solved,mode=V.mode,fromGame=V.fromGame;cleanupViewer();V.open=false;
+  $('ar').classList.remove('on');
+  if(fromGame&&G){
+    if(solved){G.ult=true;if(mode==='ar'){G.ar++;profile.ar++}else{G.nocam++;profile.nocam++}profile.xp+=15;G.score+=25;BADGES.forEach(b=>{if(b[2](profile)&&!profile.badges.includes(b[0]))profile.badges.push(b[0])});saveProfile();comel('Ultimate AR siap! Bawa ke Menara Kristal.',5500)}
+    else comel('Portal ditutup. Kembali bila sedia.',3000);
+    G.paused=false;last=performance.now();hud()}
+  else{const back=V.back||'lobby';show(back)}}
+function arReadyUI(){
+  $('arintro').classList.add('hide');const panel=$('arpanel');const ch=V.challenge;
+  if(ch.free){panel.classList.add('hide');buildTools();return}
+  panel.classList.remove('hide');
+  mountQuestion(panel,{q:ch.q,a:ch.a,w:ch.w,e:ch.e,ill:null},{label:'Cabaran Portal',noHint:false,canAnswer:()=>V.mode!=='ar'||V.found,
+    onCorrect:()=>{V.solved=true;crystalReward()},onNext:()=>closeViewer()});
+  panel.querySelector('[data-n]').textContent='Kembali ke Arena';
+  buildTools()}
+/* ---------- model geometri ---------- */
+const boxV=(w,h,d)=>[[-w/2,0,-d/2],[w/2,0,-d/2],[w/2,h,-d/2],[-w/2,h,-d/2],[-w/2,0,d/2],[w/2,0,d/2],[w/2,h,d/2],[-w/2,h,d/2]];
+const boxF=[[0,1,5,4],[3,2,6,7],[0,1,2,3],[4,5,6,7],[0,3,7,4],[1,2,6,5]]; /* bawah, atas, belakang, depan, kiri, kanan */
+const regPts=(n,r)=>Array.from({length:n},(_,i)=>{const a=Math.PI/2+i*2*Math.PI/n;return[r*Math.cos(a),r*Math.sin(a)]});
+const irrPts=k=>IRR[k].map(p=>[p[0]*.0066,-p[1]*.0066]);
+const MODELS={
+ cube:{t:'solid',name:'Kubus',col:'#8bc7e0',verts:boxV(.9,.9,.9),faces:boxF,bases:[0,1]},
+ cuboid:{t:'solid',name:'Kuboid',col:'#f1a9bd',verts:boxV(1.3,.7,.8),faces:boxF,bases:[0,1]},
+ tprism:{t:'solid',name:'Prisma segi tiga',col:'#9bdcc0',verts:[[-.5,0,-.6],[.5,0,-.6],[0,.8,-.6],[-.5,0,.6],[.5,0,.6],[0,.8,.6]],faces:[[0,1,4,3],[0,1,2],[3,4,5],[1,2,5,4],[0,2,5,3]],bases:[1,2]},
+ pent:{t:'poly',name:'Pentagon',col:'#e8648f',pts:regPts(5,.55)},
+ hex:{t:'poly',name:'Heksagon sekata',col:'#2fb58a',pts:regPts(6,.55)},
+ hept:{t:'poly',name:'Heptagon',col:'#9370e0',pts:regPts(7,.55)},
+ oct:{t:'poly',name:'Oktagon',col:'#3f9fdc',pts:regPts(8,.55)},
+ hex_irr:{t:'poly',name:'Heksagon tidak sekata',col:'#2fb58a',pts:irrPts('hex_irr')},
+ oct_irr:{t:'poly',name:'Oktagon tidak sekata',col:'#3f9fdc',pts:irrPts('oct_irr')},
+ butterfly:{t:'sym',name:'Rama-rama',col:'#9370e0',pts:(()=>{const h=[[0,.14],[.12,.42],[.36,.52],[.52,.36],[.44,.1],[.52,-.1],[.42,-.4],[.2,-.46],[.08,-.2],[0,-.16]];return h.concat(h.slice(1,-1).reverse().map(p=>[-p[0],p[1]]))})()},
+ arrow:{t:'sym',name:'Anak panah',col:'#f08a3c',pts:[[-.55,.16],[.1,.16],[.1,.38],[.55,0],[.1,-.38],[.1,-.16],[-.55,-.16]]},
+ tri:{t:'sym',name:'Segi tiga bersudut tegak',col:'#2fb58a',pts:[[-.4,-.4],[.4,-.4],[-.4,.4]]}
+};
+function cyl(THREE,a,b,r,col){const d=b.clone().sub(a),L=d.length();const m=new THREE.Mesh(new THREE.CylinderGeometry(r,r,L,8),new THREE.MeshLambertMaterial({color:col}));m.position.copy(a).add(b).multiplyScalar(.5);m.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),d.normalize());return m}
+function makeModel(THREE,key){
+  const M=MODELS[key],root=new THREE.Group(),info={key,m:M,faces:[],verts:[],edges:[],pickables:[],extra:{}};
+  const lamp=new THREE.DirectionalLight(0xffffff,.8);lamp.position.set(1.5,3,2);const lamp2=new THREE.DirectionalLight(0xcfe0ff,.35);lamp2.position.set(-2,1,-1);root.add(lamp,lamp2,new THREE.HemisphereLight(0xffffff,0xbfd9c4,.85));
+  const mat=c=>new THREE.MeshLambertMaterial({color:c,side:THREE.DoubleSide});
+  if(M.t==='solid'){
+    const P=M.verts.map(v=>new THREE.Vector3(...v)),C=P.reduce((a,v)=>a.add(v),new THREE.Vector3()).multiplyScalar(1/P.length);
+    const F=M.faces.map((idx,i)=>{const pts=idx.map(k=>P[k]),cen=pts.reduce((a,v)=>a.add(v),new THREE.Vector3()).multiplyScalar(1/pts.length);
+      const n=new THREE.Vector3().crossVectors(pts[1].clone().sub(pts[0]),pts[2].clone().sub(pts[1])).normalize();if(n.dot(cen.clone().sub(C))<0)n.negate();return{i,idx,pts,cen,n,kids:[]}});
+    const E={};F.forEach(f=>f.idx.forEach((v,k)=>{const w=f.idx[(k+1)%f.idx.length],key=Math.min(v,w)+'_'+Math.max(v,w);(E[key]=E[key]||{a:Math.min(v,w),b:Math.max(v,w),f:[]}).f.push(f.i)}));
+    const order=[F[0]],seen=new Set([0]);F[0].parent=null;
+    for(let q=0;q<order.length;q++){const f=order[q];Object.values(E).forEach(e=>{if(e.f.includes(f.i)){e.f.forEach(j=>{if(!seen.has(j)){seen.add(j);F[j].parent=f;F[j].hinge=e;order.push(F[j])}})}})}
+    order.forEach(f=>{const org=f.parent?P[f.hinge.a].clone():new THREE.Vector3(),po=f.parent?f.parent.org:new THREE.Vector3();f.org=org;
+      const g=new THREE.Group();g.position.copy(org).sub(po);f.group=g;(f.parent?f.parent.group:root).add(g);
+      const pos=[];for(let k=1;k<f.pts.length-1;k++)[f.pts[0],f.pts[k],f.pts[k+1]].forEach(p=>pos.push(p.x-org.x,p.y-org.y,p.z-org.z));
+      const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));geo.computeVertexNormals();
+      f.mesh=new THREE.Mesh(geo,mat(M.col));g.add(f.mesh);
+      const lg=new THREE.BufferGeometry().setFromPoints(f.pts.map(p=>p.clone().sub(org)));g.add(new THREE.LineLoop(lg,new THREE.LineBasicMaterial({color:0x24474d})));
+      if(f.parent){f.axis=P[f.hinge.b].clone().sub(P[f.hinge.a]).normalize();f.theta=Math.atan2(f.axis.dot(new THREE.Vector3().crossVectors(f.n,f.parent.n)),f.n.dot(f.parent.n))}});
+    info.faces=F;info.fold=t=>{F.forEach(f=>{if(f.parent)f.group.quaternion.setFromAxisAngle(f.axis,f.theta*t)});info.over.visible=t<.02};
+    const over=new THREE.Group();root.add(over);info.over=over;
+    P.forEach((p,i)=>{const s=new THREE.Mesh(new THREE.SphereGeometry(.05,12,10),new THREE.MeshLambertMaterial({color:0xe0584f}));s.position.copy(p);s.visible=false;over.add(s);info.verts.push(s)});
+    Object.values(E).forEach(e=>{const m=cyl(THREE,P[e.a],P[e.b],.025,0x3a86c8);m.visible=false;over.add(m);info.edges.push(m)});
+    info.bases=M.bases;
+  }else{
+    const pts=M.pts,shape=new THREE.Shape(pts.map(p=>new THREE.Vector2(p[0],p[1])));
+    const flat=new THREE.Group();flat.position.y=.85;root.add(flat);info.flat=flat;
+    const geo=new THREE.ExtrudeGeometry(shape,{depth:.14,bevelEnabled:false});const mesh=new THREE.Mesh(geo,mat(M.col));flat.add(mesh);info.mesh=mesh;
+    flat.add(new THREE.LineSegments(new THREE.EdgesGeometry(geo),new THREE.LineBasicMaterial({color:0x24474d})));
+    root.position.y=0;
+    if(M.t==='poly'){
+      const V3=pts.map(p=>new THREE.Vector3(p[0],.85+p[1],.16));
+      V3.forEach((p,i)=>{const s=new THREE.Mesh(new THREE.SphereGeometry(.05,12,10),new THREE.MeshLambertMaterial({color:0xe0584f}));s.position.copy(p);s.visible=false;s.userData={kind:'v',i};root.add(s);info.verts.push(s);info.pickables.push(s)});
+      V3.forEach((p,i)=>{const q=V3[(i+1)%V3.length],m=cyl(THREE,p,q,.03,0x3a86c8);m.visible=false;m.userData={kind:'e',i};root.add(m);info.edges.push(m);info.pickables.push(m)});
+    }else{
+      const A=[['menegak',[0,-.62,0],[0,.62,0],0xe0584f],['melintang',[-.62,0,0],[.62,0,0],0x3a86c8],['serong',[-.55,-.55,0],[.55,.55,0],0x4f9d82]];
+      info.axes={};A.forEach(a=>{const m=cyl(THREE,new THREE.Vector3(...a[1]),new THREE.Vector3(...a[2]),.02,a[3]);m.position.z=.17;m.visible=false;flat.add(m);info.axes[a[0]]=m});
+      info.mirror=new THREE.Group();const piv=new THREE.Group(),cp=new THREE.Mesh(geo,new THREE.MeshLambertMaterial({color:0xf3c65f,transparent:true,opacity:.65,side:THREE.DoubleSide}));cp.position.z=.18;piv.add(cp);info.mirror.add(piv);info.mirror.visible=false;flat.add(info.mirror);info.mpiv=piv;
+    }
+  }
+  const pivot=new THREE.Group();pivot.add(root);info.root=root;info.pivot=pivot;return info}
+const ORANGE=0xff9f43,YEL=0xffe08a;
+function resetMarks(){const I=V.info;if(!I)return;V.seqTok++;$('arcount').textContent='';
+  if(I.faces)I.faces.forEach(f=>f.mesh.material.color.set(I.m.col));
+  if(I.m.t==='solid'){I.verts.forEach(v=>v.visible=false);I.edges.forEach(v=>v.visible=false)}
+  else if(I.m.t==='poly'){I.verts.forEach(v=>{v.visible=false;v.material.color.set(0xe0584f)});I.edges.forEach(v=>{v.visible=false;v.material.color.set(0x3a86c8)});V.marks=new Set()}
+  else{Object.values(I.axes).forEach(a=>a.visible=false);I.mirror.visible=false}}
+V.seqTok=0;
+function seq(n,on,label,done){resetMarks();const tok=V.seqTok;let i=0;(function step(){if(tok!==V.seqTok||!V.info)return;if(i>=n){done&&done();return}on(i);i++;$('arcount').textContent=label+': '+i;setTimeout(step,560)})()}
+function buildTools(){
+  const I=V.info,T=$('artools'),btn=(t,f,cls)=>{const b=document.createElement('button');b.textContent=t;b.className=cls||'alt';b.onclick=f;T.appendChild(b);return b};
+  T.innerHTML='';
+  if(I.m.t==='solid'){
+    btn('Tunjuk Permukaan',()=>{seq(I.faces.length,i=>{if(i>0)I.faces[i-1].mesh.material.color.set(YEL);I.faces[i].mesh.material.color.set(ORANGE)},'Permukaan rata')});
+    btn('Tunjuk Bucu',()=>seq(I.verts.length,i=>I.verts[i].visible=true,'Bucu'));
+    btn('Tunjuk Tepi',()=>seq(I.edges.length,i=>I.edges[i].visible=true,'Tepi'));
+    btn('Tunjuk Tapak',()=>{resetMarks();I.bases.forEach(i=>I.faces[i].mesh.material.color.set(ORANGE));$('arcount').textContent='Tapak: '+I.bases.length+' (dua tapak sama dan selari)'});
+    const bf=btn('Bentangan',()=>{if(V.foldTo===0){resetMarks();V.foldTo=1;bf.textContent='Kembali ke 3D'}else{V.foldTo=0;bf.textContent='Bentangan'}});
+  }else if(I.m.t==='poly'){
+    btn('Tunjuk Sisi',()=>seq(I.edges.length,i=>I.edges[i].visible=true,'Sisi'));
+    btn('Tunjuk Bucu',()=>seq(I.verts.length,i=>I.verts[i].visible=true,'Bucu'));
+    btn('Kosongkan Tanda',resetMarks,'soft');
+    $('arcount').textContent='Sentuh model untuk menanda sisi atau bucu.';
+  }else{
+    [['menegak','Paksi Menegak'],['melintang','Paksi Melintang'],['serong','Paksi Serong']].forEach(([k,t])=>btn(t,()=>{const a=I.axes[k];const was=a.visible;resetMarks();a.visible=!was;V.axis=was?null:k;$('arcount').textContent=was?'':t+' ditunjukkan'}));
+    btn('Animasi Lipatan',()=>{if(!V.axis){$('arcount').textContent='Tunjuk satu paksi dahulu, kemudian tekan Animasi Lipatan.';return}const ang={menegak:0,melintang:-Math.PI/2,serong:-Math.PI/4}[V.axis];I.mpiv.rotation.z=ang;I.mirror.visible=true;V.foldAnim=0;$('arcount').textContent='Bahagian bertindih tepat jika paksi betul.'});
+  }
+  btn('Putar',()=>{V.spin=!V.spin},'soft');btn('Zum +',()=>{V.zoom=Math.min(2.2,V.zoom*1.2)},'soft');btn('Zum -',()=>{V.zoom=Math.max(.4,V.zoom/1.2)},'soft')}
+function tickViewer(dt){
+  const I=V.info;if(!I||!V.pivot)return;
+  V.pivot.scale.setScalar(V.zoom*(V.mode==='ar'?.75:1));
+  if(V.spin)V.pivot.rotation.y+=dt*.9;
+  if(I.fold){const d=V.foldTo-V.fold;if(Math.abs(d)>.001){V.fold+=Math.sign(d)*Math.min(Math.abs(d),dt*.7);I.fold(V.fold*V.fold*(3-2*V.fold))}}
+  if(V.foldAnim!=null&&I.mpiv){V.foldAnim+=dt*.6;const t=Math.min(1,V.foldAnim);I.mpiv.scale.x=Math.max(.001,Math.cos(Math.PI*t));if(t>=1){V.foldAnim=null;setTimeout(()=>{if(I.mirror&&V.info===I){I.mirror.visible=false;I.mpiv.scale.x=1}},1200)}}
+  if(V.crystal){V.crystal.rotation.y+=dt*1.2;V.crystal.position.y=1.15+Math.sin(performance.now()/500)*.06;const s=Math.min(1,V.crystal.scale.x+dt*1.5);V.crystal.scale.setScalar(s)}}
+function attachModel(parent){
+  const I=makeModel(V.THREE,V.challenge.m);V.info=I;V.pivot=I.pivot;V.zoom=1;parent.add(I.pivot);V.anchor=parent;
+  if(I.fold)I.fold(0)}
+function crystalReward(){
+  const THREE=V.THREE;if(!V.anchor||V.crystal)return;
+  const g=new THREE.Mesh(new THREE.OctahedronGeometry(.22),new THREE.MeshLambertMaterial({color:0xb9a2e6,emissive:0x4a3a8a,transparent:true,opacity:.92}));
+  g.add(new THREE.LineSegments(new THREE.EdgesGeometry(g.geometry),new THREE.LineBasicMaterial({color:0xffffff})));g.scale.setScalar(.05);g.position.y=1.15;V.anchor.add(g);V.crystal=g;snd('win');
+  $('arcount').textContent='Kristal Geometri muncul! Ultimate AR siap.'}
+function bindPointer(){
+  const host=$('arhost');let down=null,moved=0;
+  host.onpointerdown=e=>{down={x:e.clientX,y:e.clientY};moved=0};
+  host.onpointermove=e=>{if(!down||!V.pivot)return;const dx=e.clientX-down.x,dy=e.clientY-down.y;moved+=Math.abs(dx)+Math.abs(dy);down={x:e.clientX,y:e.clientY};V.pivot.rotation.y+=dx*.012;if(V.mode==='3d')V.pivot.rotation.x=clamp(V.pivot.rotation.x+dy*.01,-1.2,1.2)};
+  host.onpointerup=e=>{if(down&&moved<8)pickAt(e);down=null};
+  host.onwheel=e=>{V.zoom=clamp(V.zoom*(e.deltaY<0?1.1:.9),.4,2.2);e.preventDefault()}}
+function pickAt(e){
+  const I=V.info;if(!I||!I.pickables||!I.pickables.length)return;
+  const cam=V.mode==='ar'?V.arScene.camera:V.cam3;if(!cam)return;
+  const r=$('arhost').getBoundingClientRect(),THREE=V.THREE,rc=new THREE.Raycaster();
+  rc.setFromCamera(new THREE.Vector2((e.clientX-r.left)/r.width*2-1,-((e.clientY-r.top)/r.height)*2+1),cam);
+  const hit=rc.intersectObjects(I.pickables.filter(o=>true),false)[0];if(!hit)return;
+  const o=hit.object,key=o.userData.kind+o.userData.i;o.visible=true;
+  if(V.marks.has(key)){V.marks.delete(key);o.material.color.set(o.userData.kind==='v'?0xe0584f:0x3a86c8)}else{V.marks.add(key);o.material.color.set(0xff9f43)}
+  const ns=[...V.marks].filter(k=>k[0]==='e').length,nv=[...V.marks].filter(k=>k[0]==='v').length;$('arcount').textContent='Ditanda: '+ns+' sisi, '+nv+' bucu'}
+function startLoop(render){let lt=performance.now();const tok=V.tok;(function f(n){if(tok!==V.tok)return;const dt=Math.min(.05,(n-lt)/1000);lt=n;tickViewer(dt);render&&render();V.raf=requestAnimationFrame(f)})(lt)}
+
+
+async function go3D(){
+  $('arStatus').textContent='Memuatkan...';$('arcount').textContent='Memuatkan model 3D...';
+  const ok=await loadThree();
+  if(!V.open)return;
+  if(!ok){V.free?openFlatExplore():startFlat();return}
+  try{start3D()}catch(e){console.error(e);V.free?openFlatExplore():startFlat()}}
+function startFlat(why){
+  V.mode='3d';V.flat=true;V.found=true;V.info=null;V.pivot=null;
+  $('arhost').innerHTML='<div id="flatwrap"><canvas id="flatc" width="700" height="550"></canvas></div>';
+  const key=V.challenge.m;drawIllus($('flatc'),key);
+  $('arStatus').textContent='Cabaran Portal';$('arcount').textContent='Perhatikan bentuk di sebelah, kemudian jawab soalan.';
+  $('arintro').classList.add('hide');$('artools').innerHTML='';
+  const panel=$('arpanel'),ch=V.challenge;panel.classList.remove('hide');
+  mountQuestion(panel,{q:ch.q,a:ch.a,w:ch.w,e:ch.e,ill:null},{label:'Cabaran Portal',onCorrect:()=>{V.solved=true;snd('win')},onNext:()=>closeViewer()});
+  panel.querySelector('[data-n]').textContent='Kembali ke Arena'}
+$('aiFlat').onclick=()=>startFlat();
+function startAR(){
+  $('ar').classList.remove('stage');V.mode='ar';V.THREE=AFRAME.THREE;V.found=false;V.crystal=null;const host=$('arhost');
+  host.innerHTML='<a-scene embedded vr-mode-ui="enabled:false" loading-screen="enabled:false" renderer="logarithmicDepthBuffer:true;alpha:true" arjs="trackingMethod:best;sourceType:webcam;debugUIEnabled:false;"><a-marker preset="hiro" id="hiro"></a-marker><a-entity camera></a-entity></a-scene>';
+  const sc=host.querySelector('a-scene');V.arScene=sc;const mk=sc.querySelector('#hiro');
+  mk.addEventListener('markerFound',()=>{V.found=true;$('arStatus').textContent='Penanda dikesan'});
+  mk.addEventListener('markerLost',()=>{$('arStatus').textContent='Mencari penanda...'});
+  const go=()=>{if(V.arScene!==sc)return;attachModel(mk.object3D)};
+  if(sc.hasLoaded)go();else sc.addEventListener('loaded',go);
+  $('arStatus').textContent='Mencari penanda...';$('arcount').textContent='Halakan kamera kepada kad Hiro. Model hanya muncul apabila penanda dikesan.';
+  arReadyUI();bindPointer();startLoop()}
+function start3D(){
+  const THREE=window.THREE||AFRAME.THREE;V.THREE=THREE;V.mode='3d';V.crystal=null;V.found=true;
+  const host=$('arhost');host.innerHTML='';const r=new THREE.WebGLRenderer({antialias:true,alpha:true});r.setPixelRatio(Math.min(devicePixelRatio||1,2));r.domElement.className='three';host.appendChild(r.domElement);V.r3=r;
+  const sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(42,1,.1,50);V.cam3=cam;
+  const disc=new THREE.Mesh(new THREE.CylinderGeometry(1.05,1.12,.08,48),new THREE.MeshLambertMaterial({color:0xe3c98a}));disc.position.y=-.05;sc.add(disc);const rim=new THREE.Mesh(new THREE.TorusGeometry(1.06,.025,8,64),new THREE.MeshLambertMaterial({color:0xc98f4a}));rim.rotation.x=Math.PI/2;sc.add(rim);sc.add(new THREE.HemisphereLight(0xffffff,0xbfd9c4,.2));
+  const root=new THREE.Group();sc.add(root);attachModel(root);
+  const fit=()=>{const w=host.clientWidth,h=host.clientHeight;r.setSize(w,h);cam.aspect=w/h;const d=w/h<1?3.4:2.7;cam.position.set(0,d*.4+.4,d);cam.lookAt(0,.6,0);cam.updateProjectionMatrix()};
+  V.onResize=fit;addEventListener('resize',fit);fit();
+  $('arStatus').textContent='Model 3D';$('arcount').textContent='Seret model dengan jari atau tetikus untuk memutarnya.';V.spin=true;
+  arReadyUI();bindPointer();startLoop(()=>r.render(sc,cam))}
+/* penerokaan bebas dari menu Belajar */
+function openExplore(key,back,desc){
+  V.challenge={m:key,free:true,desc:desc};V.free=true;V.solved=false;V.found=false;V.topic=null;V.back=back||'learn';V.fromGame=false;V.open=true;
+  $('arTitle').textContent='Teroka Model 3D: '+MODELS[key].name;$('arStatus').textContent='Memuatkan...';$('arClose').textContent='Kembali';
+  $('arintro').classList.add('hide');$('artools').innerHTML='';$('arpanel').classList.add('hide');$('arcount').textContent='';
+  $('ar').classList.add('stage','on');go3D()}
+function openFlatExplore(){
+  const key=V.challenge.m;$('arhost').innerHTML='<div id="flatwrap"><canvas id="flatc" width="700" height="550"></canvas></div>';drawIllus($('flatc'),key);
+  $('arStatus').textContent='Penerokaan';$('arcount').textContent='';
+  const p=$('arpanel');p.classList.remove('hide');
+  p.innerHTML='<div class="qhead"><span class="chip">Teroka</span></div><div class="qtext" style="margin:8px 0 12px">'+MODELS[key].name+'</div><div class="qfb on"><img src="img/cat.png" alt="Comel"><span>'+(V.challenge.desc||'Perhatikan bentuk ini dengan teliti.')+'</span></div><div class="qbtns"><button data-n>Kembali</button></div>';
+  p.querySelector('[data-n]').onclick=closeViewer}
+/* ======================================================================
+   LOBI, BELAJAR, LATIHAN, PENCAPAIAN, PANDUAN, KEMENANGAN
+   ====================================================================== */
+function goLobby(){if(G){G.over=true}show('lobby');refreshLobby()}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;const g=b.dataset.go;ensureProfile();if(g==='lobby')goLobby();else{show(g);({learn:renderLearn,achv:renderAchv,guide:renderGuide,practice:renderPractice})[g]()}});
+function ensureProfile(){let n=$('pname').value.trim()||'Peneroka';if(!profile||profile.name!==n){profile=getProfile(n)}profile.av=sel.av;return profile}
+function avatarCanvas(av,w){const c=document.createElement('canvas');c.width=CW;c.height=CH;if(!SHEETS)SHEETS=[bakeSheet(0),bakeSheet(1)];sprite(c.getContext('2d'),av,'idle',0,0,CW/2,CH-14,1);c.style.width=w+'px';return c}
+function refreshLobby(){
+  const A=$('avatars');A.innerHTML='';
+  [['Peneroka Lelaki','Topi dan gogal, selendang merah, beg hijau'],['Peneroka Perempuan','Tudung putih, topi, reben merah']].forEach((a,i)=>{const d=document.createElement('div');d.className='card opt'+(sel.av===i?' sel':'');d.style.flex='1';d.style.minWidth='140px';{const im=new Image();im.src=i?'img/girl.png':'img/boy.png';d.appendChild(im)}d.insertAdjacentHTML('beforeend',`<h3>${a[0]}</h3><p>${a[1]}</p>`);d.onclick=()=>{sel.av=i;refreshLobby()};A.appendChild(d)});
+  const R=$('arenas');R.innerHTML='';Object.entries(ARENAS).forEach(([k,a])=>{const d=document.createElement('div');d.className='card opt'+(sel.mode===k?' sel':'');d.innerHTML=`<h3>${a.name}</h3><p>${a.sub}</p>`;d.onclick=()=>{sel.mode=k;refreshLobby()};R.appendChild(d)});
+  const P=$('plays');P.innerHTML='';[['solo','Pemain Tunggal','Satu murid mengawal Peneroka Cilik.'],['team','Dua Pasukan Bergilir','Pasukan Hijau dan Ungu bergilir. Soalan besar untuk projektor.']].forEach(([k,t,s])=>{const d=document.createElement('div');d.className='card opt'+(sel.play===k?' sel':'');d.innerHTML=`<h3>${t}</h3><p>${s}</p>`;d.onclick=()=>{sel.play=k;refreshLobby()};P.appendChild(d)});
+  drawMapPreview();const pr=getProfile($('pname').value.trim()||'Peneroka');$('lobbyStat').textContent=`Tahap ${lvlOf(pr.xp)} | ${pr.wins} kemenangan | ${pr.ar} cabaran AR | ${pr.nocam} cabaran 3D`}
+function drawMapPreview(){
+  const cv2=$('mapPrev'),c=cv2.getContext('2d'),Wd=buildWorld(sel.mode),w=cv2.width,h=cv2.height,s=Math.min(w/Wd.W,h/Wd.H),ox=(w-Wd.W*s)/2,oy=(h-Wd.H*s)/2;
+  c.clearRect(0,0,w,h);c.fillStyle='#cfe9d2';c.fillRect(ox,oy,Wd.W*s,Wd.H*s);
+  c.strokeStyle='#efe3c9';c.lineWidth=7;c.lineCap='round';c.lineJoin='round';Wd.paths.forEach(pp=>{const p=pp.p;c.lineWidth=Math.max(5,pp.w*s*.7);c.beginPath();p.forEach((q,i)=>i?c.lineTo(ox+q[0]*s,oy+q[1]*s):c.moveTo(ox+q[0]*s,oy+q[1]*s));c.stroke()});
+  const lab=(o,col,t,r)=>{c.fillStyle=col;c.beginPath();c.arc(ox+o.x*s,oy+o.y*s,r||9,0,7);c.fill();c.strokeStyle='#fff';c.lineWidth=2;c.stroke();c.fillStyle='#24474d';c.font='14px Jua';c.textAlign='center';c.fillText(t,ox+o.x*s,oy+o.y*s-13)};
+  Wd.towers.forEach(t=>lab(t,TOPIC_COL[t.topic],t.topic==='kristal'?'Kristal':t.topic[0].toUpperCase()+t.topic.slice(1)));lab(Wd.portal,'#8f77c9','Portal AR');lab(Wd.palace,'#f3c65f','Istana',11);lab(Wd.base,'#e0584f','Pangkalan');
+  if(sel.mode==='det'){c.fillStyle='#24474d99';c.font='13px Jua';}}
+$('btnStart').onclick=()=>{ensureProfile();saveProfile();SHEETS=SHEETS||[bakeSheet(0),bakeSheet(1)];startGame()};
+$('pname').addEventListener('input',()=>{const pr=getProfile($('pname').value.trim()||'Peneroka');$('lobbyStat').textContent=`Tahap ${lvlOf(pr.xp)} | ${pr.wins} kemenangan | ${pr.ar} cabaran AR | ${pr.nocam} cabaran 3D`});
+$('wAgain').onclick=()=>startGame();$('wArena').onclick=goLobby;
+/* Belajar */
+const LEARN=[
+ ['Bentuk 3D',[['Kubus','cube','6 permukaan rata sama besar, 8 bucu, 12 tepi.','cube'],['Kuboid','cuboid','6 permukaan rata (segi empat tepat), 8 bucu, 12 tepi.','cuboid'],['Prisma segi tiga','tprism','5 permukaan rata, 6 bucu, 9 tepi. Tapaknya dua segi tiga.','tprism']]],
+ ['Prisma dan bukan prisma',[['Bukan prisma: Kon','cone','Satu tapak bulat dan satu puncak.',null],['Bukan prisma: Piramid','pyramid','Satu tapak dan satu puncak.',null],['Bukan prisma: Sfera','ball','Tiada permukaan rata dan tiada bucu.',null]]],
+ ['Bentangan',[['Bentangan kubus','net_cube','6 segi empat sama.','cube'],['Bentangan prisma segi tiga','net_tprism','2 segi tiga dan 3 segi empat tepat.','tprism']]],
+ ['Poligon',[['Pentagon','pent','5 sisi dan 5 bucu.','pent'],['Heksagon','hex','6 sisi dan 6 bucu.','hex'],['Heptagon','hept','7 sisi dan 7 bucu.','hept'],['Oktagon','oct','8 sisi dan 8 bucu.','oct'],['Sekata','pent','Semua sisi sama panjang dan semua sudut sama besar.',null],['Tidak sekata','hex_irr','Sisi tidak sama panjang.',null]]],
+ ['Paksi simetri',[['Rama-rama','butterfly','Paksi simetri menegak membahagi dua bahagian yang sama.','butterfly'],['Segi empat tepat','rect','2 paksi simetri.',null],['Segi empat sama','square','4 paksi simetri.',null]]]];
+function renderLearn(){
+  const B=$('learnBody');B.innerHTML='';LEARN.forEach(([t,items])=>{B.insertAdjacentHTML('beforeend',`<h2>${t}</h2>`);const g=document.createElement('div');g.className='grid g3';items.forEach(([n,ill,txt,m])=>{const d=document.createElement('div');d.className='card';d.style.textAlign='center';const c=document.createElement('canvas');c.width=280;c.height=220;c.style.cssText='width:100%;max-width:260px;background:#fff;border-radius:16px';drawIllus(c,ill);d.appendChild(c);d.insertAdjacentHTML('beforeend',`<h3 style="margin:8px 0 2px;font-size:24px">${n}</h3><p style="margin:0 0 8px;font-size:21px">${txt}</p>`);
+    if(m){const b=document.createElement('button');b.className='alt';b.textContent='Teroka Model 3D';b.onclick=()=>{openExplore(m,'learn',txt)};d.appendChild(b)}g.appendChild(d)});B.appendChild(g)})}
+/* Latihan */
+let prac=null;
+function renderPractice(){
+  const T=$('pracTopics');T.innerHTML='';$('pracRes').textContent=prac?`Latihan terakhir: ${prac.ok} / ${prac.n} betul pada percubaan pertama.`:'';
+  [['Semua topik',null],['Prisma dan bentuk 3D','prisma'],['Poligon','poligon'],['Simetri dan masalah','simetri']].forEach(([t,k])=>{const b=document.createElement('button');b.textContent=t;b.onclick=()=>runPractice(k);T.appendChild(b)})}
+function runPractice(topic){
+  ensureProfile();G=null;const cats=topic?TOPIC_CATS[topic]:[].concat(...Object.values(TOPIC_CATS));const qs=shuffle(QUESTIONS.filter(q=>cats.includes(q.cat))).slice(0,10);let i=0;prac={ok:0,n:qs.length};
+  const next=()=>{if(i>=qs.length){renderPractice();return}const q=qs[i];ask(q,{label:`Latihan ${i+1}/${qs.length}`,team:'',onDone:first=>{if(first)prac.ok++;profile.tot++;if(first){profile.ok++;profile.xp+=5}saveProfile();i++;next()}})};
+  next()}
+/* Pencapaian */
+function renderAchv(){
+  const p=ensureProfile(),B=$('achvBody');BADGES.forEach(b=>{if(b[2](p)&&!p.badges.includes(b[0]))p.badges.push(b[0])});
+  const acc=p.tot?Math.round(p.ok/p.tot*100):0;
+  B.innerHTML=`<h3 class="jua" style="margin-top:0;font-size:26px">${p.name.replaceAll("&","&amp;").replaceAll("<","&lt;")}: Tahap ${lvlOf(p.xp)}</h3>
+  ${[['Permainan dimainkan',p.games],['Kerajaan dipulihkan',p.wins],['Menara ditawan',p.towers],['Soalan dijawab',p.tot],['Ketepatan jawapan',acc+'%'],['Kombo terbaik',p.best],['Cabaran Portal',p.ar],['Cabaran 3D',p.nocam]].map(r=>`<div class="stat"><span>${r[0]}</span><b>${r[1]}</b></div>`).join('')}
+  <h3 class="jua" style="font-size:24px">Lencana</h3>${BADGES.map(b=>`<span class="badge ${p.badges.includes(b[0])?'':'off'}" title="${b[1]}"><svg width="26" height="26" viewBox="0 0 24 24"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.5 7L12 17.5 5.7 21l1.5-7L2 9.3l7-.8z" fill="#f3c65f" stroke="#c99a2e" stroke-width="1.5"/></svg>${b[0]}<small style="font-size:16px">${b[1]}</small></span>`).join('')}
+  <div style="margin-top:14px"><button class="red" id="resetP">Padam kemajuan murid ini</button></div>`;
+  let armed=false;$('resetP').onclick=function(){if(!armed){armed=true;this.textContent='Tekan sekali lagi untuk pasti';return}const all=loadAll();delete all[p.name];localStorage.setItem(STORE,JSON.stringify(all));profile=newProfile(p.name);renderAchv()}}
+/* Panduan */
+function renderGuide(){
+  $('guideBody').innerHTML=`
+  <h3 style="margin-top:0">Cara bermain</h3>
+  <ol><li>Gerakkan watak dengan joystik atau anak panah/WASD.</li><li>Dekati menara merah (Prisma, Poligon, Simetri) dan tekan <b>Kuasa Geometri</b>. Jawab soalan untuk mengurangkan tenaga menara sehingga ditawan.</li><li>Selepas tiga menara siap, berdiri di tengah <b>Portal AR</b> dan tekan kubus biru, putar model 3D dan jawab soalan. Kembali ke arena untuk mendapat <b>Ultimate AR</b>.</li><li>Tekan <b>Ultimate AR</b> di depan Menara Kristal.</li><li>Masuk ke <b>Istana Geometri</b> untuk menang.</li></ol>
+  <h3>Menyunting bank soalan</h3>
+  <p>Buka <code>index.html</code>, cari <code>QUESTIONS</code>. Setiap baris: <code>[kategori, soalan, ilustrasi, jawapan betul, salah 1, salah 2, penerangan]</code>. Cabaran Portal ada dalam <code>AR_CH</code>.</p>
+  <h3>Nota</h3>
+  <ul><li>Kemajuan murid disimpan dalam <code>localStorage</code> pada peranti yang sama.</li><li>Di Portal, murid memutar model 3D dengan menyeret, menekan butang Tunjuk (Permukaan, Bucu, Tepi, Tapak, Bentangan) dan menjawab soalan.</li><li>Kawalan papan kekunci: anak panah/WASD (bergerak), Space (Kuasa Geometri), E (interaksi), K (Kombo), U (Ultimate), H (petunjuk).</li></ul>`}
+/* Kemenangan */
+function starSvg(on){return`<svg viewBox="0 0 24 24"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.5 7L12 17.5 5.7 21l1.5-7L2 9.3l7-.8z" fill="${on?'#f3c65f':'#e3ece8'}" stroke="${on?'#c99a2e':'#b9cfc6'}" stroke-width="1.4" stroke-linejoin="round"/></svg>`}
+let winRaf=0;
+function showVictory(){
+  show('victory');const acc=G.tot?G.first/G.tot:1,st=acc>=.9?3:acc>=.7?2:1;profile.stars+=st;saveProfile();
+  $('winStars').innerHTML=[1,2,3].map(i=>starSvg(i<=st)).join('');
+  $('winStats').innerHTML=[['Jumlah markah',G.score+(G.play==='team'?` (Hijau ${G.team[0]} | Ungu ${G.team[1]})`:'')],['Soalan dijawab tepat',`${G.first} daripada ${G.tot}`],['Kombo terbaik',G.best],['Menara ditawan','4 / 4'],['Cabaran Portal',G.ar],['Cabaran 3D',G.nocam],['Bintang pencapaian',st+' / 3']].map(r=>`<div class="stat"><span>${r[0]}</span><b>${r[1]}</b></div>`).join('');
+  $('winBadge').innerHTML='<span class="badge"><svg width="30" height="30" viewBox="0 0 24 24"><path d="M12 2l8 4v6c0 5-3.500 8.500-8 10-4.500-1.500-8-5-8-10V6z" fill="#b9a2e6" stroke="#6d56a8" stroke-width="1.5"/><path d="M12 7l1.800 3.700 4 .6-2.900 2.800.7 4L12 16.200 8.400 18l.7-4-2.900-2.800 4-.6z" fill="#fff"/></svg>Lencana Penjaga Geometri</span>';
+  cancelAnimationFrame(winRaf);const c=$('winArt').getContext('2d');const f=t=>{if(!$('victory').classList.contains('on'))return;t/=1000;c.clearRect(0,0,360,200);c.fillStyle='#bfe3c2';c.beginPath();c.ellipse(180,175,160,26,0,0,7);c.fill();
+    sprite(c,sel.av,'cheer',0,t*5,130,178,1.35);drawCat(c,245,182,2.6,-1,t,'walk');
+    for(let i=0;i<10;i++){c.globalAlpha=.8;c.fillStyle=['#f7d6d9','#bfe3c2','#e2d9f1','#f6d77a'][i%4];c.beginPath();c.ellipse((i*37+t*30)%360,((t*50+i*60)%200),6,4,t+i,0,7);c.fill()}c.globalAlpha=1;winRaf=requestAnimationFrame(f)};winRaf=requestAnimationFrame(f)}
+/* ---------- mula ---------- */
+(function init(){
+  const all=loadAll();if(all._last){$('pname').value=all._last;const p=all[all._last];if(p)sel.av=p.av||0}
+  SHEETS=[bakeSheet(0),bakeSheet(1)];
+  refreshLobby()})();
+</script>
+ </body>
+</html>

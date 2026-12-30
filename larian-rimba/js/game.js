@@ -31,9 +31,19 @@ const COINS=['kubus','kuboid','prisma','silinder','kon','sfera'].map(t=>koin(t,1
 /* ---------- Kamera 3 lorong (selaras dengan lukisan latar) ---------- */
 const CAM={vx:745,vy:14,ry:1087,lw:725},SP=.62,Z0=10,LS=1.12,UNIT=395;
 let W=1,H=1,K=1;const cv=$('c'),cx=cv.getContext('2d');
-const sOf=d=>SP*Z0/Math.max(1.5,Z0+d),Y=s=>(CAM.vy+s*(CAM.ry-CAM.vy))*K,X=(l,s)=>(CAM.vx+l*LS*CAM.lw*s)*K,LW=s=>CAM.lw*s*K;
+const ip=document.documentElement.classList.contains('geoIP');
+let ox=0,ky=1;
+const sOf=d=>SP*Z0/Math.max(1.5,Z0+d),Y=s=>(CAM.vy+s*(CAM.ry-CAM.vy))*(ip?ky:K),X=(l,s)=>(CAM.vx+l*LS*CAM.lw*s)*K+ox,LW=s=>CAM.lw*s*K;
 function resize(){const sw=Math.min(innerWidth,innerHeight*16/9),st=$('stage');st.style.width=sw+'px';st.style.height=sw*9/16+'px';st.style.fontSize=sw/64+'px';
- const dpr=Math.min(window.devicePixelRatio||1,1.5);cv.width=W=Math.round(sw*dpr);cv.height=H=Math.round(sw*(innerHeight>innerWidth&&document.documentElement.classList.contains("mobileGeo")?950/1446:9/16)*dpr);K=W/1446}
+ const dpr=Math.min(window.devicePixelRatio||1,1.5);cv.width=W=Math.round(sw*dpr);cv.height=H=Math.round(sw*(innerHeight>innerWidth&&document.documentElement.classList.contains("mobileGeo")?950/1446:9/16)*dpr);K=W/1446;
+ if(ip){
+   W=cv.width=Math.round(cv.clientWidth*dpr);H=cv.height=Math.round(cv.clientHeight*dpr);
+   const tall=H>W;
+   K=tall?W/1270:Math.min(W/1446,H/780);
+   ky=H/(tall?973:890);
+   ox=(W-1446*K)/2;
+ }}
+if(ip)new ResizeObserver(resize).observe(cv);
 /* ---------- Keadaan permainan ---------- */
 let G=null;
 const base=()=>14*KES[SET.kes].v*SET.v*(1+.02*(G?G.gates:0));
@@ -114,7 +124,19 @@ $('kT').onclick=()=>{const g=G,gt=g.cur;gt.ans=true;g.gates++;g.seg0=g.P;hideAll
  if(g.gates<5){g.zprev=g.zone;g.zone=g.gates;g.zf=0;g.gateD=g.P+gapD();g.gateSp=false;toast('Kawasan baharu: '+ZN[g.zone])}
  else{g.fin={D:g.P+130};g.items.push({k:'f',D:g.fin.D});for(let i=0;i<34;i++)coinPush(g.P+16+i*3.2,Math.sin(i*.5),0,i);toast('Lima cabaran selesai! Teruskan ke garisan penamat!')}}
 /* ---------- Lukisan ---------- */
-function zimg(i,a){const m=IM['zon'+(i+1)];if(!m||!m.width)return;cx.globalAlpha=a;if(i===2)cx.drawImage(m,-167.6*K,-35.7*K,1805.8*K,1016*K);else cx.drawImage(m,0,0,1446*K,1087*K);cx.globalAlpha=1}
+function zimg(i,a){const m=IM['zon'+(i+1)];if(!m||!m.width)return;cx.globalAlpha=a;
+if(ip){
+ const x=i===2?-167.6:0,y=i===2?-35.7:0,w=i===2?1805.8:1446,h=i===2?1016:1087;
+ const paint=()=>cx.drawImage(m,ox+x*K,y*ky,w*K,h*ky);
+ paint();
+ // Continue the forest at both edges without changing lane coordinates.
+ if(ox>0.5)for(const edge of [ox,W-ox]){
+   cx.save();cx.beginPath();cx.rect(edge===ox?0:edge-1,0,ox+1,H);cx.clip();
+   cx.translate(2*edge,0);cx.scale(-1,1);paint();cx.restore();
+ }
+ cx.globalAlpha=1;return;
+}
+if(i===2)cx.drawImage(m,-167.6*K,-35.7*K,1805.8*K,1016*K);else cx.drawImage(m,0,0,1446*K,1087*K);cx.globalAlpha=1}
 function bands(){const sp=8,j0=Math.floor((G.P-4)/sp);
  for(let j=j0;j<j0+8;j++)for(let q=0;q<2;q++){const d=j*sp+q*4-G.P;if(d<-3||d>36)continue;const a=sOf(d),b=sOf(d+3.4);if(a>1.4)continue;
   cx.fillStyle=q?'rgba(255,238,200,.09)':'rgba(140,80,30,.10)';cx.beginPath();cx.moveTo(X(-1.5,a),Y(a));cx.lineTo(X(1.5,a),Y(a));cx.lineTo(X(1.5,b),Y(b));cx.lineTo(X(-1.5,b),Y(b));cx.fill()}}

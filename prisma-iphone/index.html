@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ms">
+ <head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+  <title>Peneroka Cilik: Pemburu Prisma</title>
+  
+  
+  
+  <link rel="stylesheet" href="style.css">
+  
+  
+  
+ </head>
+ <body>
+  <div id="stage">
+   <div id="game"></div>
+  </div>
+  <div id="hud" class="hidden">
+   <div class="board">
+    <div class="ttl">
+     <b>Pemburu Prisma</b><span id="hudLevel"></span>
+    </div>
+    <div class="stat" title="Hati" id="hHearts"></div>
+    <div class="stat" title="Markah">
+     <img src="img/bintang.png" alt="Markah"><b id="hScore">0</b>
+    </div>
+    <div class="stat" title="Kristal geometri">
+     <img src="img/kristal.png" alt="Kristal"><b id="hCrys">0</b>
+    </div>
+    <div class="stat" title="Blok Misteri">
+     <img src="img/mystery.png" alt="Blok Misteri"><b id="hBlocks">0/5</b>
+    </div>
+   </div>
+   <div class="grow"></div>
+   <button class="icon" id="btnHub" aria-label="Kembali ke Dunia Permainan" title="Dunia Permainan">
+    <svg viewBox="0 0 24 24">
+     <path d="M3 11l9-8 9 8v10h-6v-6H9v6H3z" fill="currentColor" />
+    </svg>
+   </button> <button class="icon" id="btnMute" aria-label="Bunyi" title="Bunyi">
+    <svg viewBox="0 0 24 24">
+     <path d="M3 9v6h4l5 4V5L7 9z" fill="currentColor" /><path class="wv" d="M15 8.5a5 5 0 010 7M17.5 6a8.5 8.5 0 010 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" /><path class="xx" d="M15 9l6 6M21 9l-6 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" />
+    </svg>
+   </button> <button class="icon" id="btnPause" aria-label="Jeda" title="Jeda">
+    <svg viewBox="0 0 24 24">
+     <rect x="6" y="4" width="4.5" height="16" rx="1.5" fill="currentColor" /><rect x="13.5" y="4" width="4.5" height="16" rx="1.5" fill="currentColor" />
+    </svg>
+   </button>
+  </div>
+  <div id="comel" class="hidden">
+   <span class="cmface" id="comelFaceW" role="img" aria-label="Comel"></span>
+   <div id="comelText"></div>
+  </div>
+  <div id="touch" class="hidden">
+   <div class="grp">
+    <button id="bL" aria-label="Kiri">◀︎</button><button id="bR" aria-label="Kanan">▶︎</button>
+   </div>
+   <button id="bJ" class="jump" aria-label="Lompat">▲</button>
+  </div>
+  <div id="screen" class="screen"></div>
+  <div id="rotate">
+   <div>
+    <div class="phone">📱</div>
+    <h2>Putar telefon anda</h2>
+    <p>Pusingkan telefon untuk mula bermain.</p>
+   </div>
+  </div>
+  <img id="hdT" src="img/peneroka1.png" alt="" style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none"><img id="hdP" src="img/peneroka0.png" alt="" style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none">
+  <script src="phaser.min.js"></script>
+  <script src="levels.js"></script>
+  <script src="game.js"></script>
+ </body>
+</html>

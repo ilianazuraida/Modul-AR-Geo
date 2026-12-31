@@ -95,11 +95,15 @@ function drawCard(c,t){ctx.save();ctx.translate(c.x,c.y);if(c!==held)ctx.rotate(
 function render(t){ctx.clearRect(0,0,W,H);for(let a of targets){let shake=a.bad>t?Math.sin(t*.05)*4:0;ctx.save();ctx.translate(shake,0);rr(a.x,a.y,a.w,a.h,10);ctx.fillStyle=a.bad>t?'#f5d6d4':a.count===a.need?'#d2e8c7f5':a.flash>t?'#dcefd4f5':'#fff7dff2';ctx.fill();ctx.strokeStyle=a.bad>t?'#bb6a6d':a.count===a.need?'#6a9d70':'#8dab62';ctx.lineWidth=2;ctx.stroke();textFit(a.label,a.x+a.w/2,a.y+a.h*.43,a.w-8,Math.min(21,Math.max(document.documentElement.classList.contains("mobileGeo")?13:11,a.w/6.8),a.h*.29));ctx.fillStyle='#426a4c';ctx.font='700 12px sans-serif';ctx.textAlign='center';ctx.fillText(a.count===a.need?'✓ '+a.count+'/'+a.need:a.count+'/'+a.need,a.x+a.w/2,a.y+a.h-8);ctx.restore()}
  for(let c of cards)if(c!==held)drawCard(c,t);if(held)drawCard(held,t);
  for(let p of particles){ctx.globalAlpha=Math.min(1,p.life);ctx.fillStyle=p.color;ctx.fillRect(p.x,p.y,5,7)}ctx.globalAlpha=1;
- if(handCamera&&handPos&&performance.now()-handSeen<450){let color=pinching?'#f59e0b':'#06b6d4';if(cfg.skeleton){for(let [a,b] of CONNECTIONS)if(handPts[a]&&handPts[b])line(handPts[a].x,handPts[a].y,handPts[b].x,handPts[b].y,color,2);for(let p of handPts)ellipse(p.x,p.y,3.5,3.5,color,'#ffffff')}ctx.beginPath();ctx.arc(handPos.x,handPos.y,pinching?11:18,0,2*Math.PI);ctx.strokeStyle=color;ctx.lineWidth=3;ctx.stroke();if(held&&owner==='hand')line(handPos.x,handPos.y,held.x,held.y,color,2,[5,6])}
+ if(handCamera&&focusCard&&!held&&cards.includes(focusCard)){
+  ctx.save();rr(focusCard.x-cardW/2-3,focusCard.y-cardH/2-3,cardW+6,cardH+6,14);
+  ctx.lineWidth=6;ctx.strokeStyle='#fff';ctx.stroke();ctx.lineWidth=4;ctx.strokeStyle='#008a78';ctx.stroke();ctx.restore();
+ }
+ if(handCamera&&handPos&&performance.now()-handSeen<300){let color=pinching?'#f59e0b':'#06b6d4';if(cfg.skeleton){for(let [a,b] of CONNECTIONS)if(handPts[a]&&handPts[b])line(handPts[a].x,handPts[a].y,handPts[b].x,handPts[b].y,color,2);for(let p of handPts)ellipse(p.x,p.y,3.5,3.5,color,'#ffffff')}ctx.beginPath();ctx.arc(handPos.x,handPos.y,pinching?11:18,0,2*Math.PI);ctx.strokeStyle=color;ctx.lineWidth=3;ctx.stroke();if(held&&owner==='hand')line(handPos.x,handPos.y,held.x,held.y,color,2,[5,6])}
 }
-function physics(dt){let sp=roundCfg.speed,halfW=cardW/2,halfH=cardH/2;for(let c of cards){if(c===held)continue;c.x+=c.vx*dt*sp;c.y+=c.vy*dt*sp;if(c.x<halfW||c.x>W-halfW){c.vx=-c.vx;c.x=clamp(c.x,halfW,W-halfW)}if(c.y<topBoundary+halfH||c.y>H-halfH){c.vy=-c.vy;c.y=clamp(c.y,topBoundary+halfH,H-halfH)}}if(sp>0){for(let i=0;i<cards.length;i++)for(let j=i+1;j<cards.length;j++){let a=cards[i],b=cards[j];if(a===held||b===held)continue;let dx=b.x-a.x,dy=b.y-a.y,ox=cardW+4-Math.abs(dx),oy=cardH+4-Math.abs(dy);if(ox>0&&oy>0){if(ox<oy){let q=(dx>=0?1:-1)*ox*.25;a.x-=q;b.x+=q;[a.vx,b.vx]=[b.vx,a.vx]}else{let q=(dy>=0?1:-1)*oy*.25;a.y-=q;b.y+=q;[a.vy,b.vy]=[b.vy,a.vy]}}}}
+function physics(dt){let sp=roundCfg.speed,halfW=cardW/2,halfH=cardH/2;for(let c of cards){if(c===held)continue;const pace=handCamera&&!held&&c===focusCard ? .18 : 1;c.x+=c.vx*dt*sp*pace;c.y+=c.vy*dt*sp*pace;if(c.x<halfW||c.x>W-halfW){c.vx=-c.vx;c.x=clamp(c.x,halfW,W-halfW)}if(c.y<topBoundary+halfH||c.y>H-halfH){c.vy=-c.vy;c.y=clamp(c.y,topBoundary+halfH,H-halfH)}}if(sp>0){for(let i=0;i<cards.length;i++)for(let j=i+1;j<cards.length;j++){let a=cards[i],b=cards[j];if(a===held||b===held)continue;let dx=b.x-a.x,dy=b.y-a.y,ox=cardW+4-Math.abs(dx),oy=cardH+4-Math.abs(dy);if(ox>0&&oy>0){if(ox<oy){let q=(dx>=0?1:-1)*ox*.25;a.x-=q;b.x+=q;[a.vx,b.vx]=[b.vx,a.vx]}else{let q=(dy>=0?1:-1)*oy*.25;a.y-=q;b.y+=q;[a.vy,b.vy]=[b.vy,a.vy]}}}}
  for(let c of cards)if(c!==held){c.x=clamp(c.x,halfW,W-halfW);c.y=clamp(c.y,topBoundary+halfH,H-halfH)}for(let p of particles){p.life-=dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=140*dt}particles=particles.filter(p=>p.life>0)}
-function grab(pos,who){if(phase!=='play'||held)return false;let c=[...cards].reverse().find(c=>Math.abs(c.x-pos.x)<=cardW/2+6&&Math.abs(c.y-pos.y)<=cardH/2+6);if(!c)return false;held=c;owner=who;grabAt=performance.now();grabOffset={x:c.x-pos.x,y:c.y-pos.y};return true}
+function grab(pos,who){if(phase!=='play'||held)return false;let c=who==='hand'?focusCard:[...cards].reverse().find(c=>Math.abs(c.x-pos.x)<=cardW/2+6&&Math.abs(c.y-pos.y)<=cardH/2+6);if(!c)return false;held=c;owner=who;grabAt=performance.now();grabOffset={x:c.x-pos.x,y:c.y-pos.y};return true}
 function correctTarget(card,pos){
  if(!card)return null;
  return targets.find(a=>a.id===card.answer&&(
@@ -140,7 +144,7 @@ function loadScript(url){
 }
 function detailError(e){return String(e?.message||e||'Ralat tidak diketahui').slice(0,240)}
 function retireEngine(){const old=engine,busy=engineBusy;engine=null;model=null;if(old){Promise.resolve(busy).catch(()=>{}).then(()=>old.close?.()).catch(()=>{})}}
-function clearTracking(){handCamera=false;gestureReady=false;pinching=false;handPos=null;handPts=[];if(owner==='hand')cancelGrab()}
+function clearTracking(){clearGesture();handCamera=false;gestureReady=false;pinching=false;handPos=null;handPts=[];if(owner==='hand')cancelGrab()}
 function stopCamera(){
  cameraEpoch++;loading=false;aiState='off';clearTracking();retireEngine();
  if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;
@@ -169,12 +173,86 @@ function aiFailed(e,epoch){
  notify('Kamera kekal hidup. Sensor AI gagal; cuba semula atau gunakan tetikus.',true);
 }
 function mapped(p){let vw=video.videoWidth||W,vh=video.videoHeight||H,s=Math.max(W/vw,H/vh);return {x:(1-p.x)*vw*s+(W-vw*s)/2,y:p.y*vh*s+(H-vh*s)/2}}
-function results(r){if(!handCamera||phase!=='play')return;let pts=r.multiHandLandmarks?.[0];if(!pts){if(performance.now()-handSeen>350){if(owner==='hand')cancelGrab();handPos=null;handPts=[];pinching=false;gestureReady=false;$('status').textContent='Tunjukkan tangan'}return}
- let p=pts.map(mapped);handPts=p;handSeen=performance.now();let palm=Math.max(12,dist(p[0],p[9]),dist(p[5],p[17]));let ratio=dist(p[4],p[8])/palm;let threshold=cfg.sensitivity/150;let curled=[8,12,16,20].filter(i=>dist(p[i],p[0])<dist(p[i-2],p[0])*1.08).length;let avg=[8,12,16,20].reduce((s,i)=>s+dist(p[i],p[0]),0)/4/palm;let fist=curled>=3&&avg<1.35;let next=fist||ratio<(pinching?threshold*1.35:threshold);
- let raw=fist?{x:(p[5].x+p[17].x+p[0].x)/3,y:(p[5].y+p[17].y+p[0].y)/3}:{x:(p[4].x+p[8].x)/2,y:(p[4].y+p[8].y)/2};handPos=handPos?{x:handPos.x*.18+raw.x*.82,y:handPos.y*.18+raw.y*.82}:raw;
- if(!gestureReady){if(!next)gestureReady=true;pinching=next;$('status').textContent=next?'Buka jari dahulu':'🖐 Tangan terbuka – sedia';return}
- if(next&&!pinching&&!held)grab(handPos,'hand');if(owner==='hand'&&held){move(handPos);if(!next&&pinching)drop(handPos)}pinching=next;if(handCamera)$('status').textContent=next?(owner==='hand'?'✊ Memegang objek':'✊ Buka jari untuk mengambil kad seterusnya'):'🖐 Tangan terbuka – sedia';
+let focusCard=null, openSince=null, waitForOpen=false, wasFist=false;
+const LOST_MS=850;
+function clearGesture(){
+ if(owner==='hand')cancelGrab();
+ focusCard=null;openSince=null;waitForOpen=false;wasFist=false;
+ handPos=null;handPts=[];pinching=false;gestureReady=false;
 }
+function checkHand(now){
+ if(!handPos)return;
+ if(now-handSeen>LOST_MS){
+  clearGesture();$('status').textContent='Tunjukkan tangan';
+ }else if(now-handSeen>300){
+  focusCard=null;openSince=null;$('status').textContent='Tunjukkan tangan semula';
+ }
+}
+function nearby(pos){
+ const margin=clamp(cardW*.26,12,32);
+ let best=null,min=Infinity;
+ for(const c of cards){
+  const dx=Math.abs(c.x-pos.x),dy=Math.abs(c.y-pos.y);
+  const d=Math.hypot(Math.max(0,dx-cardW/2),Math.max(0,dy-cardH/2));
+  if(d>margin)continue;
+  const cost=d+Math.hypot(dx,dy)*.05;
+  if(cost<=min){best=c;min=cost}
+ }
+ return best;
+}
+function results(r){
+ if(!handCamera||phase!=='play')return;
+ const now=performance.now(),pts=r.multiHandLandmarks?.[0];
+ checkHand(now);
+ if(!pts){openSince=null;return}
+ const p=pts.map(mapped), gap=now-handSeen;
+ handPts=p;handSeen=now;
+ const palm=Math.max(12,dist(p[0],p[9]),dist(p[5],p[17]));
+ const ratio=dist(p[4],p[8])/palm;
+ const threshold=cfg.sensitivity/125;
+ const fingers=[8,12,16,20];
+ const curled=fingers.filter(i=>dist(p[i],p[0])<dist(p[i-2],p[0])*1.08).length;
+ const avg=fingers.reduce((s,i)=>s+dist(p[i],p[0]),0)/4/palm;
+ const fist=curled>=3&&avg<1.35;
+ const closed=fist||ratio<(pinching?threshold+.23:threshold);
+ const raw=fist?{x:(p[5].x+p[17].x+p[0].x)/3,y:(p[5].y+p[17].y+p[0].y)/3}
+                :{x:(p[4].x+p[8].x)/2,y:(p[4].y+p[8].y)/2};
+ const status=$('status');
+ // Ignore a brief opening or a tracking glitch before releasing the card.
+ if(pinching&&!closed){
+  if(openSince===null)openSince=now;
+  if(now-openSince<145)return;
+  if(owner==='hand')drop(handPos);
+  pinching=false;waitForOpen=false;
+ }
+ openSince=null;
+ const changed=fist!==wasFist;
+ wasFist=fist;
+ const alpha=!handPos||gap>300||changed?1:dist(raw,handPos)<12 ? .32 : .74;
+ handPos=alpha===1?raw:{x:handPos.x+(raw.x-handPos.x)*alpha,y:handPos.y+(raw.y-handPos.y)*alpha};
+ if(!gestureReady){
+  if(closed){status.textContent='Buka jari dahulu';return}
+  gestureReady=true;
+ }
+ if(owner==='pointer'){focusCard=null;waitForOpen=closed;pinching=closed;return}
+ if(!closed)waitForOpen=false;
+ // Preserve the highlighted card as fingers close and the cursor shifts.
+ const previous=focusCard;
+ focusCard=held||waitForOpen?null:nearby(handPos);
+ if(closed&&!pinching&&previous&&cards.includes(previous)&&gap<250&&
+    dist(previous,handPos)<Math.max(cardW, palm*.95)&&!focusCard)focusCard=previous;
+ pinching=closed;
+ if(closed&&!held&&focusCard){grab(handPos,'hand');focusCard=null}
+ if(owner==='hand'){
+  if(changed||gap>300)grabOffset={x:held.x-handPos.x,y:held.y-handPos.y};
+  grabOffset.x*=.75;grabOffset.y*=.75;
+  move(handPos);
+  if(!handCamera)return;
+  if(!held)waitForOpen=true;
+ }
+ status.textContent=waitForOpen?'✓ Betul! Buka jari dahulu':held?'✊ Seret ke petak':closed?'Gerak ke kad':focusCard?'Cubit untuk ambil kad':'🖐 Halakan ke kad';
+}
+
 
 async function prepareAI(epoch){
  if(epoch!==cameraEpoch||phase!=='play')return;
@@ -188,7 +266,7 @@ async function prepareAI(epoch){
    if(epoch!==cameraEpoch)return;
    if(!window.Hands)throw Error('Pustaka Hands tidak tersedia');
    candidate=new window.Hands({locateFile:file=>base+file});
-   candidate.setOptions({maxNumHands:1,modelComplexity:0,minDetectionConfidence:.55,minTrackingConfidence:.55,selfieMode:false});
+   candidate.setOptions({maxNumHands:1,modelComplexity:0,minDetectionConfidence:.5,minTrackingConfidence:.5,selfieMode:false});
    candidate.onResults(r=>{if(engine===candidate&&epoch===cameraEpoch&&handCamera)results(r)});
    if(typeof candidate.initialize==='function')await candidate.initialize();
    if(epoch!==cameraEpoch){await candidate.close?.();return}
@@ -243,7 +321,7 @@ $('aiInfo').onclick=()=>{
  notify('AI: '+aiState+' · '+protocol+' · Konteks selamat: '+secure+(lastAIError?' · '+lastAIError:''),aiState==='failed');
 };
 window.addEventListener('pagehide',stopCamera);document.addEventListener('visibilitychange',()=>{if(document.hidden&&phase==='play')pause()});
-function tick(t){let dt=last?Math.max(0,(t-last)/1000):0;last=t;if(phase==='play'){elapsed+=Math.min(dt,1);physics(Math.min(dt,.05));if(handCamera&&handPos&&performance.now()-handSeen>450){if(owner==='hand')cancelGrab();handPos=null;handPts=[];pinching=false;gestureReady=false;$('status').textContent='Tunjukkan tangan'}hud();render(t);if(!roundCfg.unlimited&&elapsed>=roundCfg.seconds)finish()}requestAnimationFrame(tick)}requestAnimationFrame(tick);
+function tick(t){let dt=last?Math.max(0,(t-last)/1000):0;last=t;if(phase==='play'){elapsed+=Math.min(dt,1);physics(Math.min(dt,.05));if(handCamera)checkHand(performance.now());hud();render(t);if(!roundCfg.unlimited&&elapsed>=roundCfg.seconds)finish()}requestAnimationFrame(tick)}requestAnimationFrame(tick);
 function accuracy(){return right+wrong?Math.round(100*right/(right+wrong)):0}
 function key(l=level,v=variant){return l+'-'+v}
 function finish(){if(phase!=='play')return;phase='results';cancelGrab();stopCamera();let acc=accuracy(),avg=dragTimes.length?(dragTimes.reduce((a,b)=>a+b,0)/dragTimes.length).toFixed(1):'0.0';let badge=right===total&&acc>=90?'Master Geometri':right>=total*.6?'Pakar Padanan':'Peneroka Geometri';
@@ -257,6 +335,6 @@ function settings(){let range=(id,label,min,max,step,suffix='')=>`<label class="
  $('body').querySelectorAll('input[type=range]').forEach(e=>e.oninput=()=>{$('val-'+e.id.slice(4)).textContent=e.value+e.dataset.suffix});
 }
 $('start').onclick=choose;$('teacher').onclick=settings;$('rank').onclick=ranking;
-$('help').onclick=()=>dialog('Cara Bermain',`<div class="challenges"><div class="setting"><h3>1. Sediakan kamera</h3><p>Benarkan akses kamera. Berdiri atau duduk di hadapan kamera supaya tangan kelihatan.</p></div><div class="setting"><h3>2. Cubit</h3><p>Halakan retikel pada kad. Rapatkan ibu jari dan jari telunjuk untuk mengambil kad.</p></div><div class="setting"><h3>3. Seret</h3><p>Gerakkan tangan ke petak sasaran. Retikel amber menunjukkan gestur memegang.</p></div><div class="setting"><h3>4. Lepaskan</h3><p>Bawa kad ke petak sasaran. Padanan betul disahkan secara automatik. Buka jari sebelum mengambil kad seterusnya.</p></div></div><p>Tanpa kamera: klik atau sentuh kad dan seret ke petak yang betul. Padanan betul disahkan secara automatik. Padanan di luar petak tidak ditolak markah.</p><p class="muted">Kamera diproses dalam pelayar. Aplikasi tidak merakam, menyimpan atau menghantar video murid.</p>`,[['Kembali',closeDialog]]);
+$('help').onclick=()=>dialog('Cara Bermain',`<div class="challenges"><div class="setting"><h3>1. Sediakan kamera</h3><p>Benarkan akses kamera. Berdiri atau duduk di hadapan kamera supaya tangan kelihatan.</p></div><div class="setting"><h3>2. Cubit</h3><p>Halakan bulatan pada kad sehingga bingkai hijau muncul. Rapatkan ibu jari dan jari telunjuk untuk mengambil kad.</p></div><div class="setting"><h3>3. Seret</h3><p>Kekalkan cubitan dan seret kad ke petak sasaran. Jika terlepas kad semasa mencubit, gerakkan bulatan semula ke kad.</p></div><div class="setting"><h3>4. Lepaskan</h3><p>Bawa kad ke petak sasaran. Padanan betul disahkan secara automatik. Buka jari sebelum mengambil kad seterusnya.</p></div></div><p>Tanpa kamera: klik atau sentuh kad dan seret ke petak yang betul. Padanan betul disahkan secara automatik. Padanan di luar petak tidak ditolak markah.</p><p class="muted">Kamera diproses dalam pelayar. Aplikasi tidak merakam, menyimpan atau menghantar video murid.</p>`,[['Kembali',closeDialog]]);
 $('pause').onclick=pause;$('back').onclick=()=>{pause();dialog('Kembali ke Menu?','<p>Pusingan semasa tidak akan disimpan.</p>',[['Ya, kembali',home],['Sambung',()=>{phase='play';closeDialog()}]])};$('audio').onclick=()=>{cfg.sound=!cfg.sound;save('argeo_magic_settings_v1',cfg);$('audio').textContent=cfg.sound?'Bunyi: hidup':'Bunyi: senyap'};$('audio').textContent=cfg.sound?'Bunyi: hidup':'Bunyi: senyap';$('full').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else if(document.documentElement.requestFullscreen)await document.documentElement.requestFullscreen();else notify('Gunakan paparan landskap untuk skrin lebih luas.')}catch(e){notify('Skrin penuh tidak disokong pada peranti ini.')}};document.fonts?.ready.then(()=>{if(phase==='play')render(performance.now())});
 </script></body></html>

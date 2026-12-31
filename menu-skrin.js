@@ -153,7 +153,9 @@
   }
   let last=''
   function layout() {
-    if(!handheld && !small.matches) {
+    // Some tablets report a desktop browser and a fine primary pointer.
+    const tabletMenu = (front || page === 'makmal-ar') && (navigator.maxTouchPoints > 0 || matchMedia('(orientation:portrait)').matches)
+    if(!handheld && !small.matches && !tabletMenu) {
       root.classList.remove('geoDevice')
       frame.remove()
       last=''

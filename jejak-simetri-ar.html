@@ -23,7 +23,99 @@ const palette={3:['#F6CB70','#9D6528'],4:['#83BCEB','#356FA6'],5:['#B5D884','#50
 function geometry(){const n=Number(shape.value);return n===4?{pts:[[-130,-100],[130,-100],[130,100],[-130,100]],angles:[-Math.PI/2,0]}:{pts:Array.from({length:n},(_,i)=>[150*Math.cos(-Math.PI/2+2*Math.PI*i/n),150*Math.sin(-Math.PI/2+2*Math.PI*i/n)]),angles:Array.from({length:n},(_,i)=>-Math.PI/2+i*Math.PI/n)}}
 function polygon(pts,fill,edge){if(pts.length<3)return;ctx.beginPath();pts.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.closePath();ctx.fillStyle=fill;ctx.strokeStyle=edge;ctx.lineWidth=4;ctx.lineJoin='round';ctx.fill();ctx.stroke()}
 function clip(pts,a){const d=([x,y])=>-Math.sin(a)*x+Math.cos(a)*y;let out=[];for(let i=0;i<pts.length;i++){const p=pts[i],q=pts[(i+1)%pts.length],u=d(p),v=d(q);if(u>=-1e-8)out.push(p);if((u>1e-8&&v< -1e-8)||(u< -1e-8&&v>1e-8)){let t=u/(u-v);out.push([p[0]+t*(q[0]-p[0]),p[1]+t*(q[1]-p[1])])}}return out}
-function draw(){const {pts,angles}=geometry(),[fill,edge]=palette[Number(shape.value)],a=angles[index];ctx.clearRect(0,0,480,480);ctx.save();ctx.translate(240,240);polygon(fold?clip(pts,a):pts,fill,edge);if(revealed||fold){const lines=fold?[a]:angles.slice(0,revealed);for(const t of lines){ctx.beginPath();ctx.setLineDash([10,7]);ctx.strokeStyle=t===a?'#A52F36':'#76576D';ctx.lineWidth=t===a?4:2;ctx.moveTo(-185*Math.cos(t),-185*Math.sin(t));ctx.lineTo(185*Math.cos(t),185*Math.sin(t));ctx.stroke()}ctx.setLineDash([])}ctx.restore();count.textContent='Paksi ditemui: '+revealed+' / '+angles.length;fact.textContent=fold?'Bentuk dilipat pada paksi '+(index+1)+'. Kedua-dua bahagian bertindih.':revealed===angles.length?'Tahniah! '+shape.options[shape.selectedIndex].text+' mempunyai '+angles.length+' paksi simetri.':revealed?'Bagus! Tekan Tunjuk Paksi sekali lagi untuk menemui paksi seterusnya.':'Tekan Tunjuk Paksi untuk menemui paksi pertama.';document.getElementById('axis').textContent=revealed===angles.length?'Semua Paksi Ditemui':'Tunjuk Paksi';document.getElementById('axis').disabled=revealed===angles.length;document.getElementById('fold').disabled=revealed===0;document.getElementById('fold').textContent=fold?'Buka Lipatan':'Lipat'}
-shape.onchange=()=>{revealed=0;index=0;fold=false;draw()};document.getElementById('axis').onclick=()=>{if(revealed<geometry().angles.length){index=revealed++;fold=false;draw()}};document.getElementById('reset-axis').onclick=()=>{revealed=0;index=0;fold=false;draw()};document.getElementById('fold').onclick=()=>{if(revealed){fold=!fold;draw()}};
+const foldButton=document.getElementById('fold'), axisButton=document.getElementById('axis');
+let phase=0, frameId=0;
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+
+function paint(){
+  const {pts,angles}=geometry(), a=angles[index];
+  const [fill,edge]=palette[Number(shape.value)];
+  ctx.clearRect(0,0,480,480);
+  ctx.save();
+  ctx.translate(240,240);
+  if(phase===0) polygon(pts,fill,edge);
+  else {
+    polygon(clip(pts,a),fill,edge);
+    // Rotate only the moving half around the selected axis. A point
+    // on the crease has zero depth and stays fixed throughout the fold.
+    const u=Math.cos(a),v=Math.sin(a);
+    const theta=phase*Math.PI, lift=Math.sin(theta);
+    const flap=clip(pts,a+Math.PI).map(([x,y])=>{
+      const along=x*u+y*v, across=-x*v+y*u;
+      const depth=-across*lift, scale=760/(760-depth);
+      const d=across*Math.cos(theta);
+      return [(along*u-d*v)*scale,(along*v+d*u)*scale];
+    });
+    ctx.save();
+    ctx.shadowColor='rgba(60,35,10,'+(.30*lift)+')';
+    ctx.shadowBlur=18*lift;
+    ctx.shadowOffsetX=9*lift;
+    ctx.shadowOffsetY=10*lift;
+    polygon(flap,fill,edge);
+    ctx.restore();
+    ctx.save();
+    ctx.clip();
+    const shade=ctx.createLinearGradient(0,0,-v*145*Math.cos(theta),u*145*Math.cos(theta));
+    shade.addColorStop(0,'rgba(57,27,0,'+(.32*lift)+')');
+    shade.addColorStop(1,'rgba(255,255,255,'+(.46*lift)+')');
+    ctx.fillStyle=shade;
+    ctx.fillRect(-240,-240,480,480);
+    ctx.restore();
+  }
+  if(revealed){
+    ctx.setLineDash([10,7]);
+    for(const t of phase>0?[a]:angles.slice(0,revealed)){
+      ctx.beginPath();
+      ctx.strokeStyle=t===a?'#A52F36':'#76576D';
+      ctx.lineWidth=t===a?4:2;
+      ctx.moveTo(-185*Math.cos(t),-185*Math.sin(t));
+      ctx.lineTo(185*Math.cos(t),185*Math.sin(t));
+      ctx.stroke();
+    }
+  }
+  ctx.restore();
+}
+function draw(){
+  const total=geometry().angles.length;
+  paint();
+  count.textContent='Paksi ditemui: '+revealed+' / '+total;
+  fact.textContent=frameId?(fold?'Perhatikan lipatan pada paksi '+(index+1)+'.':'Lipatan sedang dibuka.')
+    :fold?'Bentuk dilipat pada paksi '+(index+1)+'. Kedua-dua bahagian bertindih.'
+    :revealed===total?'Tahniah! '+shape.options[shape.selectedIndex].text+' mempunyai '+total+' paksi simetri.'
+    :revealed?'Tekan Lipat atau Tunjuk Paksi untuk meneroka paksi seterusnya.'
+    :'Tekan Tunjuk Paksi untuk menemui paksi pertama.';
+  axisButton.textContent=revealed===total?'Semua Paksi Ditemui':'Tunjuk Paksi';
+  axisButton.disabled=revealed===total;
+  foldButton.disabled=!revealed;
+  foldButton.textContent=fold?'Buka Lipatan':'Lipat';
+}
+function flatten(){
+  cancelAnimationFrame(frameId);
+  frameId=phase=0;
+  fold=false;
+}
+shape.onchange=document.getElementById('reset-axis').onclick=()=>{
+  flatten();revealed=index=0;draw();
+};
+axisButton.onclick=()=>{
+  if(revealed<geometry().angles.length){flatten();index=revealed++;draw()}
+};
+foldButton.onclick=()=>{
+  if(!revealed)return;
+  cancelAnimationFrame(frameId);
+  fold=!fold;
+  const from=phase,to=fold?1:0;
+  const duration=1350*Math.abs(to-from);
+  if(reduced.matches||!duration){frameId=0;phase=to;draw();return}
+  const start=performance.now();
+  function tick(now){
+    const t=Math.max(0,Math.min(1,(now-start)/duration));
+    phase=from+(to-from)*t*t*(3-2*t);
+    if(t<1){paint();frameId=requestAnimationFrame(tick)}
+    else{phase=to;frameId=0;draw()}
+  }
+  frameId=requestAnimationFrame(tick);
+  draw();
+};
 document.getElementById('open').onclick=()=>{if(!window.isSecureContext||location.protocol==='file:'){document.getElementById('status').textContent='Buka aplikasi melalui HTTPS (contohnya GitHub Pages) untuk mengaktifkan kamera.';return}document.getElementById('frame').src='makmal-marker-ar.html?mode='+'symmetry'+'&shape='+shape.value;document.getElementById('camera').hidden=false};document.getElementById('close').onclick=()=>{document.getElementById('camera').hidden=true;document.getElementById('frame').src='about:blank'};draw();
 </script></body></html>

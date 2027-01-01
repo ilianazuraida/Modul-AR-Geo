@@ -41,7 +41,10 @@
 .menu .char canvas,.menu .char .face{height:clamp(110px,17vh,180px)}
 .board .stat{font-size:20px}
 }
-</style></head>
+</style><style>.menu .chars .char{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+.menu .chars .char .face{display:flex;align-items:center;justify-content:center;width:100%}
+.menu .chars .char .face canvas{display:block;position:static;margin:auto;width:auto;max-width:100%;height:100%;object-fit:contain}
+.menu .choiceName{min-height:2.3em;line-height:1.15;display:grid;place-items:center;text-align:center}</style></head>
  <body>
   <div id="stage">
    <div id="game"></div>
@@ -517,7 +520,7 @@ function menu(){Snd.music(0);
    <input id="nameIn" maxlength="14" autocomplete="off" placeholder="Taip nama anda" value="${esc(G.name)}">
    <p class="hint" id="nameHint"></p>
    <p class="q">Pilih peneroka anda:</p>
-   <div class="chars">${['tegar','puteri'].map(k=>`<button class="char ${G.char===k?'sel':''}" data-c="${k}"><span class="face" data-k="${k}"></span><br>${CH[k].nama}</button>`).join('')}</div>
+   <div class="chars">${['tegar','puteri'].map(k=>`<button class="char ${G.char===k?'sel':''}" data-c="${k}"><span class="face" data-k="${k}"></span><span class="choiceName">${CH[k].nama}</span></button>`).join('')}</div>
    <p class="q">Pilih peringkat:</p>
    <div class="dest">${LEVELS.map((l,i)=>`<button data-l="${i}" ${(!P||i<P.unlocked)?'':'disabled'}>Peringkat ${l.id}<br>${l.nama}<small>${'★'.repeat(P?P.stars[i]||0:0)}${'☆'.repeat(3-(P?P.stars[i]||0:0))}</small></button>`).join('')}</div>
    <p>Markah tertinggi: ${P?P.best:0}</p>`,'wide');

@@ -332,11 +332,26 @@
  [[9,22]],
  [[11,25],[16,27],[22,28],[28,28],[34,28],[39,28]],
  [[42,28.5],[50,29],[55,28],[62,27],[68,27],[74,27]],
- [[67,27],[60,27],[54,28],[50,29],[47,32],[46,36],[50,39],[52,43],[49,46],[52,48],[59,49],[65,50],[58,53],[52,57],[49,61],[48,64]],
- [[46,67],[43,69],[38,70],[31,70],[23,71]],
- [[30,70],[38,70],[44,71],[47,75],[47,79],[47,83],[49,87],[52,90]],
- [[56,91],[60,89]]
+ [[82,27],[90,27],[95,29],[97,33],[97,38],[97,43],[95,46],[90,48],[82,49],[74,49]],
+ [[66,49],[58,49],[51,48],[45,48],[38,48],[31,49],[23,49]],
+ [[15,49],[8,49],[4,51],[3,55],[3,60],[3,65],[5,69],[11,71],[17,71],[23,71.6]],
+ [[31,71],[39,71],[47,71],[55,71],[63,71],[70,71],[76,71]],
+ [[84,71],[91,71],[96,73],[97,78],[97,83],[95,88],[93,91]]
  ]
+ const trail=document.createElementNS('http://www.w3.org/2000/svg','svg')
+ trail.setAttribute('viewBox','0 0 1000 1500')
+ trail.setAttribute('preserveAspectRatio','none')
+ trail.style.cssText='position:absolute;inset:0;width:100%;height:100%;pointer-events:none'
+ const route=[vertical[1].at(-1),...vertical.slice(2).flat()].map(([x,y])=>x*10+','+y*15).join(' ')
+ // Hide the stray shortcuts painted between the signboards with small pines.
+ const grove=[[471,587],[495,610],[511,635],[514,663],[501,689],[477,705],[538,885],[511,908],[491,935],[484,964],[477,990],[460,1015],[437,1032],[406,1045],[463,1300],[489,1321],[509,1345],[524,1366],[550,1381],[579,1395],[605,1395]]
+ const undergrowth='<path d="M470 580Q550 643 475 705M542 867Q487 915 480 965T397 1050M464 1303Q520 1390 609 1392" stroke="#75ae43" stroke-width="47" stroke-linecap="round" fill="none"/>'
+ const trees=grove.map(([x,y],i)=>'<g transform="translate('+x+' '+y+')" stroke="#275338" stroke-width="2" stroke-linejoin="round"><ellipse cy="13" rx="20" ry="9" fill="#80b644" stroke="none"/><path d="M0 -34L-15 -8L-8 -11L-21 8L-12 5L-25 19L0 13L23 19L12 4L20 7L8 -12L14 -9Z" fill="'+(i%2?'#328c43':'#5ca93c')+'"/><path d="M0 -26L-7 -11M-2 -6L-13 6M-2 6L-12 13" stroke="#c0df62" stroke-width="4" fill="none"/></g>').join('')
+ trail.innerHTML=undergrowth+trees+'<g fill="none" stroke-linecap="round" stroke-linejoin="round"><polyline points="'+route+'" stroke="#ffefc6" stroke-width="28"/><polyline points="'+route+'" stroke="#773915" stroke-width="9" stroke-dasharray="11 17"/></g>'+
+ [[970,550,90],[501,720,180],[30,900,90],[500,1065,0],[970,1200,90]].map(([x,y,a])=>'<path transform="translate('+x+' '+y+') rotate('+a+')" d="M-13 -14 L9 0 -13 14" stroke="#22724a" fill="none" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>').join('')
+ sheet.prepend(trail)
+ function showTrail(){trail.style.display=wide.matches?'none':'block'}
+ showTrail();wide.addEventListener('change',showTrail)
  function currentStop(){
    const left=parseFloat(original.style.left)
    return [6.92,32.89,51.82,76.7,90.66,68.93,12.62].findIndex(x=>Math.abs(x-left)<.02)

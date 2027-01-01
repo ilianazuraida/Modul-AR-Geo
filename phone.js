@@ -125,7 +125,7 @@
  if(!grid||grid.children.length!==6)return
  const style=document.createElement('style')
  style.textContent=`
- #riverMap{display:none}
+ #riverMap,#riverMap .tabletTools{display:none}
  @media (orientation:portrait), ${touchMap?'all':'(any-pointer:coarse)'}{
  html[data-page=misi-ar-geo] body{padding:0!important;gap:0!important;margin:0!important}
  html[data-page=misi-ar-geo] body>:is(header,main.frame,.controls,.status,.missionChoices){display:none!important}
@@ -164,6 +164,17 @@
  #riverMap button[data-n]:is(:disabled,.here)::after{content:"🔒";position:absolute;top:0;right:0;font-size:clamp(14px,2.7vmin,25px);padding:3px;border-radius:50%;background:#fff4d9;border:2px solid #865129}
  #riverMap button[data-n].here:enabled::after{content:"➜";color:white;background:#095c36;border-color:#ffea8f}
  #riverMap button[data-n]:enabled:is(:active,:focus-visible){outline:4px solid #ffba19;background:#ffe38033}
+ #riverMap .sheet .journeyPin{position:absolute;z-index:1;transform:translate(-50%,-50%);display:flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;box-shadow:none;border:0;background:none;overflow:visible;--face:clamp(20px,3.6vmin,38px)}
+ #riverMap .journeyPin img{width:var(--face);height:var(--face);object-fit:cover;background:#fff9d8;border:2px solid #fff3b9;border-radius:50%;box-shadow:0 1px 4px #4c210a99}
+ #riverMap .journeyPin img+img{margin-left:-5px}
+ #riverMap .journeyLabel{position:absolute;left:93%;padding:4px 7px;background:linear-gradient(#ffde61,#ffab28);color:#52250a;white-space:nowrap;border-radius:22px;border:2px solid ivory;box-shadow:0 2px 0 #883f10,0 2px 6px #56251099;font:400 clamp(12px,1.9vmin,19px)/1 GeoTitle,sans-serif!important;animation:nextHop 1.4s ease-in-out infinite}
+ #riverMap .back .journeyLabel{left:auto;right:93%}
+ #riverMap .sheet .journeyPin.travelling{opacity:1;pointer-events:none}
+ #riverMap .travelling .journeyLabel{display:none}
+ #riverMap .travelling img{animation:nextHop .38s ease-in-out infinite}
+ #riverMap .travelling img+img{animation-delay:-.19s}
+ @keyframes nextHop{50%{transform:translateY(-4px)}}
+ @media(prefers-reduced-motion:reduce){#riverMap .journeyPin *{animation:none!important}}
  #riverMap .pop{top:4px;max-height:96%;overflow:auto}
  @media(orientation:landscape){
 
@@ -197,6 +208,37 @@
  #arGeoMenuOverlay #arGeoClaim{grid-column:1/-1}
  }
  }
+ @media(min-width:560px) and (min-height:540px){
+ #riverMap .inner{inset:0;background:#fff9e9}
+ #riverMap .bar,#riverMap .go{display:none}
+ #riverMap .area{flex:1 1 0;height:auto;min-height:0;background:#83c981}
+ #riverMap .tabletTools{
+ position:absolute;z-index:2;inset:env(safe-area-inset-top) env(safe-area-inset-right) auto env(safe-area-inset-left);
+ display:flex;justify-content:space-between;align-items:center;gap:clamp(4px,.8vw,16px);
+ padding:clamp(8px,1.5vmin,18px);pointer-events:none}
+ #riverMap .tabletTools :is(a,button){
+ pointer-events:auto;font:400 clamp(15px,1.75vw,24px)/1.12 GeoTitle,sans-serif;
+ min-height:44px;padding:6px clamp(6px,1vw,18px);white-space:nowrap;text-align:center;
+ color:#28472e;border:2px solid #8b5829;background:linear-gradient(#fffef2,#ffedbe);
+ box-shadow:inset 0 0 0 2px #fff8df,0 3px 0 #70421e,0 5px 9px #29160755}
+ #riverMap .tabletTools a{font-size:clamp(13px,1.38vw,20px);color:#603818}
+ #riverMap .tabletTools .launch{background:linear-gradient(#39975b,#106040);color:white;border-color:#14452c;box-shadow:inset 0 0 0 2px #a7d989,0 3px 0 #113f28,0 5px 9px #29160755}
+ #riverMap .tabletTools .player{min-width:0;white-space:normal;overflow-wrap:anywhere;max-width:30%;background:#fff9e7}
+ #riverMap .tabletTools span{white-space:nowrap;font:400 clamp(21px,2.75vw,38px)/1.15 GeoTitle,sans-serif!important;color:#114932;-webkit-text-stroke:5px #fff9df;paint-order:stroke fill;text-shadow:0 3px 4px #52351180}
+ #riverMap .tabletTools :is(a,button):active{transform:translateY(2px)}
+ #riverMap .pop{top:calc(72px + env(safe-area-inset-top));max-height:70%}
+ @media(max-width:759px){
+ #riverMap .tabletTools :is(a,button){white-space:normal;font-size:14px}
+ #riverMap .tabletTools a{max-width:19%}
+ #riverMap .tabletTools .player{max-width:26%}
+ }
+ @media(orientation:portrait){
+ #riverMap .tabletTools{top:auto;bottom:env(safe-area-inset-bottom)}
+ #riverMap .pop{top:auto;bottom:calc(80px + env(safe-area-inset-bottom))}
+ #riverMap .sheet{box-shadow:none;top:0;transform:translateX(-50%)}
+ #riverMap .sheet .bank{position:absolute;left:0;top:99.9%;width:100%;height:var(--bank);background-image:inherit;background-size:100% max(1600%,var(--depth));background-position:center bottom;transform:scaleY(-1);pointer-events:none}
+ }
+ }
  }
  `
  document.head.append(style)
@@ -204,17 +246,24 @@
  map.id='riverMap'
  map.innerHTML=`<div class="inner"><div class="bar"><a aria-label="Halaman Utama" href="../index.html">←</a><div class="guide" role="status"></div><button aria-label="Menu pemain" aria-expanded="false">☰</button></div>
 
+ <div class="tabletTools" role="group" aria-label="Misi AR-Geo">
+ <a href="../index.html">← Kembali ke Menu Utama</a><span>Misi AR-Geo</span>
+ <button class="launch"></button><button class="player" aria-expanded="false" title="Menu pemain"></button>
+ <button class="swap">👥 Tukar Pemain</button></div>
  <div class="area"><div class="sheet" role="group" aria-label="Peta Pengembaraan AR-Geo"></div></div>
   <button class="go"></button><div class="pop" hidden><div></div><button>Tukar Pemain</button><button>Padam kemajuan</button><button>Tutup</button></div></div>`
  document.body.append(map)
  const q=s=>map.querySelector(s), pop=q('.pop'), toggle=q('.bar button'), guide=q('.guide'), sheet=q('.sheet')
- function menu(on){pop.hidden=!on;toggle.setAttribute('aria-expanded',on);q('.pop div').textContent=el('arGeoGreeting').textContent}
+ const tools=q('.tabletTools'), launch=q('.launch'), player=q('.player')
+ player.onclick=()=>menu(pop.hidden)
+ q('.swap').onclick=()=>change.click()
+ function menu(on){player.setAttribute('aria-expanded',on);pop.hidden=!on;toggle.setAttribute('aria-expanded',on);q('.pop div').textContent=el('arGeoGreeting').textContent}
  toggle.onclick=()=>menu(pop.hidden)
  const [change,reset,close]=pop.querySelectorAll('button')
  change.onclick=()=>{menu(false);el('arGeoSwitchProfile')?.click()}
  reset.onclick=()=>{if(confirm('Padam kemajuan pemain ini dan mula semula?')){menu(false);el('reset').click()}}
  close.onclick=()=>menu(false)
- map.addEventListener('click',e=>{if(!pop.hidden&&!pop.contains(e.target)&&e.target!==toggle)menu(false)})
+ map.addEventListener('click',e=>{if(!pop.hidden&&!pop.contains(e.target)&&e.target!==toggle&&e.target!==player)menu(false)})
  const names=['Peneroka Bentuk','Detektif Prisma','Penyiasat Prisma','Pereka Poligon','Pakar Simetri','Penakluk Geometri']
 
  const area=q('.area'), wide=matchMedia('(orientation:landscape)')
@@ -234,6 +283,7 @@
  sheet.append(bank)
  const boards=[[604,345],[925,345],[1261,345],[1264,600],[932,600],[590,600]]
  function layout(){
+   if(!walking)drawPin(0)
    const landscape=wide.matches
    const width=area.clientWidth,height=area.clientHeight
    if(!width||!height)return
@@ -242,8 +292,10 @@
    const bottom=parseFloat(getComputedStyle(q('.pop')).getPropertyValue('--safe-bottom'))||0
    // Preserve all landmarks between y=236 and y=714, including the trophy.
    const scale=Math.min(width/1536,(height-bottom)/490,(width-2*inset)/1350,inset>15?(width-2*inset-92)/1290:Infinity)
-   const w=landscape?1536*scale:Math.min(width,height*2/3)
-   const h=landscape?1024*scale:w*1.5
+   const tallTablet=!landscape&&tools.offsetHeight>0
+   const w=tallTablet?width:landscape?1536*scale:Math.min(width,height*2/3)
+   const reserve=tools.offsetHeight+(parseFloat(getComputedStyle(tools).bottom)||0)
+   const h=tallTablet?Math.min(height,(height-reserve)/.943):landscape?Math.max(1024*scale,tools.offsetHeight?height:0):w*1.5
    const y=Math.min(0,Math.max(height-h,(height-bottom)/2-475*scale))
    Object.assign(sheet.style,{width:w+'px',height:h+'px',left:landscape?(width-w)/2+'px':'',top:landscape?y+'px':'',backgroundImage:'url("'+(landscape?panorama:bg)+'")'})
    sheet.style.setProperty('--extra',Math.max(0,(width-w)/2+1)+'px')
@@ -252,23 +304,107 @@
    sheet.style.setProperty('--depth',h+'px')
    buttons.forEach((b,i)=>{
      const [cx,cy]=landscape?boards[i]:portrait[i]
-     Object.assign(b.style,landscape?{left:cx*scale+'px',top:cy*scale+'px',width:272*scale+'px',height:204*scale+'px'}:{left:cx+'%',top:cy+'%',width:'38%',height:'19%'})
+     Object.assign(b.style,landscape?{left:cx*scale+'px',top:cy*h/1024+'px',width:272*scale+'px',height:204*h/1024+'px'}:{left:cx+'%',top:cy+'%',width:'38%',height:'19%'})
    })
  }
+ // Mirror the existing journey without changing the saved profile or mission gates.
+ const original=el('traveler'), nextKey=el('mapNext')
+ const pin=document.createElement('button')
+ pin.className='journeyPin'
+ pin.type='button'
+ const badge=document.createElement('span')
+ badge.className='journeyLabel'
+ for(const img of original.querySelectorAll('img')){
+   const face=img.cloneNode(false);face.alt='';pin.append(face)
+ }
+ pin.append(badge);sheet.append(pin)
+ // Each segment starts at the preceding stop. Coordinates are percentages of each illustration.
+ const horizontal=[
+ [[6,59]],
+ [[10,62],[16,63],[22,62],[26,59],[27.5,55],[28,51],[28,47],[30,45],[32,44]],
+ [[35,44],[39,45],[43,45],[47,43.5],[50,42.5]],
+ [[54,43.5],[58,44.7],[62,44.6],[66,44],[69,43],[71,42.5]],
+ [[76,43],[81,44],[86,45],[91,45],[94,47],[94,51],[92,55]],
+ [[91,60],[90,65],[87,69],[81,70],[76,69],[70,69],[65,70]],
+ [[60,71],[54,71],[48,70],[43,70],[37,70],[31,70],[28,66],[27,61],[27.5,55]]
+ ]
+ const vertical=[
+ [[9,22]],
+ [[11,25],[16,27],[22,28],[28,28],[34,28],[39,28]],
+ [[42,28.5],[50,29],[55,28],[62,27],[68,27],[74,27]],
+ [[67,27],[60,27],[54,28],[50,29],[47,32],[46,36],[50,39],[52,43],[49,46],[52,48],[59,49],[65,50],[58,53],[52,57],[49,61],[48,64]],
+ [[46,67],[43,69],[38,70],[31,70],[23,71]],
+ [[30,70],[38,70],[44,71],[47,75],[47,79],[47,83],[49,87],[52,90]],
+ [[56,91],[60,89]]
+ ]
+ function currentStop(){
+   const left=parseFloat(original.style.left)
+   return [6.92,32.89,51.82,76.7,90.66,68.93,12.62].findIndex(x=>Math.abs(x-left)<.02)
+ }
+ let at=Math.max(0,currentStop()),target=at,walking=false,frame=0,started=0,duration=0
+ function drawPin(now){
+   const path=wide.matches?horizontal:vertical
+   const points=[path[at].at(-1)]
+   if(target>at)for(let i=at+1;i<=target;i++)points.push(...path[i])
+   else for(let i=at;i>target;i--)points.push(...path[i].slice(0,-1).reverse(),path[i-1].at(-1))
+   const t=walking?Math.max(0,Math.min(1,(now-started)/duration)):1
+   const phase=t*(points.length-1),i=Math.floor(phase),a=points[i],b=points[i+1]||a
+   const x=a[0]+(b[0]-a[0])*(phase-i),y=a[1]+(b[1]-a[1])*(phase-i)
+   pin.style.left=x+'%';pin.style.top=y+'%'
+   pin.classList.toggle('back',x>55)
+   if(walking&&t<1)frame=requestAnimationFrame(drawPin)
+ }
+ function syncJourney(moving){
+   if(moving!==walking){
+     cancelAnimationFrame(frame)
+     walking=moving
+     if(moving){
+       // The original first trip visits eight waypoints before opening Misi 1.
+       target=at===0&&currentStop()===0?1:currentStop()
+       if(target<0)target=1
+       duration=at===0&&target===1?4260:2780
+       started=performance.now()
+     }else at=target=Math.max(0,currentStop())
+     drawPin(performance.now())
+   }else if(!moving){
+     at=target=Math.max(0,currentStop());drawPin(0)
+   }
+   pin.classList.toggle('travelling',moving)
+   pin.disabled=moving
+   const forward=!nextKey.disabled||(at<6&&!grid.children[at].disabled)
+   const dest=moving?target:forward?(at+1)%7:at
+   const title=dest?'Misi '+dest:'MULA'
+   badge.textContent=(!moving&&forward&&at?'NEXT ➜ ':'')+title
+   pin.setAttribute('aria-label',(moving?'Menuju ':forward?'Gerak ke ':'Buka ')+title)
+ }
+ pin.onclick=()=>{
+   if(!pop.hidden){menu(false);return}
+   if(!nextKey.disabled)nextKey.click()
+   else if(at<6&&!grid.children[at].disabled)buttons[at].click()
+   else if(at)buttons[at-1].click()
+ }
+ new MutationObserver(update).observe(nextKey,{childList:true,attributes:true,attributeFilter:['disabled','hidden']})
  function update(){
    const moving=el('traveler').classList.contains('walk')
+   syncJourney(moving)
    const next=Array.from(grid.children).filter(b=>!b.disabled).length
    buttons.forEach((b,i)=>{b.disabled=grid.children[i].disabled;b.classList.toggle('here',i+1===next)})
    const go=q('.go')
+   player.textContent=el('arGeoGreeting').textContent
+   const done=el('progress').textContent.includes('AR-Geo lengkap')
+   launch.textContent=moving?'Dalam perjalanan…':done?'🏆 AR-Geo lengkap!':next===1?'🧭 MULA → Misi 1':next?'🧭 Misi '+(next-1)+' → Misi '+next:'Pilih misi'
+   launch.disabled=moving||!next||done
+   launch.onclick=()=>buttons[next-1]?.click()
    go.disabled=moving||!next
    go.textContent=next?'Misi '+next+' · '+names[next-1]+' →':'Pilih misi'
    go.onclick=()=>buttons[next-1]?.click()
    guide.textContent=moving?'Dalam perjalanan…':next?'Tekan Misi '+next:'Pilih misi'
  }
+ for(const id of ['arGeoGreeting','progress'])new MutationObserver(update).observe(el(id),{childList:true,subtree:true,characterData:true})
  new MutationObserver(update).observe(grid,{subtree:true,childList:true,attributes:true})
  new MutationObserver(update).observe(el('traveler'),{attributes:true,attributeFilter:['class']})
  window.addEventListener('resize',layout)
- if(window.ResizeObserver){const observer=new ResizeObserver(layout);observer.observe(area);observer.observe(q('.bar'))}
+ if(window.ResizeObserver){const observer=new ResizeObserver(layout);observer.observe(area);observer.observe(q('.bar'));observer.observe(tools)}
  layout()
  update()
  })

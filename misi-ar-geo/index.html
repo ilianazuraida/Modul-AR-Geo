@@ -143,7 +143,7 @@ button,input,select,textarea,a.btn,a.button,.btn,.pill,#mapNext,.argeo-home-nav,
 </style>
 <style id="misi6-banner-scoped">#mission6 .gamepanel::before{background:#fff9e9 url("banner-misi6-v39.png") center/contain no-repeat!important;height:auto!important;aspect-ratio:3/1;width:100%!important;max-width:650px!important;border:0!important}</style><style>#arGeoActivityConfirm[hidden]{display:none!important}</style><style id="banner-full-width-v40">#game .gamepanel::before,#mystery .gamepanel::before,#arGame .gamepanel::before,#detective .gamepanel::before,#mission3 .gamepanel::before,#mission4 .gamepanel::before,#mission5 .gamepanel::before,#mission6 .gamepanel::before{width:100%!important;max-width:none!important;height:auto!important;aspect-ratio:3/1;background-size:contain!important}.mission-menu-banner{width:100%!important;max-width:none!important;height:auto!important}.mission-banner-v39{max-width:none!important}</style><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="manifest" href="../app.webmanifest"><link rel="apple-touch-icon" href="../geo192.png"><meta name="apple-mobile-web-app-capable" content="yes">
-<link rel="stylesheet" href="../phone.css"><script src="../phone.js?v=laluan5" data-page="misi-ar-geo" data-mission="1"></script><style>#arGeoCertificate{padding:10px;align-items:safe center;overflow-y:auto}
+<link rel="stylesheet" href="../phone.css"><script src="../phone.js?v=laluan5" data-page="forest-map" data-mission="1"></script><script>document.documentElement.dataset.page="misi-ar-geo"</script><style>#arGeoCertificate{padding:10px;align-items:safe center;overflow-y:auto}
 #arGeoCertificate .arGeoIdentityCard{margin:auto;padding:clamp(8px,2vw,24px);overflow-wrap:anywhere}
 .certControls{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px;margin:12px 0}
 #arGeoCertificate .certControls button,#certSave{border-radius:12px;padding:12px 14px;margin:0;font:17px Jua,sans-serif!important;background:#31694e;color:white;text-decoration:none}
@@ -164,7 +164,7 @@ button,input,select,textarea,a.btn,a.button,.btn,.pill,#mapNext,.argeo-home-nav,
  html body #arGeoCertificate:not([hidden]){display:block!important;position:static!important;overflow:visible!important;padding:0!important;margin:0!important;width:100%!important;height:auto!important}
  #arGeoCertificate #certPaper{display:block!important;margin:0 auto!important;width:96%!important;height:auto!important;max-width:none!important}
 }</style></head><body><header><a class="argeo-home-nav" href="../index.html" aria-label="Kembali ke Menu Utama AR-Geo">← Kembali ke Menu Utama</a><strong>Misi AR-Geo</strong><span class="pill" id="progress">🧭 MULA → Misi 1</span><span id="arGeoGreeting" class="pill" style="font-size:13px">🌟 Pengembara AR-Geo</span></header><main class="frame" aria-label="Peta enam destinasi AR-Geo">
-<img class="map" src="peta-v39.png" alt="Peta Pengembaraan AR-Geo asal dengan enam misi"><div class="traveler" id="traveler" aria-label="Penanda perjalanan Peneroka Cilik"><img src="peneroka-perempuan.png" alt="Peneroka Cilik perempuan"><img src="peneroka-lelaki.png" alt="Peneroka Cilik lelaki"></div><button class="hotspot first" style="left:39.68%;top:39.04%;width:16.02%;height:30.85%" aria-label="Buka Misi 1 Peneroka Bentuk" data-stop="1"></button><button class="hotspot locked" style="left:60.56%;top:32.24%;width:17.60%;height:31.57%" aria-label="Misi 2 Detektif Prisma" data-stop="2"></button><button class="hotspot locked" style="left:88.23%;top:35.64%;width:16.75%;height:32.30%" aria-label="Misi 3 Penyiasat Prisma" data-stop="3"></button><button class="hotspot locked" style="left:79.61%;top:81.06%;width:17.60%;height:30.85%" aria-label="Misi 4 Pereka Poligon berkunci" data-stop="4"></button><button class="hotspot locked" style="left:54.73%;top:81.06%;width:17.60%;height:30.85%" aria-label="Misi 5 Pakar Simetri berkunci" data-stop="5"></button><button class="hotspot locked" style="left:26.94%;top:81.78%;width:17.60%;height:31.57%" aria-label="Misi 6 Penakluk Geometri berkunci" data-stop="6"></button><button id="mapNext" type="button" aria-label="Anak panah NEXT: Gerak ke Misi 2">NEXT ➜ Misi 2</button></main><div class="controls"><button class="btn" id="start" hidden style="display:none">🚶 Mula di Misi 1</button><button class="btn" id="goMission2" hidden style="display:none;background:#c25e35">➡️ Gerakkan Peneroka Cilik &amp; Comel ke Misi 2</button><button class="btn secondary" id="demoTravel" hidden style="display:none" disabled>Mod Jelajah dimatikan</button><button class="btn secondary" id="reset">↩ Padam kemajuan & mula semula</button></div><div class="status" id="saveInfo" role="status" style="background:#eaf8ed;border:1px solid #a4cfad;margin-bottom:8px">💾 Kemajuan checkpoint akan disimpan pada pelayar ini.</div><div class="status" id="status" role="status">Tekan anak panah NEXT pada peta untuk bergerak dari MULA ke Misi 1.</div><section class="game" id="game" hidden aria-label="Cabaran 1 Cari Pasangan Saya"><div class="gamepanel"><div class="gamebar"><span class="pill" id="round">Cabaran 1 / 3</span><button class="btn secondary" id="exitGame">← Peta</button></div><h2>🌳 Cari Pasangan Saya!</h2><p>Peneroka Cilik dan Comel menemui tiga prisma. <strong id="prompt">Cari prisma segi empat sama.</strong></p><div class="shapegrid" id="shapegrid"></div><p class="feedback" id="feedback" aria-live="polite"></p><button class="btn" id="next" hidden>Cabaran seterusnya →</button></div></section><section class="game" id="mystery" hidden aria-label="Cabaran 2 Siapa Saya"><div class="gamepanel"><div class="gamebar"><span class="pill">🔑 <span id="keyCount">0</span> / 3 kunci</span><button class="btn secondary" id="exitMystery">← Peta</button></div><h2>🔐 Siapa Saya? Peti Misteri</h2><p>Comel menemui tiga peti! Pilih peti, baca petunjuk, kemudian teka prisma yang tersembunyi.</p><div class="chests" id="chests"></div><div id="mysteryQuestion" class="hidden"><p class="clue" id="clue"></p><div class="answers" id="answers"></div></div><p class="feedback" id="mysteryFeedback" aria-live="polite">Pilih satu peti untuk bermula.</p><button class="btn hidden" id="mysteryNext">Kembali ke peti →</button><button class="btn hidden" id="finishMission">🏅 Terima Lencana Peneroka Bentuk</button></div></section><section class="game" id="arGame" hidden aria-label="Cabaran 3 Teroka Prisma"><div class="gamepanel"><div class="gamebar"><span class="pill">🔍 Cabaran 3 / 3</span><button class="btn secondary" id="exitAR">← Peta</button></div><h2>🔄 Teroka Prisma!</h2><p><a class="btn" style="display:inline-block;text-decoration:none" href="makmal-ar.html">📱 Buka Makmal AR dan Model 3D ↗</a></p><p>Comel mengajak Peneroka Cilik menyiasat tiga bentuk. Pilih bentuk dan putarkannya untuk melihat dari sudut yang berbeza.</p><label for="arShape"><strong>Pilih bentuk:</strong></label> <select id="arShape" class="arselect"><option value="0">Prisma segi empat sama (kubus)</option><option value="1">Prisma segi empat tepat (kuboid)</option><option value="2">Prisma segi tiga</option></select><div class="arstage"><div class="modelbox"><iframe id="modelFrame" src="model3d.html?embedded=1" title="Model prisma 3D interaktif" loading="eager"></iframe><svg id="arModel" viewBox="0 0 145 125" style="display:none" aria-hidden="true"></svg></div><div class="arcontrols"><button id="rotateLeft">↶ Putar kiri</button><button id="rotateRight">Putar kanan ↷</button><button id="resetRotate">⟲ Asal</button></div></div><p class="arnote">Putar model 3D menggunakan butang atau seret objek dengan jari/tetikus. Ini paparan 3D interaktif; AR kamera dibuka melalui Makmal AR pada peranti yang serasi.</p><div class="arlink"><input id="arUrl" type="url" placeholder="Tampal pautan HTTPS model AR (pilihan)" aria-label="Pautan model AR sebenar"><button id="saveARLink">Simpan pautan</button><button id="openARLink" disabled>Buka AR ↗</button></div><p class="small">Pautan AR disimpan pada pelayar/peranti ini sahaja. Pautan perlu diuji pada peranti murid.</p><p><strong>Soalan penyiasatan:</strong> Antara tiga bentuk ini, yang manakah mempunyai dua tapak berbentuk segi tiga?</p><div class="answers" id="arAnswers"></div><p class="feedback" id="arFeedback" aria-live="polite"></p><button class="btn" id="arFinish" hidden>🏅 Tamatkan Misi 1</button></div></section><section class="game" id="detective" hidden aria-label="Misi 2 Detektif Prisma"><div class="gamepanel"><div class="gamebar"><span class="pill" id="detectRound">🔎 Bukti 1 / 3</span><button class="btn secondary" id="exitDetect">← Peta</button></div><h2>🕵️ Misi 2: Detektif Prisma</h2><p>Comel menjumpai tiga fail penyiasatan! Putar objek 3D dan kira ciri bentuk untuk mengumpul tiga cap detektif.</p><p class="detectprogress" id="detectStamps">🔍 Cap dikumpul: 0 / 3</p><iframe class="detectmodel" id="detectFrame" src="model3d.html?embedded=1" title="Bentuk 3D untuk penyiasatan"></iframe><div class="arcontrols"><button id="detectLeft">↶ Putar kiri</button><button id="detectRight">Putar kanan ↷</button><button id="detectReset">⟲ Asal</button></div><p class="detectnote">Seret model untuk melihat semua permukaan. *Garis tepi* ialah garis pertemuan dua permukaan, manakala *bucu* ialah titik pertemuan garis tepi.</p><p class="detectclue" id="detectClue"></p><div class="detectgrid" id="detectChoices"></div><p class="feedback" id="detectFeedback" aria-live="polite"></p><button class="btn" id="detectNext" hidden>Fail seterusnya →</button><div id="detectComplete" hidden><div class="detectbadge">🏅</div><h3>Tahniah, Detektif Prisma!</h3><p>Berjaya menyelesaikan ketiga-tiga fail penyiasatan.</p><button class="btn" id="detectReturn">🗺️ Kembali ke Peta</button></div></div></section><div class="veil" id="veil" hidden><section class="dialog" role="dialog" aria-modal="true" aria-labelledby="dialogTitle"><div style="font-size:42px" id="dialogIcon">🌳</div><h2 id="dialogTitle">Misi 1: Peneroka Bentuk</h2><p id="dialogText">Peneroka Cilik dan Comel telah tiba! Di sini, kita akan membina aktiviti mencari dan mengenal tiga jenis prisma berdasarkan modul AR-Geo.</p><p class="small" id="dialogFoot">Cabaran Misi 1 akan dimasukkan pada Langkah 2.</p><button class="btn" id="play">🎮 Main Cabaran 1</button> <button class="btn secondary" id="close">Kembali ke Peta</button></section></div><section class="game" id="mission3" hidden aria-label="Misi 3 Penyiasat Prisma"><div class="gamepanel"><div class="gamebar"><span class="pill" id="m3round">🧭 Situasi 1 / 3</span><button class="btn secondary" id="m3exit">← Peta</button></div><h2>🧺 Misi 3: Penyiasat Prisma</h2><p>Peneroka Cilik dan Comel tiba di Kampung Bentuk! Bantu penduduk memilih objek harian berdasarkan bentuk 3D.</p><div id="m3scene" style="font-size:56px;margin:12px 0">🎁</div><p class="pill" id="m3story" style="white-space:normal;line-height:1.6"></p><p id="m3question" style="font-weight:800"></p><div id="m3choices" class="answers"></div><p class="feedback" id="m3feedback" aria-live="polite"></p><button class="btn" id="m3next" hidden>Situasi seterusnya →</button><div id="m3reward" hidden><div style="font-size:70px">🏅✨</div><h3>Lencana Penyiasat Prisma!</h3><p>Hebat! Berjaya menghubungkan bentuk prisma dengan objek di sekeliling.</p><button class="btn" id="m3finish">Kembali ke Peta 🗺️</button></div></div></section><section class="game" id="mission4" hidden aria-label="Misi 4 Pereka Poligon"><div class="gamepanel"><div class="gamebar"><span class="pill" id="p4round">✏️ Reka bentuk 1 / 3</span><button class="btn secondary" id="p4exit">← Peta</button></div><h2>🎨 Misi 4: Pereka Poligon</h2><p>Comel kehilangan pelan Taman Poligon! Bantu Aina membina bentuk dengan menyambungkan titik pada papan lukisan.</p><p id="p4task" style="font-weight:800;color:#75491c"></p><div style="background:#f5fbf6;border:3px solid #a4c9a9;border-radius:20px;padding:8px;max-width:480px;margin:auto"><svg id="p4board" viewBox="0 0 360 290" role="img" aria-label="Papan bina poligon. Tekan titik grid untuk membina bentuk" style="display:block;width:100%;touch-action:manipulation;cursor:crosshair"></svg></div><p class="small">Tekan titik pada grid mengikut turutan. Tekan titik pertama sekali lagi untuk menutup bentuk.</p><div class="arcontrols" style="margin:12px"><button id="p4undo">↶ Undur satu titik</button><button id="p4clear">⟲ Lukis semula</button><button id="p4hint">💡 Contoh</button></div><p class="feedback" id="p4feedback" aria-live="polite"></p><button class="btn" id="p4next" hidden>Bentuk seterusnya →</button><div id="p4reward" hidden><div style="font-size:64px">🏅🎨</div><h3>Lencana Pereka Poligon!</h3><p>Syabas! Berjaya membina segi tiga, segi empat tepat dan segi lima.</p><button class="btn" id="p4finish">Kembali ke Peta 🗺️</button></div></div></section><section class="game" id="mission5" hidden aria-label="Misi 5 Pakar Simetri"><div class="gamepanel"><div class="gamebar"><span class="pill" id="p5round">🪞 Cermin 1 / 3</span><button class="btn secondary" id="p5exit">← Peta</button></div><h2>🪞 Misi 5: Pakar Simetri</h2><p>Aina menemui Cermin Ajaib! Bahagian kiri corak sudah siap. <strong>Sentuh petak di sebelah kanan</strong> supaya kedua-dua bahagian menjadi imej cermin.</p><p id="p5task" style="font-weight:800;color:#75491c"></p><div style="max-width:440px;margin:auto;background:#e9f6ee;border:3px solid #9dc9b0;border-radius:20px;padding:10px"><svg id="p5board" viewBox="0 0 420 336" role="img" aria-label="Grid simetri. Tekan petak kanan untuk melengkapkan corak" style="width:100%;display:block;touch-action:manipulation"></svg></div><p class="small">Garis putus-putus di tengah ialah paksi simetri. Petak berwarna di kiri ialah petunjuk.</p><div class="arcontrols" style="margin:12px"><button id="p5hint">💡 Semak satu petak</button><button id="p5clear">⟲ Cuba semula</button></div><p class="feedback" id="p5feedback" aria-live="polite"></p><button class="btn" id="p5next" hidden>Corak seterusnya →</button><div id="p5reward" hidden><div style="font-size:64px">🏅🪞✨</div><h3>Lencana Pakar Simetri!</h3><p>Hebat! Berjaya menghasilkan tiga corak simetri.</p><button class="btn" id="p5finish">Kembali ke Peta 🗺️</button></div></div></section><section class="game" id="mission6" hidden aria-label="Misi 6 Penakluk Geometri"><div class="gamepanel"><div class="gamebar"><span class="pill" id="p6round">🏆 Cabaran 1 / 3</span><button class="btn secondary" id="p6exit">← Peta</button></div><h2>🏆 Misi 6: Penakluk Geometri</h2><p>Peneroka Cilik dan Comel tiba di Kampung Geometri. Gunakan pengetahuan tentang prisma, poligon dan simetri untuk membantu penduduk kampung!</p><div id="p6scene" style="font-size:clamp(38px,8vw,68px);padding:8px;background:#edf7ec;border-radius:20px" aria-hidden="true"></div><h3 id="p6story" style="color:#704b2c"></h3><p id="p6question" style="font-weight:750"></p><div class="answers" id="p6choices" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px"></div><p class="feedback" id="p6feedback" aria-live="polite"></p><button class="btn" id="p6next" hidden>Cabaran seterusnya →</button><div id="p6reward" hidden><div style="font-size:70px">🏆🎉🌟</div><h2>Master AR-Geo!</h2><p>Syabas! Berjaya melengkapkan keenam-enam misi pengembaraan Peneroka Cilik dan Comel.</p><p><strong>🏅 Lencana Akhir: Penakluk Geometri</strong></p><button class="btn" id="p6finish">🗺️ Kembali ke Peta</button></div></div></section><script>
+<img class="map" hidden alt="Peta Pengembaraan AR-Geo asal dengan enam misi"><div class="traveler" id="traveler" aria-label="Penanda perjalanan Peneroka Cilik"><img src="peneroka-perempuan.png" alt="Peneroka Cilik perempuan"><img src="peneroka-lelaki.png" alt="Peneroka Cilik lelaki"></div><button class="hotspot first" style="left:39.68%;top:39.04%;width:16.02%;height:30.85%" aria-label="Buka Misi 1 Peneroka Bentuk" data-stop="1"></button><button class="hotspot locked" style="left:60.56%;top:32.24%;width:17.60%;height:31.57%" aria-label="Misi 2 Detektif Prisma" data-stop="2"></button><button class="hotspot locked" style="left:88.23%;top:35.64%;width:16.75%;height:32.30%" aria-label="Misi 3 Penyiasat Prisma" data-stop="3"></button><button class="hotspot locked" style="left:79.61%;top:81.06%;width:17.60%;height:30.85%" aria-label="Misi 4 Pereka Poligon berkunci" data-stop="4"></button><button class="hotspot locked" style="left:54.73%;top:81.06%;width:17.60%;height:30.85%" aria-label="Misi 5 Pakar Simetri berkunci" data-stop="5"></button><button class="hotspot locked" style="left:26.94%;top:81.78%;width:17.60%;height:31.57%" aria-label="Misi 6 Penakluk Geometri berkunci" data-stop="6"></button><button id="mapNext" type="button" aria-label="Anak panah NEXT: Gerak ke Misi 2">NEXT ➜ Misi 2</button></main><div class="controls"><button class="btn" id="start" hidden style="display:none">🚶 Mula di Misi 1</button><button class="btn" id="goMission2" hidden style="display:none;background:#c25e35">➡️ Gerakkan Peneroka Cilik &amp; Comel ke Misi 2</button><button class="btn secondary" id="demoTravel" hidden style="display:none" disabled>Mod Jelajah dimatikan</button><button class="btn secondary" id="reset">↩ Padam kemajuan & mula semula</button></div><div class="status" id="saveInfo" role="status" style="background:#eaf8ed;border:1px solid #a4cfad;margin-bottom:8px">💾 Kemajuan checkpoint akan disimpan pada pelayar ini.</div><div class="status" id="status" role="status">Tekan anak panah NEXT pada peta untuk bergerak dari MULA ke Misi 1.</div><section class="game" id="game" hidden aria-label="Cabaran 1 Cari Pasangan Saya"><div class="gamepanel"><div class="gamebar"><span class="pill" id="round">Cabaran 1 / 3</span><button class="btn secondary" id="exitGame">← Peta</button></div><h2>🌳 Cari Pasangan Saya!</h2><p>Peneroka Cilik dan Comel menemui tiga prisma. <strong id="prompt">Cari prisma segi empat sama.</strong></p><div class="shapegrid" id="shapegrid"></div><p class="feedback" id="feedback" aria-live="polite"></p><button class="btn" id="next" hidden>Cabaran seterusnya →</button></div></section><section class="game" id="mystery" hidden aria-label="Cabaran 2 Siapa Saya"><div class="gamepanel"><div class="gamebar"><span class="pill">🔑 <span id="keyCount">0</span> / 3 kunci</span><button class="btn secondary" id="exitMystery">← Peta</button></div><h2>🔐 Siapa Saya? Peti Misteri</h2><p>Comel menemui tiga peti! Pilih peti, baca petunjuk, kemudian teka prisma yang tersembunyi.</p><div class="chests" id="chests"></div><div id="mysteryQuestion" class="hidden"><p class="clue" id="clue"></p><div class="answers" id="answers"></div></div><p class="feedback" id="mysteryFeedback" aria-live="polite">Pilih satu peti untuk bermula.</p><button class="btn hidden" id="mysteryNext">Kembali ke peti →</button><button class="btn hidden" id="finishMission">🏅 Terima Lencana Peneroka Bentuk</button></div></section><section class="game" id="arGame" hidden aria-label="Cabaran 3 Teroka Prisma"><div class="gamepanel"><div class="gamebar"><span class="pill">🔍 Cabaran 3 / 3</span><button class="btn secondary" id="exitAR">← Peta</button></div><h2>🔄 Teroka Prisma!</h2><p><a class="btn" style="display:inline-block;text-decoration:none" href="makmal-ar.html">📱 Buka Makmal AR dan Model 3D ↗</a></p><p>Comel mengajak Peneroka Cilik menyiasat tiga bentuk. Pilih bentuk dan putarkannya untuk melihat dari sudut yang berbeza.</p><label for="arShape"><strong>Pilih bentuk:</strong></label> <select id="arShape" class="arselect"><option value="0">Prisma segi empat sama (kubus)</option><option value="1">Prisma segi empat tepat (kuboid)</option><option value="2">Prisma segi tiga</option></select><div class="arstage"><div class="modelbox"><iframe id="modelFrame" src="model3d.html?embedded=1" title="Model prisma 3D interaktif" loading="eager"></iframe><svg id="arModel" viewBox="0 0 145 125" style="display:none" aria-hidden="true"></svg></div><div class="arcontrols"><button id="rotateLeft">↶ Putar kiri</button><button id="rotateRight">Putar kanan ↷</button><button id="resetRotate">⟲ Asal</button></div></div><p class="arnote">Putar model 3D menggunakan butang atau seret objek dengan jari/tetikus. Ini paparan 3D interaktif; AR kamera dibuka melalui Makmal AR pada peranti yang serasi.</p><div class="arlink"><input id="arUrl" type="url" placeholder="Tampal pautan HTTPS model AR (pilihan)" aria-label="Pautan model AR sebenar"><button id="saveARLink">Simpan pautan</button><button id="openARLink" disabled>Buka AR ↗</button></div><p class="small">Pautan AR disimpan pada pelayar/peranti ini sahaja. Pautan perlu diuji pada peranti murid.</p><p><strong>Soalan penyiasatan:</strong> Antara tiga bentuk ini, yang manakah mempunyai dua tapak berbentuk segi tiga?</p><div class="answers" id="arAnswers"></div><p class="feedback" id="arFeedback" aria-live="polite"></p><button class="btn" id="arFinish" hidden>🏅 Tamatkan Misi 1</button></div></section><section class="game" id="detective" hidden aria-label="Misi 2 Detektif Prisma"><div class="gamepanel"><div class="gamebar"><span class="pill" id="detectRound">🔎 Bukti 1 / 3</span><button class="btn secondary" id="exitDetect">← Peta</button></div><h2>🕵️ Misi 2: Detektif Prisma</h2><p>Comel menjumpai tiga fail penyiasatan! Putar objek 3D dan kira ciri bentuk untuk mengumpul tiga cap detektif.</p><p class="detectprogress" id="detectStamps">🔍 Cap dikumpul: 0 / 3</p><iframe class="detectmodel" id="detectFrame" src="model3d.html?embedded=1" title="Bentuk 3D untuk penyiasatan"></iframe><div class="arcontrols"><button id="detectLeft">↶ Putar kiri</button><button id="detectRight">Putar kanan ↷</button><button id="detectReset">⟲ Asal</button></div><p class="detectnote">Seret model untuk melihat semua permukaan. *Garis tepi* ialah garis pertemuan dua permukaan, manakala *bucu* ialah titik pertemuan garis tepi.</p><p class="detectclue" id="detectClue"></p><div class="detectgrid" id="detectChoices"></div><p class="feedback" id="detectFeedback" aria-live="polite"></p><button class="btn" id="detectNext" hidden>Fail seterusnya →</button><div id="detectComplete" hidden><div class="detectbadge">🏅</div><h3>Tahniah, Detektif Prisma!</h3><p>Berjaya menyelesaikan ketiga-tiga fail penyiasatan.</p><button class="btn" id="detectReturn">🗺️ Kembali ke Peta</button></div></div></section><div class="veil" id="veil" hidden><section class="dialog" role="dialog" aria-modal="true" aria-labelledby="dialogTitle"><div style="font-size:42px" id="dialogIcon">🌳</div><h2 id="dialogTitle">Misi 1: Peneroka Bentuk</h2><p id="dialogText">Peneroka Cilik dan Comel telah tiba! Di sini, kita akan membina aktiviti mencari dan mengenal tiga jenis prisma berdasarkan modul AR-Geo.</p><p class="small" id="dialogFoot">Cabaran Misi 1 akan dimasukkan pada Langkah 2.</p><button class="btn" id="play">🎮 Main Cabaran 1</button> <button class="btn secondary" id="close">Kembali ke Peta</button></section></div><section class="game" id="mission3" hidden aria-label="Misi 3 Penyiasat Prisma"><div class="gamepanel"><div class="gamebar"><span class="pill" id="m3round">🧭 Situasi 1 / 3</span><button class="btn secondary" id="m3exit">← Peta</button></div><h2>🧺 Misi 3: Penyiasat Prisma</h2><p>Peneroka Cilik dan Comel tiba di Kampung Bentuk! Bantu penduduk memilih objek harian berdasarkan bentuk 3D.</p><div id="m3scene" style="font-size:56px;margin:12px 0">🎁</div><p class="pill" id="m3story" style="white-space:normal;line-height:1.6"></p><p id="m3question" style="font-weight:800"></p><div id="m3choices" class="answers"></div><p class="feedback" id="m3feedback" aria-live="polite"></p><button class="btn" id="m3next" hidden>Situasi seterusnya →</button><div id="m3reward" hidden><div style="font-size:70px">🏅✨</div><h3>Lencana Penyiasat Prisma!</h3><p>Hebat! Berjaya menghubungkan bentuk prisma dengan objek di sekeliling.</p><button class="btn" id="m3finish">Kembali ke Peta 🗺️</button></div></div></section><section class="game" id="mission4" hidden aria-label="Misi 4 Pereka Poligon"><div class="gamepanel"><div class="gamebar"><span class="pill" id="p4round">✏️ Reka bentuk 1 / 3</span><button class="btn secondary" id="p4exit">← Peta</button></div><h2>🎨 Misi 4: Pereka Poligon</h2><p>Comel kehilangan pelan Taman Poligon! Bantu Aina membina bentuk dengan menyambungkan titik pada papan lukisan.</p><p id="p4task" style="font-weight:800;color:#75491c"></p><div style="background:#f5fbf6;border:3px solid #a4c9a9;border-radius:20px;padding:8px;max-width:480px;margin:auto"><svg id="p4board" viewBox="0 0 360 290" role="img" aria-label="Papan bina poligon. Tekan titik grid untuk membina bentuk" style="display:block;width:100%;touch-action:manipulation;cursor:crosshair"></svg></div><p class="small">Tekan titik pada grid mengikut turutan. Tekan titik pertama sekali lagi untuk menutup bentuk.</p><div class="arcontrols" style="margin:12px"><button id="p4undo">↶ Undur satu titik</button><button id="p4clear">⟲ Lukis semula</button><button id="p4hint">💡 Contoh</button></div><p class="feedback" id="p4feedback" aria-live="polite"></p><button class="btn" id="p4next" hidden>Bentuk seterusnya →</button><div id="p4reward" hidden><div style="font-size:64px">🏅🎨</div><h3>Lencana Pereka Poligon!</h3><p>Syabas! Berjaya membina segi tiga, segi empat tepat dan segi lima.</p><button class="btn" id="p4finish">Kembali ke Peta 🗺️</button></div></div></section><section class="game" id="mission5" hidden aria-label="Misi 5 Pakar Simetri"><div class="gamepanel"><div class="gamebar"><span class="pill" id="p5round">🪞 Cermin 1 / 3</span><button class="btn secondary" id="p5exit">← Peta</button></div><h2>🪞 Misi 5: Pakar Simetri</h2><p>Aina menemui Cermin Ajaib! Bahagian kiri corak sudah siap. <strong>Sentuh petak di sebelah kanan</strong> supaya kedua-dua bahagian menjadi imej cermin.</p><p id="p5task" style="font-weight:800;color:#75491c"></p><div style="max-width:440px;margin:auto;background:#e9f6ee;border:3px solid #9dc9b0;border-radius:20px;padding:10px"><svg id="p5board" viewBox="0 0 420 336" role="img" aria-label="Grid simetri. Tekan petak kanan untuk melengkapkan corak" style="width:100%;display:block;touch-action:manipulation"></svg></div><p class="small">Garis putus-putus di tengah ialah paksi simetri. Petak berwarna di kiri ialah petunjuk.</p><div class="arcontrols" style="margin:12px"><button id="p5hint">💡 Semak satu petak</button><button id="p5clear">⟲ Cuba semula</button></div><p class="feedback" id="p5feedback" aria-live="polite"></p><button class="btn" id="p5next" hidden>Corak seterusnya →</button><div id="p5reward" hidden><div style="font-size:64px">🏅🪞✨</div><h3>Lencana Pakar Simetri!</h3><p>Hebat! Berjaya menghasilkan tiga corak simetri.</p><button class="btn" id="p5finish">Kembali ke Peta 🗺️</button></div></div></section><section class="game" id="mission6" hidden aria-label="Misi 6 Penakluk Geometri"><div class="gamepanel"><div class="gamebar"><span class="pill" id="p6round">🏆 Cabaran 1 / 3</span><button class="btn secondary" id="p6exit">← Peta</button></div><h2>🏆 Misi 6: Penakluk Geometri</h2><p>Peneroka Cilik dan Comel tiba di Kampung Geometri. Gunakan pengetahuan tentang prisma, poligon dan simetri untuk membantu penduduk kampung!</p><div id="p6scene" style="font-size:clamp(38px,8vw,68px);padding:8px;background:#edf7ec;border-radius:20px" aria-hidden="true"></div><h3 id="p6story" style="color:#704b2c"></h3><p id="p6question" style="font-weight:750"></p><div class="answers" id="p6choices" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px"></div><p class="feedback" id="p6feedback" aria-live="polite"></p><button class="btn" id="p6next" hidden>Cabaran seterusnya →</button><div id="p6reward" hidden><div style="font-size:70px">🏆🎉🌟</div><h2>Master AR-Geo!</h2><p>Syabas! Berjaya melengkapkan keenam-enam misi pengembaraan Peneroka Cilik dan Comel.</p><p><strong>🏅 Lencana Akhir: Penakluk Geometri</strong></p><button class="btn" id="p6finish">🗺️ Kembali ke Peta</button></div></div></section><script>
 (function(){'use strict';const traveler=document.getElementById('traveler'),status=document.getElementById('status'),start=document.getElementById('start'),veil=document.getElementById('veil');let busy=false;let mission2Unlocked=false;let mission3Unlocked=false;let mission4Unlocked=false;let mission5Unlocked=false;let mission6Unlocked=false;function show(title,msg,icon,foot){document.getElementById('play').textContent='🧭 Mula Misi 1';document.getElementById('play').hidden=false;document.getElementById('dialogTitle').textContent=title;document.getElementById('dialogText').textContent=msg;document.getElementById('dialogIcon').textContent=icon;document.getElementById('dialogFoot').textContent=foot;veil.hidden=false}function go(){if(busy)return;busy=true;start.disabled=true;veil.hidden=true;status.textContent='Peneroka Cilik dan Comel sedang menuju ke Misi 1…';traveler.classList.add('walk');traveler.style.left='32.89%';traveler.style.top='56.04%';setTimeout(function(){traveler.classList.remove('walk');busy=false;start.disabled=false;status.textContent='🌟 Tiba di Misi 1 — Peneroka Bentuk!';show('Misi 1: Peneroka Bentuk','Peneroka Cilik dan Comel menemui tiga bentuk misteri! Bantu mereka mengenal pasti prisma segi empat sama, prisma segi empat tepat dan prisma segi tiga.','🌳','Tekan Mula Misi 1 untuk melihat menu pilihan cabaran.');},2900)}start.addEventListener('click',go);document.querySelectorAll('[data-stop]').forEach(function(b){b.addEventListener('click',function(){let n=Number(b.dataset.stop);if(n===1){go()}else if(n===2&&mission2Unlocked){openDetective()}else if(n===3&&mission3Unlocked){openMission3()}else if(n===4&&mission4Unlocked){openMission4()}else if(n===5&&mission5Unlocked){openMission5()}else if(n===6&&mission6Unlocked){openMission6()}else{show('Misi '+n+' masih berkunci','Selesaikan misi sebelumnya untuk membuka checkpoint ini.','🔒','Selesaikan cabaran sebelumnya untuk membuka misi ini.')}})});const game=document.getElementById('game'), grid=document.getElementById('shapegrid'),next=document.getElementById('next'), feedback=document.getElementById('feedback');let round=0,score=0,answered=false;let matchingDone=false;const shapes=[{name:'Prisma segi empat sama',svg:'<polygon points="25,44 72,24 119,44 72,64" fill="#ffd6dd" stroke="#a94c61" stroke-width="2.7" stroke-linejoin="round"/><polygon points="25,44 72,64 72,112 25,92" fill="#ee92a3" stroke="#a94c61" stroke-width="2.7" stroke-linejoin="round"/><polygon points="72,64 119,44 119,92 72,112" fill="#d66c82" stroke="#a94c61" stroke-width="2.7" stroke-linejoin="round"/>'},{name:'Prisma segi empat tepat',svg:'<polygon points="15,47 89,22 132,40 58,65" fill="#ffe5a9" stroke="#b27b2c" stroke-width="2.7" stroke-linejoin="round"/><polygon points="15,47 58,65 58,105 15,87" fill="#f8be68" stroke="#b27b2c" stroke-width="2.7" stroke-linejoin="round"/><polygon points="58,65 132,40 132,80 58,105" fill="#e89a3b" stroke="#b27b2c" stroke-width="2.7" stroke-linejoin="round"/>'},{name:'Prisma segi tiga',svg:'<polygon points="18,101 43,87 125,87 100,101" fill="#9271be" stroke="#7950a9" stroke-width="2.6" stroke-linejoin="round"/><polygon points="52,33 77,19 125,87 100,101" fill="#ac85d5" stroke="#7950a9" stroke-width="2.6" stroke-linejoin="round"/><polygon points="18,101 52,33 100,101" fill="#dfc3f5" stroke="#7950a9" stroke-width="2.8" stroke-linejoin="round"/>'}];const order=[0,2,1];function renderRound(){answered=false;feedback.textContent='Pilih gambar yang betul.';next.hidden=true;document.getElementById('round').textContent='Padanan '+(round+1)+' / 3';document.getElementById('prompt').textContent='Cari '+shapes[order[round]].name.toLowerCase()+'.';grid.innerHTML='';shapes.forEach((sh,i)=>{let b=document.createElement('button');b.className='shapechoice';b.innerHTML='<svg viewBox="0 0 145 125" aria-hidden="true">'+sh.svg+'</svg><span>Bentuk '+String.fromCharCode(65+i)+'</span>';b.addEventListener('click',()=>{if(answered)return;if(i===order[round]){answered=true;score++;feedback.textContent='🌟 Tepat! Ini '+sh.name+'.';Array.from(grid.children).forEach(x=>x.disabled=true);next.hidden=false;next.textContent=round===2?'Selesai Cabaran 1 ✓':'Padanan seterusnya →'}else{feedback.textContent='💛 Belum tepat. Cuba perhatikan bentuk dan tapaknya sekali lagi.'}});grid.appendChild(b)})}function beginGame(){veil.hidden=true;game.hidden=false;round=0;score=0;renderRound()}document.getElementById('play').addEventListener('click',function(){if(arDone){showBadge()}else if(solved.every(Boolean)){beginAR()}else if(matchingDone){beginMystery()}else{beginGame()}});document.getElementById('exitGame').addEventListener('click',()=>{game.hidden=true;status.textContent='Cabaran dihentikan. Klik Misi 1 untuk sambung semula.'});// Tamat Misi 1: kembali ke peta; perjalanan ke Misi 2 hanya dengan NEXT pada peta.
 next.addEventListener('click',function(ev){
  if(round!==2||!answered)return;
@@ -234,15 +234,7 @@ function arGeoTravel(n){
  traveler.classList.add('walk');
  mapNext.hidden=true;
  status.textContent='🚶 Peneroka Cilik dan Comel sedang menuju ke '+(n===0?'MULA':'Misi '+n)+'…';
- // Dari MULA ke Misi 1, ikut selekoh laluan bertitik pada ilustrasi peta.
- // Satu titik bergerak pada satu masa; penguncian NEXT kekal sepanjang perjalanan.
- const followDottedPath=(n===1&&mapPosition===0);
- const pathPoints=followDottedPath?[[6.92, 40.25], [5.95, 48.02], [8.5, 56.28], [14.32, 64.78], [22.21, 65.27], [27.91, 62.84], [29.73, 58.23], [32.89, 56.04]]:[[x,y]];
- const segmentMs=followDottedPath?540:2900;
  const oldTransition=traveler.style.transition;
- if(followDottedPath){
-  traveler.style.transition='left '+segmentMs+'ms linear, top '+segmentMs+'ms linear';
- }
  function finishTravel(){
   traveler.style.transition=oldTransition;
   traveler.classList.remove('walk');arGeoMoving=false;
@@ -259,22 +251,10 @@ function arGeoTravel(n){
    show('Misi 1: Peneroka Bentuk','Peneroka Cilik dan Comel menemui tiga bentuk misteri! Bantu mereka mengenal pasti prisma segi empat sama, prisma segi empat tepat dan prisma segi tiga.','🌳','Tekan Mula Misi 1 untuk melihat menu pilihan cabaran.');
   }else if(arGeoDemo&&!allowed[n]){status.textContent='🌟 Tiba di Misi '+n+'! Mod Jelajah: pergerakan berjaya. Tekan papan misi lain untuk terus menguji.';}else{({2:showMission2Intro,3:showMission3Intro,4:showMission4Intro,5:showMission5Intro,6:showMission6Intro})[n]();}
  }
- if(followDottedPath){
-  // Titik mula ialah koordinat penanda asal, kemudian laluan dilalui berurutan.
-  let step=1;
-  function moveAlongDots(){
-   const p=pathPoints[step];
-   traveler.style.left=p[0]+'%';traveler.style.top=p[1]+'%';
-   step++;
-   if(step<pathPoints.length)setTimeout(moveAlongDots,segmentMs);
-   else setTimeout(finishTravel,segmentMs+80);
-  }
-  moveAlongDots();
- }else{
-  traveler.style.left=x+'%';traveler.style.top=y+'%';
-  setTimeout(finishTravel,2900);
- }
+ window.walkForest(mapPosition,n,finishTravel);
 }
+window.forestState=()=>({level:currentLevel(),finished:finishedAll});
+window.forestTravel=arGeoTravel;
 // Laluan utama yang jelas: dari Misi 1 ke Misi 2, tanpa bergantung pada mod jelajah.
 // Untuk ujian perjalanan, checkpoint Misi 2 dibuka sebaik tiba.
 document.getElementById('goMission2').addEventListener('click',function(){
@@ -308,7 +288,7 @@ document.querySelectorAll('[data-stop]').forEach(b=>b.addEventListener('click',f
 },true));
 // Butang sambung perjalanan dalam dialog lencana Misi 1.
 const arGeoContinue=document.createElement('button');
-arGeoContinue.className='btn';arGeoContinue.id='arGeoContinue';
+arGeoContinue.className='btn';arGeoContinue.id='arGeoReturnMap';
 arGeoContinue.textContent='🗺️ Kembali ke Peta — NEXT ke Misi 2';
 arGeoContinue.hidden=true;
 const arGeoClose=document.getElementById('close');
@@ -728,7 +708,7 @@ play.addEventListener('click',function(e){
   openMenu(Number(match[1]));
  }
 },true);
-$('arGeoFinalBack').addEventListener('click',()=>{$('arGeoFinalOverlay').hidden=true;refreshMapNext()});
+$('arGeoFinalBack').addEventListener('click',()=>{$('arGeoFinalOverlay').hidden=true});
 window.arGeoOpenMenu=openMenu;
 })();
 </script>
@@ -839,4 +819,182 @@ document.getElementById('arGeoShowCertificate').addEventListener('click',()=>{ce
 document.getElementById('arGeoCertClose').addEventListener('click',()=>{cert.hidden=true;final.hidden=true});
 document.getElementById('arGeoCertPrint').addEventListener('click',()=>window.print());
 })();
-</script></body></html>
+</script><style>@media(orientation:landscape){@media(max-height:540px){#arGeoMenuOverlay .arGeoSheet{display:grid!important;grid-template-columns:37% 1fr;gap:6px 12px;align-content:start;padding:8px!important;align-items:center}
+ #arGeoMenuOverlay .arGeoMenuHead{grid-column:1/-1;flex-wrap:nowrap;gap:5px}
+ #arGeoMenuTitle{font-size:clamp(17px,3vw,24px)!important}
+ #arGeoMenuOverlay #missionMenuBanner{grid-column:1;grid-row:2;width:100%!important;max-height:26vh;object-fit:contain;margin:0!important}
+ #arGeoMenuOverlay .arGeoSheet>p,#arGeoMenuOverlay .arGeoBar{grid-column:1;margin:0;font:700 16px/1.05 GeoText,sans-serif!important}
+ #arGeoMenuOverlay #arGeoTiles{grid-column:2;grid-row:2/7;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin:0;gap:5px;align-self:start}
+ #arGeoMenuOverlay #arGeoTiles .arGeoTile{min-height:60px;padding:6px;gap:2px;line-height:1.05}
+ #arGeoMenuOverlay #arGeoTiles .arGeoTile strong{font-size:17px}
+ #arGeoMenuOverlay #arGeoTiles .arGeoTile small{font-size:16px}
+ @media(min-height:335px){
+ #arGeoMenuOverlay #arGeoTiles{grid-template-columns:1fr;align-self:stretch;grid-auto-rows:minmax(62px,1fr)}
+ #arGeoMenuOverlay #arGeoTiles .arGeoTile{padding:6px 12px}
+ #arGeoMenuOverlay #arGeoTiles .arGeoTile strong{font-size:19px}
+ }
+ #arGeoMenuOverlay #arGeoClaim{grid-column:1/-1}
+ }
+ }
+ </style><style>
+@media screen {
+html[data-page=misi-ar-geo] body{margin:0!important;padding:0!important;min-height:0!important;overflow:hidden}
+html[data-page=misi-ar-geo] body>:is(header,main.frame,.controls,.status,.missionChoices){display:none!important}
+#forest{position:fixed;inset:0;z-index:1;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at center,#d1e99a,#45783b 75%,#17472b);overflow:hidden;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+#grove{position:relative;container-type:size;isolation:isolate;font-family:GeoTitle,sans-serif}
+#grove:before,#grove:after{content:"";position:absolute;top:0;width:var(--edge);height:100%;background-image:var(--art);background-repeat:no-repeat;background-size:2500% 100%;transform:scaleX(-1);pointer-events:none}
+#grove:before{right:99.96%;background-position:left center}
+#grove:after{left:99.96%;background-position:left center;background-size:2450% 100%;transform:none;box-shadow:inset 7px 0 10px -6px #2b5514}
+#grove>img{display:block;width:100%;height:100%;pointer-events:none}
+#forest :is(button,a){all:unset;box-sizing:border-box;position:absolute;display:grid;place-items:center;cursor:pointer;border-radius:99px;color:#482616;font:400 2.02cqw/1 GeoTitle,sans-serif!important;text-align:center;-webkit-tap-highlight-color:transparent}
+#forest :is(button,a):focus-visible{outline:3px solid #062690;outline-offset:1px}
+#forest .stop{border-radius:19%;transform:translate(-50%,-50%)}
+#forest .stop:hover,#forest .stop:active{box-shadow:inset 0 0 0 .3cqw #fff9bb;background:#ffffc71c}
+#forest .control,#forest a{background:linear-gradient(#fffdf0,#ffe6ae);border:.18cqw solid #fffcda;box-shadow:0 .18cqw .3cqw #5127057d,inset 0 0 0 .1cqw #d8ad66}
+#forest #launchMap{left:33.5%;top:6.2%;width:27.65%;height:9.1%;font-size:2.8cqw!important;background:linear-gradient(#74c619,#358a0f);color:#fffcec;border-color:#fffbc7;text-shadow:0 .15cqw .18cqw #254f0a;box-shadow:inset 0 -.35cqw #2a6e07,0 .2cqw .22cqw #30460e80}
+#forest #launchMap:active{filter:brightness(.93)}
+#forest #whoMap{left:61.85%;width:22.1%;top:5.3%;height:10%;grid-template-columns:25% 72%;font-size:1.8cqw!important}
+#whoMap i{height:8cqh;max-width:100%;aspect-ratio:1;border-radius:50%;background:#ffefd0;overflow:hidden}
+#whoMap img{width:155%;height:auto;max-width:none;transform:translate(-16%,-4%)}
+#whoMap span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
+#forest #changeMap{left:84.55%;width:13.8%;top:7%;height:7.45%;font-size:1.8cqw!important}
+#forest #homeMap{left:max(1.1%,calc(env(safe-area-inset-left) - var(--edge) + 5px));bottom:7.5%;width:max(38px,5cqw);aspect-ratio:1;font-size:max(24px,3cqw)!important}
+#forest .mark{position:absolute;transform:translate(-50%,-50%);width:4.7cqw;height:7.4cqh;pointer-events:none;display:grid;place-items:center;color:white;border-radius:50%;font:400 3.1cqw/1 system-ui!important;box-shadow:0 2px 3px #57371880,inset 0 0 0 .23cqw #fff3c0;background:#187152}
+#forest .mark.current{background:#e4780c;animation:shine 1.6s ease-in-out infinite}
+@keyframes shine{50%{box-shadow:0 0 0 .4cqw #fffbe998,0 0 1cqw .55cqw #ffeb47}}
+#forest .mark[hidden],#forest #hiker[hidden],#notice[hidden]{display:none!important}
+#hiker{position:absolute;pointer-events:none;transform:translate(-50%,-67%);display:flex}
+#hiker img{width:5cqw;aspect-ratio:1;object-fit:cover;background:#fffbe0;border:.22cqw solid white;border-radius:50%;box-shadow:0 3px 5px #50300088;margin-left:-.55cqw;animation:hop .36s alternate infinite}
+#hiker img+img{animation-delay:-.22s}
+@keyframes hop{to{transform:translateY(-13%)}}
+#forest.tall #whoMap{top:14.55%;left:11.7%;height:7%;width:44.4%;font-size:3.5cqw!important}
+#forest.tall #whoMap i{height:5.5cqh}
+#forest.tall #changeMap{left:57.4%;width:31%;top:15.8%;height:4.8%;font-size:3.6cqw!important}
+#forest.tall #launchMap{left:19.6%;top:86.75%;width:54%;height:7.25%;font-size:5.6cqw!important}
+#forest.tall .mark{width:8.4cqw;height:5.1cqh;font-size:5.7cqw!important}
+#forest.tall #homeMap{left:3%;bottom:6%;width:max(38px,11cqw)}
+#forest.tall #hiker img{width:10cqw}
+#forest :is(#changeMap,#launchMap,#whoMap):before{content:"";position:absolute;inset:-6px 0;min-height:40px}
+#notice{position:absolute;bottom:12%;max-width:90%;padding:10px 16px;background:#18432d;color:white;border:2px solid #fff6bd;border-radius:18px;font:400 clamp(15px,2vw,24px) GeoTitle,sans-serif;pointer-events:none}
+#mapOptions{background:#fff8e5;color:#274533;border:3px solid #d29649;border-radius:25px;max-width:min(92vw,380px);padding:20px;text-align:center;font:400 20px GeoTitle,sans-serif;overflow-wrap:anywhere;max-height:90dvh}
+#mapOptions::backdrop{background:#112c20af}
+#mapOptions button{display:block;padding:10px;width:100%;border:0;border-radius:14px;font:inherit;background:#246047;color:white;cursor:pointer;margin-top:10px}
+#mapOptions #eraseMap{background:#fff0d7;color:#8a321a}
+#mapOptions p{font:700 19px GeoText,sans-serif}
+#veil{overflow:auto;align-items:safe center}
+#veil .btn:hover{transform:none!important}
+#veil>section{max-height:90dvh;overflow:auto}
+html body #arGeoProfiles .profile-card *{font-family:GeoTitle,sans-serif!important}
+@media(orientation:landscape) and (max-height:540px){
+ #forest #changeMap,#forest #whoMap{font-size:max(12px,1.85cqw)!important}
+ #forest #homeMap{bottom:9%}
+}
+@media(prefers-reduced-motion:reduce){#forest *{animation:none!important}}
+}
+@media print{#forest,#mapOptions{display:none!important}}
+</style>
+<div id="forest"><div id="grove" role="group" aria-label="Peta Pengembaraan AR-Geo">
+<img alt="" id="forestImage">
+<a href="../index.html" id="homeMap" aria-label="Kembali ke menu utama">←</a>
+<button class="control" id="whoMap" aria-haspopup="dialog"><i><img alt=""></i><span></span></button>
+<button class="control" id="changeMap">Tukar Pemain</button>
+<button class="control" id="launchMap"></button>
+<div hidden id="hiker" aria-hidden="true"></div>
+</div><div id="notice" hidden role="status"></div></div>
+<dialog id="mapOptions"><div></div><p></p><button id="showAward">Lihat Sijil</button><button id="eraseMap">Padam kemajuan pemain ini</button><button id="closeMap">Kembali ke Peta</button></dialog>
+<script>
+addEventListener('DOMContentLoaded',()=>{
+ const $=id=>document.getElementById(id), map=$('forest'),board=$('grove'),picture=$('forestImage'),go=$('launchMap'),who=$('whoMap'),options=$('mapOptions'),pin=$('hiker'),note=$('notice')
+ const names=['Peneroka Bentuk','Detektif Prisma','Penyiasat Prisma','Pereka Poligon','Pakar Simetri','Penakluk Geometri']
+ const name=$('arGeoGreeting').textContent.replace(/^.*?Pengembara:\s*/,'')
+ who.lastElementChild.textContent=(name.length>9?'':'Pengembara: ')+name
+ who.title='Kemajuan '+name
+ const avatar=$('arGeoProfiles').querySelector('.profile-hero-avatar')
+ who.querySelector('img').src=avatar?.src||'peneroka-perempuan.png'
+ pin.append(...Array.from($('traveler').children,x=>x.cloneNode()))
+ const state=window.forestState
+ let tall,travel=null,timer
+ const tell=s=>{note.textContent=s;note.hidden=false;clearTimeout(timer);timer=setTimeout(()=>note.hidden=true,2200)}
+ const stops=names.map((s,i)=>{
+  const b=document.createElement('button'),badge=document.createElement('span')
+  b.className='stop';badge.className='mark';badge.setAttribute('aria-hidden','true')
+  b.dataset.mission=i+1;b.onclick=()=>visit(i+1)
+  board.insertBefore(b,pin);board.insertBefore(badge,pin)
+  return {b,badge}
+ })
+ function sync(){
+  const {level,finished}=state()
+  go.textContent=finished?'Lihat Sijil':'MULA → Misi '+level
+  $('showAward').hidden=!finished
+  stops.forEach(({b,badge},i)=>{
+   const done=finished||i+1<level,locked=i+1>level
+   b.setAttribute('aria-label','Misi '+(i+1)+' '+names[i]+(locked?', berkunci':done?', selesai':', semasa'))
+   b.setAttribute('aria-disabled',String(locked))
+   badge.hidden=locked||(!done&&!i)
+   badge.classList.toggle('current',!done)
+   badge.textContent=done?'✓':'➜'
+
+  })
+ }
+ function visit(n){
+  if(travel)return
+  if(n>state().level)return tell('Selesaikan Misi '+(n-1)+' dahulu.')
+  note.hidden=true
+  window.forestTravel(n)
+ }
+ go.onclick=()=>{if(state().finished)$('arGeoShowCertificate').click();else visit(state().level)}
+ $('changeMap').onclick=()=>{if(!travel)$('arGeoSwitchProfile').click()}
+ who.onclick=()=>{
+  if(travel)return
+  options.querySelector('div').textContent='Pengembara: '+name
+  options.querySelector('p').textContent=(state().finished?6:state().level-1)+' daripada 6 misi selesai'
+  options.showModal()
+ }
+ $('closeMap').onclick=()=>options.close()
+ $('showAward').onclick=()=>{options.close();go.click()}
+ $('eraseMap').onclick=()=>{if(confirm('Padam kemajuan '+name+' dan mula semula?')){options.close();$('reset').click();sync()}}
+ const coords=[
+ [[21,37,23,29,22,40],[47,37,22,30,54.8,42.1],[73,37,22,30,80.2,41.25],[69,69,22,29,76.9,73.4],[46,69,21,29,51.4,73.4],[20,69,22,29,27.1,72.7]],
+ [[29,32,37,20,29,34],[72,32,37,20,83.6,35.2],[72,53,37,18,82.8,55.1],[28,53,37,18,42.55,54.85],[28,73,37,18,41.4,74.5],[72,73,37,18,86.1,74.5]]]
+ function layout(){
+  const w=map.clientWidth,h=map.clientHeight
+  tall=h>w;map.classList.toggle('tall',tall)
+  const src='ARGeo-Wash-'+(tall?'Menegak':'Melintang')+'.png'
+  if(picture.getAttribute('src')!==src)picture.src=src
+  const bh=Math.min(h*(tall?1:Math.min(1.075,Math.max(1,w/h/1.86))),w/(tall?.49:1.23))
+  const bw=Math.min(w,bh*(tall?.79:2.04))
+  board.style.setProperty('--art','url("'+src+'")')
+  board.style.setProperty('--edge',Math.max(0,(w-bw)/2+1)+'px')
+  board.style.top= (bh>h?(bh-h)*.18:0)+'px' 
+  board.style.width=bw+'px';board.style.height=bh+'px'
+  stops.forEach(({b,badge},i)=>{
+   const [x,y,width,height,u,v]=coords[+tall][i]
+   Object.assign(b.style,{left:x+'%',top:y+'%',width:width+'%',height:height+'%'})
+   badge.style.left=u+'%';badge.style.top=v+'%'
+  })
+ }
+ // Each leg has its own waypoints on each drawing. Keep the same leg and fraction on rotation.
+ const routes=[
+ [[[9,40],[14,43],[21,43]],[[21,43],[34,42.5],[42,44],[47,43]],[[47,43],[59,42],[67,43],[73,43]],[[73,43],[83,43],[86,44],[88,48],[88,53],[86,59],[82,64],[80,71],[78,74],[69,74]],[[69,74],[57,74],[46,74]],[[46,74],[32,74],[20,74]]],
+ [[[12,32],[18,36],[29,36]],[[29,36],[50,36],[72,36]],[[72,36],[88,37],[94,39],[96,43],[93,47],[86,51],[72,56]],[[72,56],[50,56],[28,56]],[[28,56],[11,56],[5,59],[3.5,64],[6,68],[12,70],[28,75]],[[28,75],[50,75],[72,75]]]]
+ window.walkForest=(from,to,finish)=>{
+  const length=Math.abs(to-from),dir=Math.sign(to-from)
+  if(!length||matchMedia('(prefers-reduced-motion: reduce)').matches){finish();return}
+  travel={from,to};pin.hidden=false;go.disabled=true;note.hidden=true
+  const time=performance.now(),duration=Math.min(3400,length*1250)
+  function tick(now){
+   const p=Math.max(0,(now-time)/duration)
+   if(p>=1){travel=null;pin.hidden=true;go.disabled=false;finish();return}
+   const step=Math.floor(p*length),leg=routes[+tall][from+dir*step-(dir<0?1:0)]
+   const t=(dir>0?p*length-step:1-p*length+step)*(leg.length-1),j=Math.min(leg.length-2,Math.floor(t))
+   const at=k=>leg[j][k]+(leg[j+1][k]-leg[j][k])*(t-j)
+   pin.style.left=at(0)+'%';pin.style.top=at(1)+'%'
+   requestAnimationFrame(tick)
+  }
+  requestAnimationFrame(tick)
+ }
+ new ResizeObserver(layout).observe(map);layout();sync()
+ new MutationObserver(sync).observe($('mapNext'),{childList:true})
+})
+</script>
+</body></html>
